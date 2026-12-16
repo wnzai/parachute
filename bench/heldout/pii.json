@@ -1,0 +1,3922 @@
+[
+ {
+  "id": "h1",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 紧急联系电话 13738670786",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "13738670786"
+   }
+  ]
+ },
+ {
+  "id": "h2",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nTel: +86 152 8061 5307\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 152 8061 5307"
+   }
+  ]
+ },
+ {
+  "id": "h3",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：联系人：李女士，电话：+86 10 8823 4849\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 10 8823 4849"
+   }
+  ]
+ },
+ {
+  "id": "h4",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Tel: 020 7946 0038",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "020 7946 0038"
+   }
+  ]
+ },
+ {
+  "id": "h5",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 我手机号166-7101-3052，加微信也是这个",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "166-7101-3052"
+   }
+  ]
+ },
+ {
+  "id": "h6",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nEmergency contact 010-66934774 (my sister)\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "010-66934774"
+   }
+  ]
+ },
+ {
+  "id": "h7",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：联系方式 / Tel: (415) 555-0554\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(415) 555-0554"
+   }
+  ]
+ },
+ {
+  "id": "h8",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Ph. +81 90-1050-0038",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+81 90-1050-0038"
+   }
+  ]
+ },
+ {
+  "id": "h9",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 联系人：李女士，电话：+86 17345119872",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 17345119872"
+   }
+  ]
+ },
+ {
+  "id": "h10",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nContact: Jordan, 0755-85526970\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "0755-85526970"
+   }
+  ]
+ },
+ {
+  "id": "h11",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：电话（415.555.0309）随时找我\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "415.555.0309"
+   }
+  ]
+ },
+ {
+  "id": "h12",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Tel: +886 912 467 680",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+886 912 467 680"
+   }
+  ]
+ },
+ {
+  "id": "h13",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 麻烦到了给我打个电话 (+86) 17308527431 谢谢",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(+86) 17308527431"
+   }
+  ]
+ },
+ {
+  "id": "h14",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nContact: Jordan, (0571) 8851-4475\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(0571) 8851-4475"
+   }
+  ]
+ },
+ {
+  "id": "h15",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：联系方式 / Tel: +1-646-555-0948\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+1-646-555-0948"
+   }
+  ]
+ },
+ {
+  "id": "h16",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "text 152 2092 7955 if anything changes",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "152 2092 7955"
+   }
+  ]
+ },
+ {
+  "id": "h17",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 订餐电话0086 18860969633",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "0086 18860969633"
+   }
+  ]
+ },
+ {
+  "id": "h18",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nMy number is +86-21-50211690\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86-21-50211690"
+   }
+  ]
+ },
+ {
+  "id": "h19",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：有事打我电话 +44 (0)20 7946 0171\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+44 (0)20 7946 0171"
+   }
+  ]
+ },
+ {
+  "id": "h20",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Emergency contact 145.0125.2081 (my sister)",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "145.0125.2081"
+   }
+  ]
+ },
+ {
+  "id": "h21",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 联系人：李女士，电话：021-63019375",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "021-63019375"
+   }
+  ]
+ },
+ {
+  "id": "h22",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nMobile – 415-555-0661\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "415-555-0661"
+   }
+  ]
+ },
+ {
+  "id": "h23",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：订餐电话+852 6111 8592\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+852 6111 8592"
+   }
+  ]
+ },
+ {
+  "id": "h24",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "My number is +86-15842476631",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86-15842476631"
+   }
+  ]
+ },
+ {
+  "id": "h25",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 客户电话:(010) 6274 4143，请回访",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(010) 6274 4143"
+   }
+  ]
+ },
+ {
+  "id": "h26",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nEmergency contact +1 (212) 555-0257 (my sister)\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+1 (212) 555-0257"
+   }
+  ]
+ },
+ {
+  "id": "h27",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：这是我的新号 13711681658 旧号停用了\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "13711681658"
+   }
+  ]
+ },
+ {
+  "id": "h28",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "cell: +86 166 8898 8711",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 166 8898 8711"
+   }
+  ]
+ },
+ {
+  "id": "h29",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 麻烦到了给我打个电话 +86 10 6047 2991 谢谢",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 10 6047 2991"
+   }
+  ]
+ },
+ {
+  "id": "h30",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nMobile – 020 7946 0508\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "020 7946 0508"
+   }
+  ]
+ },
+ {
+  "id": "h31",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：有事打我电话 166-5007-7808\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "166-5007-7808"
+   }
+  ]
+ },
+ {
+  "id": "h32",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "You can reach the office on 010-66686185 (Mon–Fri)",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "010-66686185"
+   }
+  ]
+ },
+ {
+  "id": "h33",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 电话（(415) 555-0748）随时找我",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(415) 555-0748"
+   }
+  ]
+ },
+ {
+  "id": "h34",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nCall me at +81 90-6131-5362 when you land\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+81 90-6131-5362"
+   }
+  ]
+ },
+ {
+  "id": "h35",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：订餐电话+86 15875987801\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 15875987801"
+   }
+  ]
+ },
+ {
+  "id": "h36",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Ph. 0755-81454098",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "0755-81454098"
+   }
+  ]
+ },
+ {
+  "id": "h37",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 联系方式 / Tel: 415.555.0610",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "415.555.0610"
+   }
+  ]
+ },
+ {
+  "id": "h38",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nMy number is +886 912 927 908\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+886 912 927 908"
+   }
+  ]
+ },
+ {
+  "id": "h39",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：前台座机 (+86) 18183355852 转 8001\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(+86) 18183355852"
+   }
+  ]
+ },
+ {
+  "id": "h40",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "You can reach the office on (0571) 8524-8168 (Mon–Fri)",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(0571) 8524-8168"
+   }
+  ]
+ },
+ {
+  "id": "h41",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 联系方式 / Tel: +1-646-555-0051",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+1-646-555-0051"
+   }
+  ]
+ },
+ {
+  "id": "h42",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nYou can reach the office on 131 3273 1921 (Mon–Fri)\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "131 3273 1921"
+   }
+  ]
+ },
+ {
+  "id": "h43",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：客户电话:0086 15843393466，请回访\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "0086 15843393466"
+   }
+  ]
+ },
+ {
+  "id": "h44",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Tel: +86-21-56453916",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86-21-56453916"
+   }
+  ]
+ },
+ {
+  "id": "h45",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 客户电话:+44 (0)20 7946 0440，请回访",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+44 (0)20 7946 0440"
+   }
+  ]
+ },
+ {
+  "id": "h46",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nMy number is 173.2978.6014\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "173.2978.6014"
+   }
+  ]
+ },
+ {
+  "id": "h47",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：前台座机 021-65134686 转 8001\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "021-65134686"
+   }
+  ]
+ },
+ {
+  "id": "h48",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Reach me on 415-555-0846 or by email",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "415-555-0846"
+   }
+  ]
+ },
+ {
+  "id": "h49",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 麻烦到了给我打个电话 +852 6408 2433 谢谢",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+852 6408 2433"
+   }
+  ]
+ },
+ {
+  "id": "h50",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nMobile – +86-16682761113\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86-16682761113"
+   }
+  ]
+ },
+ {
+  "id": "h51",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：电话（(010) 6423 5407）随时找我\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(010) 6423 5407"
+   }
+  ]
+ },
+ {
+  "id": "h52",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Emergency contact +1 (212) 555-0797 (my sister)",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+1 (212) 555-0797"
+   }
+  ]
+ },
+ {
+  "id": "h53",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 电话（14517058963）随时找我",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "14517058963"
+   }
+  ]
+ },
+ {
+  "id": "h54",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nPhone number: +86 191 6243 2860\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 191 6243 2860"
+   }
+  ]
+ },
+ {
+  "id": "h55",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：电话（+86 10 8560 4450）随时找我\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 10 8560 4450"
+   }
+  ]
+ },
+ {
+  "id": "h56",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Contact: Jordan, 020 7946 0718",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "020 7946 0718"
+   }
+  ]
+ },
+ {
+  "id": "h57",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 客户电话:137-5553-2080，请回访",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "137-5553-2080"
+   }
+  ]
+ },
+ {
+  "id": "h58",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nTel: 010-86624106\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "010-86624106"
+   }
+  ]
+ },
+ {
+  "id": "h59",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：电话（(415) 555-0625）随时找我\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(415) 555-0625"
+   }
+  ]
+ },
+ {
+  "id": "h60",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Call me at +81 90-5324-4510 when you land",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+81 90-5324-4510"
+   }
+  ]
+ },
+ {
+  "id": "h61",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 电话（+86 16659914619）随时找我",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 16659914619"
+   }
+  ]
+ },
+ {
+  "id": "h62",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nCall me at 0755-82669970 when you land\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "0755-82669970"
+   }
+  ]
+ },
+ {
+  "id": "h63",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：联系人：李女士，电话：415.555.0803\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "415.555.0803"
+   }
+  ]
+ },
+ {
+  "id": "h64",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Contact: Jordan, +886 912 375 310",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+886 912 375 310"
+   }
+  ]
+ },
+ {
+  "id": "h65",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 订餐电话(+86) 18155903368",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(+86) 18155903368"
+   }
+  ]
+ },
+ {
+  "id": "h66",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nMy number is (0571) 8560-9857\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(0571) 8560-9857"
+   }
+  ]
+ },
+ {
+  "id": "h67",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：有事打我电话 +1-646-555-0777\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+1-646-555-0777"
+   }
+  ]
+ },
+ {
+  "id": "h68",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Mobile – 188 5882 7814",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "188 5882 7814"
+   }
+  ]
+ },
+ {
+  "id": "h69",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 这是我的新号 0086 17348729710 旧号停用了",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "0086 17348729710"
+   }
+  ]
+ },
+ {
+  "id": "h70",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nPhone number: +86-21-52560210\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86-21-52560210"
+   }
+  ]
+ },
+ {
+  "id": "h71",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：收件人 王先生 +44 (0)20 7946 0007\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+44 (0)20 7946 0007"
+   }
+  ]
+ },
+ {
+  "id": "h72",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "cell: 166.7572.9411",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "166.7572.9411"
+   }
+  ]
+ },
+ {
+  "id": "h73",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 电话（021-61488935）随时找我",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "021-61488935"
+   }
+  ]
+ },
+ {
+  "id": "h74",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\ncell: 415-555-0203\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "415-555-0203"
+   }
+  ]
+ },
+ {
+  "id": "h75",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：麻烦到了给我打个电话 +852 5338 5335 谢谢\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+852 5338 5335"
+   }
+  ]
+ },
+ {
+  "id": "h76",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Call me at +86-14598002740 when you land",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86-14598002740"
+   }
+  ]
+ },
+ {
+  "id": "h77",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 麻烦到了给我打个电话 (010) 8348 1271 谢谢",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(010) 8348 1271"
+   }
+  ]
+ },
+ {
+  "id": "h78",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nYou can reach the office on +1 (212) 555-0578 (Mon–Fri)\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+1 (212) 555-0578"
+   }
+  ]
+ },
+ {
+  "id": "h79",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：电话（19856073127）随时找我\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "19856073127"
+   }
+  ]
+ },
+ {
+  "id": "h80",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "My number is +86 131 2361 1687",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 131 2361 1687"
+   }
+  ]
+ },
+ {
+  "id": "h81",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 联系方式 / Tel: +86 10 8042 4209",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 10 8042 4209"
+   }
+  ]
+ },
+ {
+  "id": "h82",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nYou can reach the office on 020 7946 0741 (Mon–Fri)\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "020 7946 0741"
+   }
+  ]
+ },
+ {
+  "id": "h83",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：订餐电话152-6397-0253\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "152-6397-0253"
+   }
+  ]
+ },
+ {
+  "id": "h84",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Call me at 010-87523588 when you land",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "010-87523588"
+   }
+  ]
+ },
+ {
+  "id": "h85",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 麻烦到了给我打个电话 (415) 555-0271 谢谢",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(415) 555-0271"
+   }
+  ]
+ },
+ {
+  "id": "h86",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nPhone number: +81 90-0163-6017\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+81 90-0163-6017"
+   }
+  ]
+ },
+ {
+  "id": "h87",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：联系人：李女士，电话：+86 19148418766\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 19148418766"
+   }
+  ]
+ },
+ {
+  "id": "h88",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Phone number: 0755-28307853",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "0755-28307853"
+   }
+  ]
+ },
+ {
+  "id": "h89",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 紧急联系电话 415.555.0718",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "415.555.0718"
+   }
+  ]
+ },
+ {
+  "id": "h90",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nContact: Jordan, +886 912 718 837\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+886 912 718 837"
+   }
+  ]
+ },
+ {
+  "id": "h91",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：这是我的新号 (+86) 19122748412 旧号停用了\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(+86) 19122748412"
+   }
+  ]
+ },
+ {
+  "id": "h92",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Contact: Jordan, (0571) 8256-4280",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(0571) 8256-4280"
+   }
+  ]
+ },
+ {
+  "id": "h93",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 有事打我电话 +1-646-555-0553",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+1-646-555-0553"
+   }
+  ]
+ },
+ {
+  "id": "h94",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\ncell: 131 4055 0856\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "131 4055 0856"
+   }
+  ]
+ },
+ {
+  "id": "h95",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：前台座机 0086 16657286990 转 8001\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "0086 16657286990"
+   }
+  ]
+ },
+ {
+  "id": "h96",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "cell: +86-21-50860661",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86-21-50860661"
+   }
+  ]
+ },
+ {
+  "id": "h97",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 电话（+44 (0)20 7946 0161）随时找我",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+44 (0)20 7946 0161"
+   }
+  ]
+ },
+ {
+  "id": "h98",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nPh. 152.4527.6413\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "152.4527.6413"
+   }
+  ]
+ },
+ {
+  "id": "h99",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：收件人 王先生 021-62479603\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "021-62479603"
+   }
+  ]
+ },
+ {
+  "id": "h100",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Mobile – 415-555-0068",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "415-555-0068"
+   }
+  ]
+ },
+ {
+  "id": "h101",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 收件人 王先生 +852 5113 6016",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+852 5113 6016"
+   }
+  ]
+ },
+ {
+  "id": "h102",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nMy number is +86-14562338419\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86-14562338419"
+   }
+  ]
+ },
+ {
+  "id": "h103",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：客户电话:(010) 6727 0937，请回访\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(010) 6727 0937"
+   }
+  ]
+ },
+ {
+  "id": "h104",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Reach me on +1 (212) 555-0058 or by email",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+1 (212) 555-0058"
+   }
+  ]
+ },
+ {
+  "id": "h105",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 前台座机 18121143861 转 8001",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "18121143861"
+   }
+  ]
+ },
+ {
+  "id": "h106",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\ntext +86 191 6960 8873 if anything changes\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 191 6960 8873"
+   }
+  ]
+ },
+ {
+  "id": "h107",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：有事打我电话 +86 10 6852 0451\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 10 6852 0451"
+   }
+  ]
+ },
+ {
+  "id": "h108",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Emergency contact 020 7946 0783 (my sister)",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "020 7946 0783"
+   }
+  ]
+ },
+ {
+  "id": "h109",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 我手机号137-7778-4903，加微信也是这个",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "137-7778-4903"
+   }
+  ]
+ },
+ {
+  "id": "h110",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nPhone number: 010-88579759\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "010-88579759"
+   }
+  ]
+ },
+ {
+  "id": "h111",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：我手机号(415) 555-0368，加微信也是这个\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(415) 555-0368"
+   }
+  ]
+ },
+ {
+  "id": "h112",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Call me at +81 90-3490-1669 when you land",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+81 90-3490-1669"
+   }
+  ]
+ },
+ {
+  "id": "h113",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 客户电话:+86 13786176067，请回访",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 13786176067"
+   }
+  ]
+ },
+ {
+  "id": "h114",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nPh. 0755-28603741\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "0755-28603741"
+   }
+  ]
+ },
+ {
+  "id": "h115",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：电话（415.555.0158）随时找我\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "415.555.0158"
+   }
+  ]
+ },
+ {
+  "id": "h116",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "text +886 912 974 119 if anything changes",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+886 912 974 119"
+   }
+  ]
+ },
+ {
+  "id": "h117",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 有事打我电话 (+86) 19834617784",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(+86) 19834617784"
+   }
+  ]
+ },
+ {
+  "id": "h118",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nTel: (0571) 8350-7153\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(0571) 8350-7153"
+   }
+  ]
+ },
+ {
+  "id": "h119",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：电话（+1-646-555-0763）随时找我\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+1-646-555-0763"
+   }
+  ]
+ },
+ {
+  "id": "h120",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Contact: Jordan, 158 6216 7670",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "158 6216 7670"
+   }
+  ]
+ },
+ {
+  "id": "h121",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 有事打我电话 0086 18836803742",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "0086 18836803742"
+   }
+  ]
+ },
+ {
+  "id": "h122",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nTel: +86-21-56309990\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86-21-56309990"
+   }
+  ]
+ },
+ {
+  "id": "h123",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：客户电话:+44 (0)20 7946 0817，请回访\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+44 (0)20 7946 0817"
+   }
+  ]
+ },
+ {
+  "id": "h124",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "Reach me on 181.0024.2717 or by email",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "181.0024.2717"
+   }
+  ]
+ },
+ {
+  "id": "h125",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 前台座机 021-66635937 转 8001",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "021-66635937"
+   }
+  ]
+ },
+ {
+  "id": "h126",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nYou can reach the office on 415-555-0036 (Mon–Fri)\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "415-555-0036"
+   }
+  ]
+ },
+ {
+  "id": "h127",
+  "lang": "zh",
+  "kind": "form",
+  "text": "姓名：李四\n备注：我手机号+852 6815 5710，加微信也是这个\n提交于 2026-04-02",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+852 6815 5710"
+   }
+  ]
+ },
+ {
+  "id": "h128",
+  "lang": "en",
+  "kind": "screenshot",
+  "text": "My number is +86-15246488576",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86-15246488576"
+   }
+  ]
+ },
+ {
+  "id": "h129",
+  "lang": "zh",
+  "kind": "chat",
+  "text": "[微信] 电话（(010) 8851 2439）随时找我",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(010) 8851 2439"
+   }
+  ]
+ },
+ {
+  "id": "h130",
+  "lang": "en",
+  "kind": "email",
+  "text": "Subject: details\n\nHi,\nMobile – +1 (212) 555-0379\n\nThanks,\nJordan",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+1 (212) 555-0379"
+   }
+  ]
+ },
+ {
+  "id": "h131",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n密码是zz.683238\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "zz.683238"
+   }
+  ]
+ },
+ {
+  "id": "h132",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: pwd=river@4262\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "river@4262"
+   }
+  ]
+ },
+ {
+  "id": "h133",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "登录密码：snow!559707",
+  "labels": [
+   {
+    "type": "password",
+    "value": "snow!559707"
+   }
+  ]
+ },
+ {
+  "id": "h134",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] pw is zz.6214",
+  "labels": [
+   {
+    "type": "password",
+    "value": "zz.6214"
+   }
+  ]
+ },
+ {
+  "id": "h135",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n口令：Kitten939\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten939"
+   }
+  ]
+ },
+ {
+  "id": "h136",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: pass Delta_663\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Delta_663"
+   }
+  ]
+ },
+ {
+  "id": "h137",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "账号 zhangsan 密码 Delta_6154",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Delta_6154"
+   }
+  ]
+ },
+ {
+  "id": "h138",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] Password = snow.389337",
+  "labels": [
+   {
+    "type": "password",
+    "value": "snow.389337"
+   }
+  ]
+ },
+ {
+  "id": "h139",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\nwifi密码 snow#7983\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "snow#7983"
+   }
+  ]
+ },
+ {
+  "id": "h140",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: my password: Orange!459\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange!459"
+   }
+  ]
+ },
+ {
+  "id": "h141",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "无线网密码：snow.101301",
+  "labels": [
+   {
+    "type": "password",
+    "value": "snow.101301"
+   }
+  ]
+ },
+ {
+  "id": "h142",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] user: admin, pass: zz!487",
+  "labels": [
+   {
+    "type": "password",
+    "value": "zz!487"
+   }
+  ]
+ },
+ {
+  "id": "h143",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n邮箱密码Bamboo#654别告诉别人\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Bamboo#654"
+   }
+  ]
+ },
+ {
+  "id": "h144",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: username root password snow@308051\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "snow@308051"
+   }
+  ]
+ },
+ {
+  "id": "h145",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "临时密码：Falcon.542（24小时内有效）",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Falcon.542"
+   }
+  ]
+ },
+ {
+  "id": "h146",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] wifi pw Orange@230440",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange@230440"
+   }
+  ]
+ },
+ {
+  "id": "h147",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n密码是zz!745\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "zz!745"
+   }
+  ]
+ },
+ {
+  "id": "h148",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: network: HomeNet, key: zz!182\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "zz!182"
+   }
+  ]
+ },
+ {
+  "id": "h149",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "登录密码：Kitten@623",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten@623"
+   }
+  ]
+ },
+ {
+  "id": "h150",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] the PIN-protected pass is Orange!292",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange!292"
+   }
+  ]
+ },
+ {
+  "id": "h151",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n口令：mango.068\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "mango.068"
+   }
+  ]
+ },
+ {
+  "id": "h152",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: pwd=snow@565\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "snow@565"
+   }
+  ]
+ },
+ {
+  "id": "h153",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "账号 zhangsan 密码 zz_410",
+  "labels": [
+   {
+    "type": "password",
+    "value": "zz_410"
+   }
+  ]
+ },
+ {
+  "id": "h154",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] pw is Delta.6677",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Delta.6677"
+   }
+  ]
+ },
+ {
+  "id": "h155",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\nwifi密码 river_6713\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "river_6713"
+   }
+  ]
+ },
+ {
+  "id": "h156",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: pass lucky@162674\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "lucky@162674"
+   }
+  ]
+ },
+ {
+  "id": "h157",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "无线网密码：Falcon3837",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Falcon3837"
+   }
+  ]
+ },
+ {
+  "id": "h158",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] Password = lucky@500",
+  "labels": [
+   {
+    "type": "password",
+    "value": "lucky@500"
+   }
+  ]
+ },
+ {
+  "id": "h159",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n邮箱密码Bamboo!045别告诉别人\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Bamboo!045"
+   }
+  ]
+ },
+ {
+  "id": "h160",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: my password: Delta_239091\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Delta_239091"
+   }
+  ]
+ },
+ {
+  "id": "h161",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "临时密码：snow_294145（24小时内有效）",
+  "labels": [
+   {
+    "type": "password",
+    "value": "snow_294145"
+   }
+  ]
+ },
+ {
+  "id": "h162",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] user: admin, pass: Bamboo8762",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Bamboo8762"
+   }
+  ]
+ },
+ {
+  "id": "h163",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n密码是Bamboo@132471\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Bamboo@132471"
+   }
+  ]
+ },
+ {
+  "id": "h164",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: username root password Bamboo!955\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Bamboo!955"
+   }
+  ]
+ },
+ {
+  "id": "h165",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "登录密码：Falcon_469926",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Falcon_469926"
+   }
+  ]
+ },
+ {
+  "id": "h166",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] wifi pw Bamboo.4389",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Bamboo.4389"
+   }
+  ]
+ },
+ {
+  "id": "h167",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n口令：mango_547335\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "mango_547335"
+   }
+  ]
+ },
+ {
+  "id": "h168",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: network: HomeNet, key: zz!3445\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "zz!3445"
+   }
+  ]
+ },
+ {
+  "id": "h169",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "账号 zhangsan 密码 mango@5549",
+  "labels": [
+   {
+    "type": "password",
+    "value": "mango@5549"
+   }
+  ]
+ },
+ {
+  "id": "h170",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] the PIN-protected pass is Kitten342815",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten342815"
+   }
+  ]
+ },
+ {
+  "id": "h171",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\nwifi密码 Falcon#061634\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Falcon#061634"
+   }
+  ]
+ },
+ {
+  "id": "h172",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: pwd=Falcon#357906\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Falcon#357906"
+   }
+  ]
+ },
+ {
+  "id": "h173",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "无线网密码：Falcon#426",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Falcon#426"
+   }
+  ]
+ },
+ {
+  "id": "h174",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] pw is Orange@8912",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange@8912"
+   }
+  ]
+ },
+ {
+  "id": "h175",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n邮箱密码Bamboo240159别告诉别人\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Bamboo240159"
+   }
+  ]
+ },
+ {
+  "id": "h176",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: pass Kitten@060\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten@060"
+   }
+  ]
+ },
+ {
+  "id": "h177",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "临时密码：zz#101541（24小时内有效）",
+  "labels": [
+   {
+    "type": "password",
+    "value": "zz#101541"
+   }
+  ]
+ },
+ {
+  "id": "h178",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] Password = Orange714",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange714"
+   }
+  ]
+ },
+ {
+  "id": "h179",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n密码是lucky152370\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "lucky152370"
+   }
+  ]
+ },
+ {
+  "id": "h180",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: my password: mango.850088\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "mango.850088"
+   }
+  ]
+ },
+ {
+  "id": "h181",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "登录密码：lucky@9840",
+  "labels": [
+   {
+    "type": "password",
+    "value": "lucky@9840"
+   }
+  ]
+ },
+ {
+  "id": "h182",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] user: admin, pass: Kitten!309",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten!309"
+   }
+  ]
+ },
+ {
+  "id": "h183",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n口令：river451\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "river451"
+   }
+  ]
+ },
+ {
+  "id": "h184",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: username root password Kitten@5057\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten@5057"
+   }
+  ]
+ },
+ {
+  "id": "h185",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "账号 zhangsan 密码 Delta#895",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Delta#895"
+   }
+  ]
+ },
+ {
+  "id": "h186",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] wifi pw Kitten!779000",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten!779000"
+   }
+  ]
+ },
+ {
+  "id": "h187",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\nwifi密码 Falcon@079\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Falcon@079"
+   }
+  ]
+ },
+ {
+  "id": "h188",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: network: HomeNet, key: Orange628\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange628"
+   }
+  ]
+ },
+ {
+  "id": "h189",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "无线网密码：Orange.829844",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange.829844"
+   }
+  ]
+ },
+ {
+  "id": "h190",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] the PIN-protected pass is mango@5350",
+  "labels": [
+   {
+    "type": "password",
+    "value": "mango@5350"
+   }
+  ]
+ },
+ {
+  "id": "h191",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n邮箱密码Delta241719别告诉别人\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Delta241719"
+   }
+  ]
+ },
+ {
+  "id": "h192",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: pwd=mango.079\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "mango.079"
+   }
+  ]
+ },
+ {
+  "id": "h193",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "临时密码：Kitten5394（24小时内有效）",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten5394"
+   }
+  ]
+ },
+ {
+  "id": "h194",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] pw is river!4555",
+  "labels": [
+   {
+    "type": "password",
+    "value": "river!4555"
+   }
+  ]
+ },
+ {
+  "id": "h195",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n密码是Orange#878769\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange#878769"
+   }
+  ]
+ },
+ {
+  "id": "h196",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: pass Orange509893\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange509893"
+   }
+  ]
+ },
+ {
+  "id": "h197",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "登录密码：river5936",
+  "labels": [
+   {
+    "type": "password",
+    "value": "river5936"
+   }
+  ]
+ },
+ {
+  "id": "h198",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] Password = Orange!8599",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange!8599"
+   }
+  ]
+ },
+ {
+  "id": "h199",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n口令：Kitten049\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten049"
+   }
+  ]
+ },
+ {
+  "id": "h200",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: my password: lucky#604\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "lucky#604"
+   }
+  ]
+ },
+ {
+  "id": "h201",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "账号 zhangsan 密码 Orange_747",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange_747"
+   }
+  ]
+ },
+ {
+  "id": "h202",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] user: admin, pass: Kitten!6996",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten!6996"
+   }
+  ]
+ },
+ {
+  "id": "h203",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\nwifi密码 snow@244\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "snow@244"
+   }
+  ]
+ },
+ {
+  "id": "h204",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: username root password snow#865\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "snow#865"
+   }
+  ]
+ },
+ {
+  "id": "h205",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "无线网密码：river213",
+  "labels": [
+   {
+    "type": "password",
+    "value": "river213"
+   }
+  ]
+ },
+ {
+  "id": "h206",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] wifi pw zz9694",
+  "labels": [
+   {
+    "type": "password",
+    "value": "zz9694"
+   }
+  ]
+ },
+ {
+  "id": "h207",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n邮箱密码mango.972159别告诉别人\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "mango.972159"
+   }
+  ]
+ },
+ {
+  "id": "h208",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: network: HomeNet, key: Orange211\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange211"
+   }
+  ]
+ },
+ {
+  "id": "h209",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "临时密码：zz295（24小时内有效）",
+  "labels": [
+   {
+    "type": "password",
+    "value": "zz295"
+   }
+  ]
+ },
+ {
+  "id": "h210",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] the PIN-protected pass is Falcon.746686",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Falcon.746686"
+   }
+  ]
+ },
+ {
+  "id": "h211",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n密码是Orange#2197\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange#2197"
+   }
+  ]
+ },
+ {
+  "id": "h212",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: pwd=mango.4072\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "mango.4072"
+   }
+  ]
+ },
+ {
+  "id": "h213",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "登录密码：Kitten.5938",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten.5938"
+   }
+  ]
+ },
+ {
+  "id": "h214",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] pw is Kitten#355018",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten#355018"
+   }
+  ]
+ },
+ {
+  "id": "h215",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n口令：lucky!145338\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "lucky!145338"
+   }
+  ]
+ },
+ {
+  "id": "h216",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: pass Falcon!423286\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Falcon!423286"
+   }
+  ]
+ },
+ {
+  "id": "h217",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "账号 zhangsan 密码 snow@863031",
+  "labels": [
+   {
+    "type": "password",
+    "value": "snow@863031"
+   }
+  ]
+ },
+ {
+  "id": "h218",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] Password = Delta_3637",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Delta_3637"
+   }
+  ]
+ },
+ {
+  "id": "h219",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\nwifi密码 Kitten682790\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten682790"
+   }
+  ]
+ },
+ {
+  "id": "h220",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: my password: river_823\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "river_823"
+   }
+  ]
+ },
+ {
+  "id": "h221",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "无线网密码：Orange.674",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange.674"
+   }
+  ]
+ },
+ {
+  "id": "h222",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] user: admin, pass: Kitten.696787",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten.696787"
+   }
+  ]
+ },
+ {
+  "id": "h223",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n邮箱密码Delta!519别告诉别人\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Delta!519"
+   }
+  ]
+ },
+ {
+  "id": "h224",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: username root password river!541\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "river!541"
+   }
+  ]
+ },
+ {
+  "id": "h225",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "临时密码：snow.426（24小时内有效）",
+  "labels": [
+   {
+    "type": "password",
+    "value": "snow.426"
+   }
+  ]
+ },
+ {
+  "id": "h226",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] wifi pw mango#031",
+  "labels": [
+   {
+    "type": "password",
+    "value": "mango#031"
+   }
+  ]
+ },
+ {
+  "id": "h227",
+  "lang": "zh",
+  "kind": "email",
+  "text": "主题：资料补充\n\n您好，\n密码是Delta_639\n\n谢谢！\n张三",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Delta_639"
+   }
+  ]
+ },
+ {
+  "id": "h228",
+  "lang": "en",
+  "kind": "form",
+  "text": "Name: Jordan Lee\nNotes: network: HomeNet, key: Falcon@2236\nSubmitted 2026-04-02",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Falcon@2236"
+   }
+  ]
+ },
+ {
+  "id": "h229",
+  "lang": "zh",
+  "kind": "screenshot",
+  "text": "登录密码：Orange_186",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Orange_186"
+   }
+  ]
+ },
+ {
+  "id": "h230",
+  "lang": "en",
+  "kind": "chat",
+  "text": "[WhatsApp] the PIN-protected pass is Kitten!3886",
+  "labels": [
+   {
+    "type": "password",
+    "value": "Kitten!3886"
+   }
+  ]
+ },
+ {
+  "id": "h231",
+  "lang": "zh",
+  "kind": "multi",
+  "text": "新同事入职：电话 152.5541.2322，系统初始密码 Falcon_681",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "152.5541.2322"
+   },
+   {
+    "type": "password",
+    "value": "Falcon_681"
+   }
+  ]
+ },
+ {
+  "id": "h232",
+  "lang": "en",
+  "kind": "multi",
+  "text": "New hire setup — phone 0086 15285997127, temp password: Kitten.9491",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "0086 15285997127"
+   },
+   {
+    "type": "password",
+    "value": "Kitten.9491"
+   }
+  ]
+ },
+ {
+  "id": "h233",
+  "lang": "zh",
+  "kind": "multi",
+  "text": "新同事入职：电话 (0571) 8975-8870，系统初始密码 Delta712",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(0571) 8975-8870"
+   },
+   {
+    "type": "password",
+    "value": "Delta712"
+   }
+  ]
+ },
+ {
+  "id": "h234",
+  "lang": "en",
+  "kind": "multi",
+  "text": "New hire setup — phone 415.555.0769, temp password: Delta!334",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "415.555.0769"
+   },
+   {
+    "type": "password",
+    "value": "Delta!334"
+   }
+  ]
+ },
+ {
+  "id": "h235",
+  "lang": "zh",
+  "kind": "multi",
+  "text": "新同事入职：电话 +81 90-8144-8869，系统初始密码 lucky!479",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+81 90-8144-8869"
+   },
+   {
+    "type": "password",
+    "value": "lucky!479"
+   }
+  ]
+ },
+ {
+  "id": "h236",
+  "lang": "en",
+  "kind": "multi",
+  "text": "New hire setup — phone 166-1916-2977, temp password: mango591968",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "166-1916-2977"
+   },
+   {
+    "type": "password",
+    "value": "mango591968"
+   }
+  ]
+ },
+ {
+  "id": "h237",
+  "lang": "zh",
+  "kind": "multi",
+  "text": "新同事入职：电话 +86 131 4177 4609，系统初始密码 river@218",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86 131 4177 4609"
+   },
+   {
+    "type": "password",
+    "value": "river@218"
+   }
+  ]
+ },
+ {
+  "id": "h238",
+  "lang": "en",
+  "kind": "multi",
+  "text": "New hire setup — phone (010) 8989 4843, temp password: Bamboo.4205",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(010) 8989 4843"
+   },
+   {
+    "type": "password",
+    "value": "Bamboo.4205"
+   }
+  ]
+ },
+ {
+  "id": "h239",
+  "lang": "zh",
+  "kind": "multi",
+  "text": "新同事入职：电话 415-555-0817，系统初始密码 Falcon@430",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "415-555-0817"
+   },
+   {
+    "type": "password",
+    "value": "Falcon@430"
+   }
+  ]
+ },
+ {
+  "id": "h240",
+  "lang": "en",
+  "kind": "multi",
+  "text": "New hire setup — phone +44 (0)20 7946 0403, temp password: snow#1952",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+44 (0)20 7946 0403"
+   },
+   {
+    "type": "password",
+    "value": "snow#1952"
+   }
+  ]
+ },
+ {
+  "id": "h241",
+  "lang": "zh",
+  "kind": "multi",
+  "text": "新同事入职：电话 145 9190 8953，系统初始密码 mango#883",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "145 9190 8953"
+   },
+   {
+    "type": "password",
+    "value": "mango#883"
+   }
+  ]
+ },
+ {
+  "id": "h242",
+  "lang": "en",
+  "kind": "multi",
+  "text": "New hire setup — phone (+86) 19149087734, temp password: snow#006",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(+86) 19149087734"
+   },
+   {
+    "type": "password",
+    "value": "snow#006"
+   }
+  ]
+ },
+ {
+  "id": "h243",
+  "lang": "zh",
+  "kind": "multi",
+  "text": "新同事入职：电话 0755-28563300，系统初始密码 Bamboo@2089",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "0755-28563300"
+   },
+   {
+    "type": "password",
+    "value": "Bamboo@2089"
+   }
+  ]
+ },
+ {
+  "id": "h244",
+  "lang": "en",
+  "kind": "multi",
+  "text": "New hire setup — phone (415) 555-0800, temp password: Bamboo_965284",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "(415) 555-0800"
+   },
+   {
+    "type": "password",
+    "value": "Bamboo_965284"
+   }
+  ]
+ },
+ {
+  "id": "h245",
+  "lang": "zh",
+  "kind": "multi",
+  "text": "新同事入职：电话 020 7946 0557，系统初始密码 Falcon774357",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "020 7946 0557"
+   },
+   {
+    "type": "password",
+    "value": "Falcon774357"
+   }
+  ]
+ },
+ {
+  "id": "h246",
+  "lang": "en",
+  "kind": "multi",
+  "text": "New hire setup — phone 19123346340, temp password: Orange#986",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "19123346340"
+   },
+   {
+    "type": "password",
+    "value": "Orange#986"
+   }
+  ]
+ },
+ {
+  "id": "h247",
+  "lang": "zh",
+  "kind": "multi",
+  "text": "新同事入职：电话 +86-19132182832，系统初始密码 snow3940",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86-19132182832"
+   },
+   {
+    "type": "password",
+    "value": "snow3940"
+   }
+  ]
+ },
+ {
+  "id": "h248",
+  "lang": "en",
+  "kind": "multi",
+  "text": "New hire setup — phone 021-57755996, temp password: lucky@5760",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "021-57755996"
+   },
+   {
+    "type": "password",
+    "value": "lucky@5760"
+   }
+  ]
+ },
+ {
+  "id": "h249",
+  "lang": "zh",
+  "kind": "multi",
+  "text": "新同事入职：电话 +86-21-69114442，系统初始密码 Delta.418534",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+86-21-69114442"
+   },
+   {
+    "type": "password",
+    "value": "Delta.418534"
+   }
+  ]
+ },
+ {
+  "id": "h250",
+  "lang": "en",
+  "kind": "multi",
+  "text": "New hire setup — phone +1-646-555-0186, temp password: Orange_5477",
+  "labels": [
+   {
+    "type": "phone",
+    "value": "+1-646-555-0186"
+   },
+   {
+    "type": "password",
+    "value": "Orange_5477"
+   }
+  ]
+ },
+ {
+  "id": "h251",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 订单号 0352295836952496",
+  "labels": []
+ },
+ {
+  "id": "h252",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：订单号 0352295836952496\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h253",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 快递单号 SF606745727287",
+  "labels": []
+ },
+ {
+  "id": "h254",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：快递单号 SF606745727287\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h255",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 中通 76438133776612",
+  "labels": []
+ },
+ {
+  "id": "h256",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：中通 76438133776612\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h257",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 价格 ¥5418.00",
+  "labels": []
+ },
+ {
+  "id": "h258",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：价格 ¥5418.00\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h259",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 总价 817,367 元",
+  "labels": []
+ },
+ {
+  "id": "h260",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：总价 817,367 元\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h261",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 日期 2026-08-11",
+  "labels": []
+ },
+ {
+  "id": "h262",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：日期 2026-08-11\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h263",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 2026年3月15日 14:30",
+  "labels": []
+ },
+ {
+  "id": "h264",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：2026年3月15日 14:30\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h265",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 版本 v5.98.6",
+  "labels": []
+ },
+ {
+  "id": "h266",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：版本 v5.98.6\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h267",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 会员号 03117402",
+  "labels": []
+ },
+ {
+  "id": "h268",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：会员号 03117402\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h269",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 学号 2023754273",
+  "labels": []
+ },
+ {
+  "id": "h270",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：学号 2023754273\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h271",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 工号 058732",
+  "labels": []
+ },
+ {
+  "id": "h272",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：工号 058732\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h273",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 房间号 6231",
+  "labels": []
+ },
+ {
+  "id": "h274",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：房间号 6231\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h275",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 邮编 196329",
+  "labels": []
+ },
+ {
+  "id": "h276",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：邮编 196329\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h277",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 发票号码 82451339",
+  "labels": []
+ },
+ {
+  "id": "h278",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：发票号码 82451339\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h279",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 流水号 95696910641470822988",
+  "labels": []
+ },
+ {
+  "id": "h280",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：流水号 95696910641470822988\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h281",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 车次 G0770",
+  "labels": []
+ },
+ {
+  "id": "h282",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：车次 G0770\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h283",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 航班 MU3398",
+  "labels": []
+ },
+ {
+  "id": "h284",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：航班 MU3398\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h285",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 请设置一个密码",
+  "labels": []
+ },
+ {
+  "id": "h286",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：请设置一个密码\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h287",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 密码错误，请重试",
+  "labels": []
+ },
+ {
+  "id": "h288",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：密码错误，请重试\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h289",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 忘记密码？",
+  "labels": []
+ },
+ {
+  "id": "h290",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：忘记密码？\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h291",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 密码长度至少 8 位",
+  "labels": []
+ },
+ {
+  "id": "h292",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：密码长度至少 8 位\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h293",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 修改密码成功",
+  "labels": []
+ },
+ {
+  "id": "h294",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：修改密码成功\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h295",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 口令已过期",
+  "labels": []
+ },
+ {
+  "id": "h296",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：口令已过期\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h297",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 请勿把密码告诉他人",
+  "labels": []
+ },
+ {
+  "id": "h298",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：请勿把密码告诉他人\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h299",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 电话会议 15:00 开始",
+  "labels": []
+ },
+ {
+  "id": "h300",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：电话会议 15:00 开始\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h301",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 打电话给客服",
+  "labels": []
+ },
+ {
+  "id": "h302",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：打电话给客服\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h303",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 手机尾号 5649",
+  "labels": []
+ },
+ {
+  "id": "h304",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：手机尾号 5649\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h305",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 银行卡尾号 0486",
+  "labels": []
+ },
+ {
+  "id": "h306",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：银行卡尾号 0486\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h307",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 区号 0755",
+  "labels": []
+ },
+ {
+  "id": "h308",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：区号 0755\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h309",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "[微信] 第 789 期",
+  "labels": []
+ },
+ {
+  "id": "h310",
+  "lang": "zh",
+  "kind": "clean",
+  "text": "姓名：李四\n备注：第 789 期\n提交于 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h311",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Order #6755817463",
+  "labels": []
+ },
+ {
+  "id": "h312",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Order #6755817463\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h313",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Tracking: 1Z9167907255077708",
+  "labels": []
+ },
+ {
+  "id": "h314",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Tracking: 1Z9167907255077708\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h315",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] USPS 9400 0831 4738 8348 1061 49",
+  "labels": []
+ },
+ {
+  "id": "h316",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: USPS 9400 0831 4738 8348 1061 49\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h317",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Price: $633.99",
+  "labels": []
+ },
+ {
+  "id": "h318",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Price: $633.99\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h319",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Total $1,072,919.00",
+  "labels": []
+ },
+ {
+  "id": "h320",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Total $1,072,919.00\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h321",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Date: 2026-03-30",
+  "labels": []
+ },
+ {
+  "id": "h322",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Date: 2026-03-30\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h323",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] 03/15/2026 2:30 PM",
+  "labels": []
+ },
+ {
+  "id": "h324",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: 03/15/2026 2:30 PM\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h325",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] version 3.00.6",
+  "labels": []
+ },
+ {
+  "id": "h326",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: version 3.00.6\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h327",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] v2.1.3-beta.1",
+  "labels": []
+ },
+ {
+  "id": "h328",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: v2.1.3-beta.1\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h329",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] build 2026.35.893",
+  "labels": []
+ },
+ {
+  "id": "h330",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: build 2026.35.893\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h331",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Invoice INV-383357",
+  "labels": []
+ },
+ {
+  "id": "h332",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Invoice INV-383357\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h333",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Ticket #9394796",
+  "labels": []
+ },
+ {
+  "id": "h334",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Ticket #9394796\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h335",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] ISBN 978-0-521-05283-6",
+  "labels": []
+ },
+ {
+  "id": "h336",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: ISBN 978-0-521-05283-6\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h337",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] SKU 236-3976-641",
+  "labels": []
+ },
+ {
+  "id": "h338",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: SKU 236-3976-641\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h339",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Room 1228",
+  "labels": []
+ },
+ {
+  "id": "h340",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Room 1228\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h341",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] ZIP 43708",
+  "labels": []
+ },
+ {
+  "id": "h342",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: ZIP 43708\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h343",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Set a password",
+  "labels": []
+ },
+ {
+  "id": "h344",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Set a password\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h345",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Password must be 8+ characters",
+  "labels": []
+ },
+ {
+  "id": "h346",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Password must be 8+ characters\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h347",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Forgot your password?",
+  "labels": []
+ },
+ {
+  "id": "h348",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Forgot your password?\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h349",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Wrong password, try again",
+  "labels": []
+ },
+ {
+  "id": "h350",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Wrong password, try again\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h351",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] password reset link sent",
+  "labels": []
+ },
+ {
+  "id": "h352",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: password reset link sent\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h353",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] pass the salt",
+  "labels": []
+ },
+ {
+  "id": "h354",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: pass the salt\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h355",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] the pw field is empty",
+  "labels": []
+ },
+ {
+  "id": "h356",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: the pw field is empty\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h357",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Call us anytime",
+  "labels": []
+ },
+ {
+  "id": "h358",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Call us anytime\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h359",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] phone screen cracked",
+  "labels": []
+ },
+ {
+  "id": "h360",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: phone screen cracked\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h361",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] ends in 0389",
+  "labels": []
+ },
+ {
+  "id": "h362",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: ends in 0389\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h363",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Flight UA814",
+  "labels": []
+ },
+ {
+  "id": "h364",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Flight UA814\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h365",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Gate 28",
+  "labels": []
+ },
+ {
+  "id": "h366",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Gate 28\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h367",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] Score: 553-653",
+  "labels": []
+ },
+ {
+  "id": "h368",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: Score: 553-653\nSubmitted 2026-04-02",
+  "labels": []
+ },
+ {
+  "id": "h369",
+  "lang": "en",
+  "kind": "clean",
+  "text": "[WhatsApp] 6.12% growth",
+  "labels": []
+ },
+ {
+  "id": "h370",
+  "lang": "en",
+  "kind": "clean",
+  "text": "Name: Jordan Lee\nNotes: 6.12% growth\nSubmitted 2026-04-02",
+  "labels": []
+ }
+]
