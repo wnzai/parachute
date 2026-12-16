@@ -217,7 +217,10 @@ export async function doctor(o: { home?: string; log?: (s: string) => void } = {
   if (major >= 18) ok(`Node.js ${process.versions.node}`);
   else bad(`Node.js ${process.versions.node} is too old`, 'install Node.js 18 or newer from https://nodejs.org');
 
-  const self = serverCommand();
+  // check the copy that is running now; the npx form would download it again
+  let entry = process.argv[1] ?? '';
+  try { entry = realpathSync(entry); } catch { /* keep */ }
+  const self: ServerCmd = { command: process.execPath, args: [entry, 'mcp'] };
   const hs = await handshake(self);
   if (hs.ok) ok(`MCP server starts and answers (${hs.detail})`);
   else bad(`MCP server did not answer: ${hs.detail}`, `run "${self.command} ${self.args.join(' ')}" by hand and look at the error`);

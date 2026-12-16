@@ -2337,7 +2337,12 @@ async function doctor(o = {}) {
   const major = Number(process.versions.node.split(".")[0]);
   if (major >= 18) ok(`Node.js ${process.versions.node}`);
   else bad(`Node.js ${process.versions.node} is too old`, "install Node.js 18 or newer from https://nodejs.org");
-  const self = serverCommand();
+  let entry = process.argv[1] ?? "";
+  try {
+    entry = realpathSync(entry);
+  } catch {
+  }
+  const self = { command: process.execPath, args: [entry, "mcp"] };
   const hs = await handshake(self);
   if (hs.ok) ok(`MCP server starts and answers (${hs.detail})`);
   else bad(`MCP server did not answer: ${hs.detail}`, `run "${self.command} ${self.args.join(" ")}" by hand and look at the error`);
