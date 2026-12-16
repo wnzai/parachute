@@ -5,3 +5,4 @@ dist
 extension/build
 web/public/ocr
 bench/screens
+extension/dist

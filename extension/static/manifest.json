@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Parachute: AI agent trap scanner and privacy guard",
+  "name": "Parachute: AI privacy guard and trap scanner",
   "short_name": "Parachute",
   "version": "0.2.0",
   "description": "Scan a page for instructions hidden for AI agents, and mask your phone, ID, card numbers and keys before you send them to ChatGPT, Claude or other AI chats. Runs locally.",

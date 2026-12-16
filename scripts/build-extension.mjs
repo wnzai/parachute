@@ -1,4 +1,6 @@
-// Bundle the Chrome extension into extension/build (load it unpacked).
+// Bundle the extension into extension/build (Chrome, load it unpacked) and
+// write store-ready zips for Chrome, Edge and Firefox to extension/dist.
+// One codebase: only the manifest differs per browser.
 import { build } from 'esbuild';
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { launch } from './render.mjs';
@@ -45,4 +47,31 @@ for (const s of [16, 32, 48, 128]) {
   await page.screenshot({ path: `${out}icons/${s}.png`, omitBackground: true, clip: { x: 0, y: 0, width: s, height: s } });
 }
 await browser.close();
-console.log('extension built at', out);
+
+// ------------------------------------------------------------------ per-browser zips
+const { execFileSync } = await import('node:child_process');
+const { writeFileSync } = await import('node:fs');
+const dist = root + 'dist/';
+rmSync(dist, { recursive: true, force: true });
+mkdirSync(dist, { recursive: true });
+const base = JSON.parse(readFileSync(out + 'manifest.json', 'utf8'));
+const TARGETS = {
+  chrome: (m) => m,
+  edge: (m) => m,
+  firefox: (m) => {
+    const f = structuredClone(m);
+    // Firefox MV3 runs background code as an event page, not a service worker
+    f.background = { scripts: ['background.js'] };
+    delete f.minimum_chrome_version;
+    f.browser_specific_settings = { gecko: { id: 'parachute@wunianze666-netizen.github.io', strict_min_version: '128.0', data_collection_permissions: { required: ['none'] } } };
+    return f;
+  },
+};
+for (const [name, fix] of Object.entries(TARGETS)) {
+  const dir = `${dist}${name}/`;
+  cpSync(out, dir, { recursive: true });
+  writeFileSync(dir + 'manifest.json', JSON.stringify(fix(base), null, 2) + '\n');
+  const zip = `${dist}parachute-extension-${name}.zip`;
+  execFileSync('zip', ['-qrX', zip, '.'], { cwd: dir });
+}
+console.log('extension built at', out, '; zips in', dist);
