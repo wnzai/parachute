@@ -488,3 +488,10 @@ pre.rd-safe.restored { min-height: 150px; border-color: rgba(61,165,255,.45); }
 .ba-tag.r { background: #05061a; color: #5ff0e3; }
 pre.rd-safe .muted { color: #a9b0dd; }
 .rd-col h2.h3, .rd-restore h2.h3 { margin: 0; font-size: 16px; display: flex; gap: 8px; align-items: center; }
+.code .copy { color: #e8eaff; }
+h2.h3 { font-size: 1.17em; }
+.inst h2.h3, .ff h2.h3, .cards h2.h3 { margin-top: 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+:root[data-theme=light] .soon { color: #8a5300; border-color: #c98a00; }
+:root[data-theme=light] .ff-list { color: var(--sub); }
+:root[data-theme=light] .exhibits .no { color: #c2002f; }
+:root[data-theme=light] .chip { color: #4a2fb8; }

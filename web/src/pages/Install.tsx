@@ -66,7 +66,7 @@ function PwaCard() {
     : s.install.pwaManual.desktop;
   return (
     <section class="panel inst" id="pwa">
-      <h3>📱 {s.install.pwaTitle}</h3>
+      <h2 class="h3">📱 {s.install.pwaTitle}</h2>
       <p class="muted">{s.install.pwaDesc}</p>
       {done ? <p class="ok-note">✅ {s.install.pwaInstalled}</p> : can ? (
         <button class="btn primary big" onClick={async () => {
@@ -91,7 +91,7 @@ function ExtCard() {
   const NAME = { chrome: 'Chrome', edge: 'Edge', firefox: 'Firefox' };
   return (
     <section class="panel inst" id="ext">
-      <h3>🧩 {s.install.extTitle} <span class="soon">{s.install.extSoon}</span></h3>
+      <h2 class="h3">🧩 {s.install.extTitle} <span class="soon">{s.install.extSoon}</span></h2>
       <p class="muted">{s.install.extDesc}</p>
       <div class="seg-ctl" role="tablist">
         {(['chrome', 'edge', 'firefox'] as const).map((b) => <button role="tab" aria-selected={br === b} class={br === b ? 'on' : ''} onClick={() => setBr(b)}>{NAME[b]}</button>)}
@@ -109,7 +109,7 @@ function CliCard() {
   const [, s] = useSite();
   return (
     <section class="panel inst" id="cli">
-      <h3>⌨️ {s.install.cliTitle}</h3>
+      <h2 class="h3">⌨️ {s.install.cliTitle}</h2>
       <p class="muted">{s.install.cliDesc}</p>
       <Code code={`npx github:wunianze666-netizen/parachute setup`} />
       <p class="muted small">{s.install.cliSetup}</p>
@@ -142,7 +142,7 @@ export function Install() {
       <p class="muted small">{s.install.detected(p.osName, p.browserName)}</p>
       <div class="inst-list">{order.map((o) => { const C = CARDS[o]; return <C />; })}</div>
       <section class="panel ff">
-        <h3>🛑 {t.ff_title}</h3>
+        <h2 class="h3">🛑 {t.ff_title}</h2>
         <p class="muted">{t.ff_lead}</p>
         <ol class="ff-list">{t.ff_items.map((x) => <li>{x}</li>)}</ol>
         <p class="muted"><b>{t.ff_exclude}</b></p>
@@ -152,7 +152,7 @@ export function Install() {
         <p class="muted small">{t.ff_exclude_note}</p>
       </section>
       <section class="panel">
-        <h3>📦 {t.install_lib}</h3>
+        <h2 class="h3">📦 {t.install_lib}</h2>
         <Code code={`npm i parachute-scan   # on npm soon\n\nimport { scan, redact } from 'parachute-scan';\nconst r = scan(html);\nif (r.score >= 50) refuse(r.findings);`} />
       </section>
     </div>
