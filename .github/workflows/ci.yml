@@ -11,3 +11,11 @@ jobs:
       - run: npm test
       - run: npm run build -w parachute-scan
       - run: npm run build -w parachute-web
+      - run: node scripts/build-bin.mjs && git diff --exit-code bin/parachute.mjs
+      - run: npm run bench
+      - name: CLI installs from a tarball in a clean folder
+        run: |
+          npm pack --pack-destination /tmp
+          cd "$(mktemp -d)" && npm i -g --prefix ./g /tmp/parachute-*.tgz
+          echo 'call 13812345678' | ./g/bin/parachute redact - | grep -q '\[PHONE_1\]'
+          ./g/bin/parachute --version

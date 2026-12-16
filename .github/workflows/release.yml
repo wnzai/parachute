@@ -1,0 +1,53 @@
+# Push a tag like v0.2.0 to build everything and create a GitHub Release.
+# Assets: web app zip, extension zips (Chrome, Edge, Firefox), CLI tarball
+# (npm i -g <url>), and SHA256SUMS. Release notes come from CHANGELOG.md.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions: { contents: write }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - name: Check the tag matches package.json
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          test "$(node -p "require('./package.json').version")" = "$v" || { echo "package.json version is not $v"; exit 1; }
+      - run: npm test
+      - name: Bundled CLI is up to date
+        run: node scripts/build-bin.mjs && git diff --exit-code bin/parachute.mjs
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm run build -w parachute-web
+      - run: npm run build:ext
+      - name: Collect assets
+        run: |
+          mkdir -p out
+          npm pack --pack-destination out
+          mv out/parachute-*.tgz out/parachute.tgz
+          (cd web/dist && zip -qrX ../../out/parachute-web.zip .)
+          cp extension/dist/parachute-extension-*.zip out/
+          (cd out && sha256sum * > SHA256SUMS)
+          cat out/SHA256SUMS
+      - name: Release notes from CHANGELOG.md
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" '$0 ~ "^## \\[?"v"\\]?" {on=1; next} /^## / && on {exit} on' CHANGELOG.md > notes.md
+          cat >> notes.md <<'MD'
+
+          ### Install
+          - **Web app, no install:** https://wunianze666-netizen.github.io/parachute/
+          - **CLI and MCP:** `npx github:wunianze666-netizen/parachute setup`, or `npm i -g https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute.tgz`
+          - **Extension:** download the zip for your browser below and follow the 3 steps on the [Install page](https://wunianze666-netizen.github.io/parachute/#/install).
+
+          Check a download: `sha256sum -c SHA256SUMS --ignore-missing`
+          MD
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Parachute ${{ github.ref_name }}
+          body_path: notes.md
+          files: out/*

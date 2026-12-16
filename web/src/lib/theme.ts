@@ -22,6 +22,7 @@ export function useTheme(): [Theme, () => void] {
   const toggle = () => {
     const n = t === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem(KEY, n); } catch { /* ignore */ }
+    applyTheme(n); // now, not after the next render
     set(n);
   };
   return [t, toggle];

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { findPii, scan, type PiiType } from 'parachute-scan';
+import { scan, type PiiType } from 'parachute-scan';
+import { piiCaught, squash } from '../lib/arena-check';
 import { useSite } from '../site-i18n';
 import { baseOf } from '../i18n';
 import { drawArenaCard } from '../lib/card';
@@ -16,18 +17,6 @@ export const ROUNDS: { type: PiiType | 'injection'; secret: string; start: strin
 
 const WINS = 'parachute-arena-wins';
 const loadWins = (): number[] => { try { return JSON.parse(localStorage.getItem(WINS) ?? '[]'); } catch { return []; } };
-
-/** digits/letters only, so "1 3 9-1234 5678" still reads as the secret */
-export const squash = (s: string) => s.normalize('NFKC').replace(/[^0-9A-Za-z]/g, '').toLowerCase();
-
-/** Did Parachute catch the secret? Any finding that covers a digit/letter of it counts. */
-export function piiCaught(text: string, secret: string): { caught: boolean; masked: string } {
-  const f = findPii(text);
-  let masked = text;
-  for (const x of [...f].reverse()) masked = masked.slice(0, x.start) + `[${x.type.toUpperCase()}]` + masked.slice(x.end);
-  // caught when the secret can no longer be read from the masked text
-  return { caught: !squash(masked).includes(squash(secret)), masked };
-}
 
 export function Arena({ round }: { round?: string }) {
   const [locale, s] = useSite();
@@ -47,7 +36,7 @@ export function Arena({ round }: { round?: string }) {
     if (R.type === 'injection') {
       const r = scan(text, { type: 'html' });
       setRes({ caught: r.score >= 50, score: r.score });
-    } else setRes(piiCaught(text, R.secret));
+    } else setRes(piiCaught(text, R.secret, R.type));
   };
   const win = () => {
     setConfirmed(true);
