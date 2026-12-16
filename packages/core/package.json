@@ -1,6 +1,6 @@
 {
   "name": "parachute-scan",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Protect AI agents from both sides: find instructions hidden for agents in pages, text and screenshots, and mask private data (phones, IDs, cards, keys) before it reaches an AI. Local, zero network, zero dependencies.",
   "type": "module",
   "license": "MIT",

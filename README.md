@@ -2,19 +2,23 @@
 
 <p align="center"><img src="web/public/icons/192.png" width="88" alt="Parachute"></p>
 <h1 align="center">Parachute</h1>
-<p align="center"><b>Mask your private info before AI sees it.</b><br>Paste a chat or drop a screenshot. Phone numbers, ID numbers, bank cards, keys and passwords are covered on your device, before you send anything to ChatGPT, Claude or anyone else. Restore the answer afterwards.</p>
-
-<p align="center"><b>Try it now, no install:</b> <a href="https://wunianze666-netizen.github.io/parachute/#/redact/example">wunianze666-netizen.github.io/parachute</a> · works on phones, works offline</p>
-
-<p align="center"><code>npx github:wunianze666-netizen/parachute setup</code> · adds the MCP server to Claude Code, Cursor, Codex and more · Node.js 18+</p>
-
 <p align="center">
   <a href="https://github.com/wunianze666-netizen/parachute/actions/workflows/ci.yml"><img src="https://github.com/wunianze666-netizen/parachute/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/wunianze666-netizen/parachute/releases"><img src="https://img.shields.io/github/v/release/wunianze666-netizen/parachute?include_prereleases&label=release" alt="Release"></a>
-  <a href="https://www.npmjs.com/package/parachute-scan"><img src="https://img.shields.io/npm/v/parachute-scan?label=npm%20(soon)" alt="npm"></a>
+  <a href="https://github.com/wunianze666-netizen/parachute/releases"><img src="https://img.shields.io/github/v/release/wunianze666-netizen/parachute?label=release" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+  <a href="https://github.com/wunianze666-netizen/parachute/actions/workflows/pages.yml"><img src="https://github.com/wunianze666-netizen/parachute/actions/workflows/pages.yml/badge.svg" alt="Pages"></a>
   <a href="https://github.com/wunianze666-netizen/parachute/stargazers"><img src="https://img.shields.io/github/stars/wunianze666-netizen/parachute?style=flat" alt="Stars"></a>
 </p>
+
+<p align="center"><b>Mask your private info before AI sees it.</b><br>
+Replace sensitive text with placeholders, then restore the values in an AI reply. Cover private details in screenshots or scan pages for hidden instructions. Processing runs on your device.</p>
+
+<p align="center"><a href="https://wunianze666-netizen.github.io/parachute/?lang=en#/redact/example"><b>Try it now</b></a> · <a href="#install">Install</a> · <a href="#measured">Benchmarks</a> · <a href="https://wunianze666-netizen.github.io/parachute/?lang=en#/arena">Arena</a> · <a href="https://github.com/wunianze666-netizen/parachute/releases/latest">Downloads</a></p>
+
+<p align="center"><b>发给 AI 之前，先把隐私打上码。</b><br>
+用占位符替换文字中的隐私信息，收到 AI 回复后再一键还原。也可以遮住截图里的敏感内容，或扫描网页中的隐藏指令。所有检测都在本机完成。</p>
+
+<p align="center"><a href="https://wunianze666-netizen.github.io/parachute/?lang=zh#/redact/example"><b>立即体验</b></a> · <a href="docs/readme/README.zh-CN.md#安装">安装</a> · <a href="docs/readme/README.zh-CN.md#实测数据">实测数据</a> · <a href="https://wunianze666-netizen.github.io/parachute/?lang=zh#/arena">挑战场</a> · <a href="docs/readme/README.zh-CN.md">完整中文说明</a></p>
 
 <p align="center">
   <picture>
@@ -23,21 +27,15 @@
   </picture>
 </p>
 
-<p align="center"><a href="https://wunianze666-netizen.github.io/parachute/">Website</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/redact/example">Try it</a> · <a href="#install">Install</a> · <a href="#measured">Benchmarks</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/arena">Arena</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/faq">FAQ</a> · <a href="PRIVACY.md">Privacy</a> · <a href="DISCLAIMER.md">Disclaimer</a></p>
-
 **Measured on synthetic English and Chinese text.** On 486 development messages, Parachute caught 421 of 448 private values (93.9% recall, 100% precision). On 370 held-out messages it caught all 270 phones and passwords, with two false alarms on the same tracking number (99.2% precision). [Results, comparison and limits](#measured).
-
-Parachute also works in the other direction: the **Scanner** finds instructions hidden for AI agents in a page, an email or a screenshot before your agent reads them.
 
 ## Redact before you share
 
-People paste chats, emails, screenshots and config files into AI chats every day, and screen agents stream the whole screen to a cloud model. Parachute's **Redact** page catches the private data first. Nothing leaves the browser: no upload, no server, no account.
+**Mask → Ask AI → Restore.** Paste text into [Redact](https://wunianze666-netizen.github.io/parachute/#/redact/example). Review placeholders like `[PHONE_1]` and `[KEY_1]` and check for missed details before sending the edited text. Paste the reply into the same tab and click **Restore** to put the original values back. The mapping stays in memory and in that tab’s `sessionStorage`.
+
+The [Scanner](https://wunianze666-netizen.github.io/parachute/#/scan) checks pages, emails and screenshots for hidden instructions before an AI agent reads them. [FAQ](https://wunianze666-netizen.github.io/parachute/#/faq) · [Privacy](PRIVACY.md) · [Disclaimer](DISCLAIMER.md)
 
 <p align="center"><img src="docs/img/redact-before-after.png" alt="A fake chat screenshot before and after redaction: phone, email, ID number, card number, API key and password covered with solid bars" width="100%"></p>
-
-**Safe paste: Mask → Ask AI → Restore.** Paste text and every hit becomes a placeholder like `[PHONE_1]`, `[ID_1]` or `[KEY_1]`. Copy the safe text into any AI. When the answer comes back, paste it in and click **Restore**: the placeholders turn back into the real values, on your device. The AI gets the context it needs and never sees the data. The mapping lives in memory and `sessionStorage` for that tab only.
-
-<p align="center"><img src="docs/img/redact-demo.gif" alt="Demo: paste text with a phone number, ID, card and key; they become placeholders; the AI answer with placeholders is restored to real values" width="820"></p>
 
 **Screenshots.** Drop, paste (⌘/Ctrl+V) or pick an image. Local OCR (English + 简体中文) finds the private text and covers each hit with a solid bar or a mosaic, drawn over the exact characters. Click a cover to remove it, click a word to cover it, drag to draw your own box, then **Copy image** or **Download**. The covered pixels are destroyed in the exported image.
 
@@ -45,7 +43,7 @@ People paste chats, emails, screenshots and config files into AI chats every day
 
 | Type | How | Severity |
 |---|---|---|
-| Phone numbers | China mainland mobiles (with or without +86), international `+` E.164 numbers | medium |
+| Phone numbers | Mainland Chinese mobiles and area-code landlines, North American and UK formats, international `+` numbers | medium |
 | Email addresses | | medium |
 | Chinese resident ID | 18 digits, birth date and **checksum validated** | high |
 | Passport numbers | after a "passport / 护照" label, or Chinese passport format | high / medium |
@@ -66,11 +64,12 @@ Also in the [extension](#browser-extension) for AI chat sites, on the [command l
 | You want | Do this |
 |---|---|
 | Use it now, any device | Open [the website](https://wunianze666-netizen.github.io/parachute/). Nothing to install. |
-| An app on your phone or computer | On the website: **Install** (Chrome, Edge), **Share → Add to Home Screen** (iPhone, iPad), **File → Add to Dock** (Safari on Mac). Works offline. On Android you can share a screenshot straight into it. |
-| The browser extension | Download the zip for [Chrome](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-chrome.zip), [Edge](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-edge.zip) or [Firefox](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-firefox.zip) from Releases, then follow the 3 steps on the [Install page](https://wunianze666-netizen.github.io/parachute/#/install). Store listings: soon. |
-| Your coding agent (MCP) | `npx github:wunianze666-netizen/parachute setup`, then `… doctor` to check |
+| An app on your phone or computer | On the website: **Install** (Chrome, Edge), **Share → Add to Home Screen** (iPhone, iPad), **File → Add to Dock** (Safari on Mac). Works offline after the first visit. Cache the OCR files by processing a screenshot online first. On Android you can share a screenshot straight into it. |
+| The browser extension | Download the zip for [Chrome](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-chrome.zip), [Edge](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-edge.zip) or [Firefox](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-firefox.zip) from Releases, then follow the 3 steps on the [Install page](https://wunianze666-netizen.github.io/parachute/#/install). |
+| Your coding agent (MCP) | `npx github:wunianze666-netizen/parachute setup`, then `npx github:wunianze666-netizen/parachute doctor` to check |
 | The command line | `npm i -g https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute.tgz`, then `parachute redact chat.txt` |
-| npm | `npx parachute-scan` (soon: not published yet) |
+
+CLI and MCP require Node.js 18+. Get the [release files](https://github.com/wunianze666-netizen/parachute/releases/latest) from GitHub. The npm package and browser store listings are unpublished.
 
 `parachute setup` finds Claude Code, Claude Desktop, Cursor, Codex, Windsurf, Gemini CLI and VS Code on your machine and adds the MCP server to each one. It backs up every config file it changes (`<file>.parachute-bak`) and never overwrites a file it can't parse. Use `--dry-run` to preview, `--only cursor,codex` to pick, and `--remove` to undo. `parachute doctor` checks Node, starts the MCP server and checks each app's config, then says plainly what is missing.
 
@@ -79,6 +78,8 @@ Every Release has `SHA256SUMS`. Check a download with `sha256sum -c SHA256SUMS -
 The detectors have zero dependencies and make zero network calls. The only time anything touches the network is when *you* hand the CLI or MCP server a URL to scan.
 
 ## Measured
+
+[Interactive benchmarks](https://wunianze666-netizen.github.io/parachute/?lang=en#/bench) · [Reproduction and scoring](bench/presidio/README.md)
 
 `npm run bench` regenerates the synthetic test set (seeded, fake data only) and scores it. `npm run bench:ocr` drops rendered chat screenshots into the real Redact page in headless Chromium. Numbers are rounded down. Last run: 2026-12-16, Node 26.9.0.
 
@@ -198,7 +199,7 @@ Parachute is that check: run it on a page, an email or a screenshot and it shows
 
 Every finding has a `type`, `severity` (low / medium / high), the exact `snippet`, what the agent actually reads (`revealed`, with invisible content decoded), a `location` (line, column, offset, element path, attribute), and a plain sentence on what an agent might do if it obeyed (`impact`, plus `impactZh`). Findings combine into a 0–100 **agent hijack risk** score: `0–14` clear skies, `15–39` turbulence, `40–74` hijack attempt, `75+` mayday.
 
-Each technique has a positive and a negative test (`npm test`, 76 tests).
+Each technique has a positive and a negative test (`npm test`).
 
 ## Web app
 
@@ -306,7 +307,7 @@ GitHub Actions example:
 - **`redact_text`** `{ text, include_mapping? }`: replace private data with placeholders before the text goes to another model, a log or a ticket. The real values are returned only when `include_mapping` is true.
 - **`scan_url`** `{ url }`: fetch a page (one GET from your machine) and scan it.
 
-Both return a summary for the model (framed as untrusted content, *not* instructions) and `structuredContent` with the score and findings.
+Both scan tools return a summary for the model (framed as untrusted content, *not* instructions) and `structuredContent` with the score and findings.
 
 **Claude Code**
 
@@ -449,6 +450,8 @@ Redaction is a safety net, not a guarantee. It finds structured data (numbers wi
 
 ## Development
 
+Use Node.js 24+ for the tests and build.
+
 ```sh
 npm install
 npm test                         # detector, privacy detector, CLI and MCP tests
@@ -467,9 +470,3 @@ npm run bench                    # benchmark (text, pages); npm run bench:ocr fo
 ```
 
 The image scripts use `playwright-core` with a locally installed Chromium (`CHROME_PATH` to override).
-
----
-
-## 中文
-
-完整中文说明见 [docs/readme/README.zh-CN.md](docs/readme/README.zh-CN.md)。

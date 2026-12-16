@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "parachute-scan": "0.1.0",
+    "parachute-scan": "0.2.0",
     "preact": "^10.27.0",
     "tesseract.js": "^7.0.0"
   },
