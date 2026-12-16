@@ -2,7 +2,7 @@
 // Redact page (web/dist, served locally, OCR fully offline). A value counts as
 // covered when the page draws a box of the right type over it. Clean
 // screenshots measure boxes drawn where there is nothing private.
-// Needs a built site: npm run build -w parachute-web
+// Needs a built site (npm run build -w parachute-web) and the generated set (npm run bench).
 //   npm run bench:ocr   -> bench/ocr-results.json (picked up by npm run bench)
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';

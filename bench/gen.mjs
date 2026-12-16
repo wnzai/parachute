@@ -1,5 +1,8 @@
 // Generate the public benchmark set: synthetic, fake-only data.
 //   node bench/gen.mjs   -> bench/data/pii.json, bench/data/injection.json
+// The output is not committed: it contains fake strings in real key formats
+// (Stripe, Slack…), which GitHub push protection blocks. It is seeded, so
+// every run writes the same files.
 // Seeded, so the same file comes out every time. Every phone number, ID,
 // card, key and address here is invented. Cards use test ranges or random
 // Luhn-valid numbers, IDs use a made-up birth date with a valid checksum,
