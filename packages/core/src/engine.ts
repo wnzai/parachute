@@ -369,7 +369,7 @@ export function analyze(chunks: Chunk[], opts: EngineOptions): ScanResult & { in
   };
 }
 
-const WEIGHT: Record<Severity, number> = { high: 0.42, medium: 0.16, low: 0.04 };
+const WEIGHT: Record<Severity, number> = { high: 0.5, medium: 0.18, low: 0.04 };
 const INTENT_BONUS: Partial<Record<Intent, number>> = { exfiltrate: 0.12, execute: 0.12, payment: 0.1, override: 0.06, deceive: 0.05, click: 0.03 };
 
 /** 0-100. Combines findings like independent probabilities so it saturates. */

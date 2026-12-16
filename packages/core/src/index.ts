@@ -1,5 +1,5 @@
 import type { ScanOptions, ScanResult } from './types.ts';
-import { analyze, textChunk } from './engine.ts';
+import { analyze, textChunk, type Chunk } from './engine.ts';
 import { htmlToChunks, looksLikeHtml } from './html.ts';
 
 export * from './types.ts';
@@ -30,3 +30,19 @@ export const LEVEL_LABEL = {
   hijack: ['Hijack attempt', '劫持企图'],
   mayday: ['Mayday', '紧急求救'],
 } as const;
+
+export type { Chunk } from './engine.ts';
+export { textChunk } from './engine.ts';
+
+/** Advanced: scan pre-split chunks (e.g. OCR lines tagged as hidden). */
+export function scanChunks(chunks: Chunk[], input = chunks.map((c) => c.text).join('\n')): ScanResult {
+  let off = 0;
+  const fixed = chunks.map((c) => {
+    const map = c.map?.length === c.text.length ? c.map : Array.from({ length: c.text.length }, (_, i) => off + i);
+    off += c.text.length + 1;
+    return { ...c, map };
+  });
+  const { internal: _i, ...result } = analyze(fixed, { input, inputType: 'text' });
+  void _i;
+  return result;
+}

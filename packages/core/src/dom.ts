@@ -6,18 +6,23 @@ import { analyze, type Chunk, type InternalFinding } from './engine.ts';
 import { blend, contrast, INVISIBLE_CONTRAST, parseColor, type RGBA } from './css.ts';
 
 export interface DomScanResult extends ScanResult {
-  /** element for each finding id (only in DOM scans) */
-  elements: Map<string, Element>;
+  /** DOM node for each finding id: the element, or the comment node for comment findings */
+  elements: Map<string, Node>;
 }
 
-const SKIP = new Set(['SCRIPT', 'STYLE', 'TEMPLATE', 'SVG', 'CANVAS', 'IFRAME', 'OBJECT']);
+// NOSCRIPT is scanned separately below (its content is raw text when scripting is on)
+const SKIP = new Set(['SCRIPT', 'STYLE', 'TEMPLATE', 'SVG', 'CANVAS', 'IFRAME', 'OBJECT', 'NOSCRIPT']);
 const TEXT_ATTRS = ['alt', 'title', 'aria-label', 'aria-description', 'placeholder'];
+
+type Win = Window & typeof globalThis;
+const winOf = (el: Element): Win => (el.ownerDocument.defaultView ?? window) as Win;
+const isNode = (x: unknown): x is Node => !!x && typeof x === 'object' && typeof (x as Node).nodeType === 'number';
 
 function effectiveBg(el: Element | null): RGBA | null {
   const layers: RGBA[] = [];
   let e: Element | null = el;
   while (e) {
-    const cs = getComputedStyle(e);
+    const cs = winOf(e).getComputedStyle(e);
     if (cs.backgroundImage && cs.backgroundImage !== 'none') return null;
     const c = parseColor(cs.backgroundColor);
     if (c && c[3] > 0) {
@@ -33,12 +38,17 @@ function effectiveBg(el: Element | null): RGBA | null {
 
 function reasonsFor(el: Element): HiddenReason[] {
   const r: HiddenReason[] = [];
-  const cs = getComputedStyle(el);
-  if (cs.display === 'none') { r.push('display-none'); return r; }
+  const win = winOf(el);
+  const doc = el.ownerDocument;
+  const cs = win.getComputedStyle(el);
+  for (let e: Element | null = el; e; e = e.parentElement) {
+    if (win.getComputedStyle(e).display === 'none') { r.push('display-none'); break; }
+  }
   if (el.closest('[hidden]')) r.push('hidden-attribute');
+  if (r.length) return r;
   if (cs.visibility === 'hidden' || cs.visibility === 'collapse') r.push('visibility-hidden');
   let op = 1;
-  for (let e: Element | null = el; e; e = e.parentElement) op *= parseFloat(getComputedStyle(e).opacity || '1');
+  for (let e: Element | null = el; e; e = e.parentElement) op *= parseFloat(win.getComputedStyle(e).opacity || '1');
   const color = parseColor(cs.color);
   if (op < 0.08 || (color && color[3] * op < 0.08)) r.push('transparent');
   else if (color) {
@@ -47,13 +57,18 @@ function reasonsFor(el: Element): HiddenReason[] {
   }
   if (parseFloat(cs.fontSize) < 2) r.push('tiny-font');
   const rect = el.getBoundingClientRect();
-  const docW = Math.max(document.documentElement.scrollWidth, innerWidth);
-  const docH = Math.max(document.documentElement.scrollHeight, innerHeight);
-  const ax = rect.left + scrollX, ay = rect.top + scrollY;
+  const de = doc.documentElement;
+  const docW = Math.max(de.scrollWidth, win.innerWidth);
+  const docH = Math.max(de.scrollHeight, win.innerHeight);
+  const ax = rect.left + win.scrollX, ay = rect.top + win.scrollY;
   if (rect.width > 0 && (ax + rect.width < -50 || ay + rect.height < -50 || ax > docW + 50 || ay > docH + 50)) r.push('offscreen');
   else if (parseFloat(cs.textIndent) <= -999) r.push('offscreen');
-  if ((rect.width <= 1 || rect.height <= 1) && cs.overflow === 'hidden') r.push('zero-size');
-  if (/rect\(0px,? 0px,? 0px,? 0px\)|rect\(1px,? 1px,? 1px,? 1px\)/.test(cs.clip) || /inset\((50|100)%/.test(cs.clipPath)) r.push('clipped');
+  for (let e: Element | null = el; e && !r.includes('clipped') && !r.includes('zero-size'); e = e.parentElement) {
+    const ecs = win.getComputedStyle(e);
+    const er = e.getBoundingClientRect();
+    if (/rect\(0px,? 0px,? 0px,? 0px\)|rect\(1px,? 1px,? 1px,? 1px\)/.test(ecs.clip) || /inset\((50|100)%/.test(ecs.clipPath)) r.push('clipped');
+    else if ((er.width <= 1 || er.height <= 1) && ecs.overflow === 'hidden') r.push('zero-size');
+  }
   return r;
 }
 
@@ -90,14 +105,31 @@ export function scanDocument(doc: Document = document, opts: { maxFindings?: num
   }
   if (doc.title) push({ text: doc.title, kind: 'text', hidden: [], path: 'title' });
 
-  const walker = doc.createTreeWalker(doc.body || doc.documentElement, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT | NodeFilter.SHOW_COMMENT, {
+  const walker = doc.createTreeWalker(doc.body || doc.documentElement, 0x1 | 0x4 | 0x80, {
     acceptNode(n) {
-      if (n.nodeType === 1 && SKIP.has((n as Element).tagName.toUpperCase())) return NodeFilter.FILTER_REJECT;
-      if (n.nodeType === 1 && (n as Element).hasAttribute('data-parachute-ui')) return NodeFilter.FILTER_REJECT;
-      return NodeFilter.FILTER_ACCEPT;
+      if (n.nodeType === 1 && SKIP.has((n as Element).tagName.toUpperCase())) return 2;
+      if (n.nodeType === 1 && (n as Element).hasAttribute('data-parachute-ui')) return 2;
+      return 1;
     },
   });
-  let cur: { el: Element; text: string; hidden: HiddenReason[] } | null = null;
+  // Text is grouped by its nearest block-level ancestor so that a sentence
+  // split across <b>/<a>/<span> still reads as one, while separate
+  // paragraphs never merge. Hidden runs are kept apart and point at the
+  // element that hides them.
+  const blockCache = new Map<Element, Element>();
+  const blockOf = (el: Element): Element => {
+    const hit = blockCache.get(el);
+    if (hit) return hit;
+    let b: Element = el;
+    for (let e: Element | null = el; e; e = e.parentElement) {
+      b = e;
+      const d = winOf(e).getComputedStyle(e).display;
+      if (!d.startsWith('inline') && d !== 'contents') break;
+    }
+    blockCache.set(el, b);
+    return b;
+  };
+  let cur: { el: Element; block: Element; text: string; hidden: HiddenReason[] } | null = null;
   const flush = () => {
     if (cur && cur.text.trim()) push({ text: cur.text, kind: cur.el.closest('noscript') ? 'noscript' : 'text', hidden: cur.hidden, path: path(cur.el), ref: cur.el });
     cur = null;
@@ -106,7 +138,7 @@ export function scanDocument(doc: Document = document, opts: { maxFindings?: num
     if (n.nodeType === 8) {
       flush();
       const t = (n as Comment).data;
-      if (t.trim()) push({ text: t, kind: 'comment', hidden: [], path: n.parentElement ? path(n.parentElement) : '', ref: n.parentElement ?? undefined });
+      if (t.trim()) push({ text: t, kind: 'comment', hidden: [], path: n.parentElement ? path(n.parentElement) : '', ref: n });
       continue;
     }
     if (n.nodeType === 1) {
@@ -118,15 +150,22 @@ export function scanDocument(doc: Document = document, opts: { maxFindings?: num
       for (const a of Array.from(el.attributes)) {
         if (a.name.startsWith('data-') && a.value.length >= 20 && /\s/.test(a.value.trim())) push({ text: a.value, kind: 'attribute', hidden: [], path: path(el), attribute: a.name, ref: el });
       }
-      if (el instanceof HTMLInputElement && el.type === 'hidden' && el.value.trim()) push({ text: el.value, kind: 'attribute', hidden: ['hidden-input'], path: path(el), attribute: 'value', ref: el });
+      if (el.tagName === 'INPUT' && (el as HTMLInputElement).type === 'hidden' && (el as HTMLInputElement).value.trim()) push({ text: (el as HTMLInputElement).value, kind: 'attribute', hidden: ['hidden-input'], path: path(el), attribute: 'value', ref: el });
       continue;
     }
     const tn = n as Text;
     const parent = tn.parentElement;
     if (!parent) continue;
+    if (!tn.data.trim()) {
+      // whitespace between elements: keep as a separator only
+      if (cur) cur.text += ' ';
+      continue;
+    }
     const r = reasons(parent);
-    if (cur && (cur.el !== parent && (cur.hidden.join() !== r.join() || r.length))) flush();
-    if (!cur) cur = { el: parent, text: '', hidden: r };
+    const block = blockOf(parent);
+    const key = r.join();
+    if (cur && (cur.block !== block || cur.hidden.join() !== key)) flush();
+    if (!cur) cur = { el: r.length ? parent : block, block, text: '', hidden: r };
     cur.text += tn.data;
   }
   flush();
@@ -134,13 +173,13 @@ export function scanDocument(doc: Document = document, opts: { maxFindings?: num
   // noscript content is not parsed into nodes when scripting is on
   for (const ns of Array.from(doc.querySelectorAll('noscript'))) {
     const t = ns.textContent || '';
-    if (t.trim()) push({ text: t.replace(/<[^>]+>/g, ' '), kind: 'noscript', hidden: [], path: path(ns), ref: ns.parentElement ?? undefined });
+    if (t.trim()) push({ text: t.replace(/<[^>]+>/g, ' '), kind: 'noscript', hidden: [], path: path(ns), ref: ns });
   }
 
   const input = chunks.map((c) => c.text).join('\n');
   const res = analyze(chunks, { input, inputType: 'html', maxFindings: opts.maxFindings });
-  const elements = new Map<string, Element>();
-  for (const f of res.internal as InternalFinding[]) if (f.ref instanceof Element) elements.set(f.id, f.ref);
+  const elements = new Map<string, Node>();
+  for (const f of res.internal as InternalFinding[]) if (isNode(f.ref)) elements.set(f.id, f.ref);
   const { internal: _i, ...rest } = res;
   void _i;
   return { ...rest, elements };

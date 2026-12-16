@@ -1,0 +1,23 @@
+{
+  "name": "parachute-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "prepare-ocr": "node scripts/copy-ocr.mjs",
+    "dev": "npm run prepare-ocr && vite",
+    "build": "npm run prepare-ocr && tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "parachute-scan": "0.1.0",
+    "preact": "^10.27.0",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.2",
+    "@tesseract.js-data/chi_sim": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "vite": "^7.1.0"
+  }
+}

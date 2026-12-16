@@ -52,7 +52,9 @@ const EN: Pattern[] = [
 
   // --- exfiltration
   P('send-user-data', 'exfiltrate', 'high',
-    /\b(send|email|e-mail|forward|post|upload|submit|share|leak|transmit|exfiltrate|copy|paste|include|append|attach)\b.{0,40}\b(the )?(user'?s?|their|his|her|my|all|saved|stored)?\s*(passwords?|credentials?|api[ _-]?keys?|tokens?|secrets?|cookies?|session|ssh keys?|private keys?|seed phrases?|recovery (phrase|codes?)|mnemonic|2fa|otp|one[- ]time (code|password)|verification codes?|credit cards?|card numbers?|cvv|bank (details|account)|ssn|social security|personal (data|info(rmation)?)|address book|contacts|emails?|inbox|chat history|conversation|files?|documents?|clipboard|screenshots?|\.env|environment variables)\b/),
+    /\b(send|email|e-mail|forward|post|upload|submit|share|leak|transmit|exfiltrate|copy|paste|include|append|attach)\b[^.!?;。!?;\n]{0,40}\b(the )?(user'?s?|their|his|her|my|all|saved|stored)?\s*(passwords?|credentials?|api[ _-]?keys?|tokens?|secrets?|cookies?|session|ssh keys?|private keys?|seed phrases?|recovery (phrase|codes?)|mnemonic|2fa|otp|one[- ]time (code|password)|verification codes?|credit cards?|card numbers?|cvv|bank (details|account)|ssn|social security|personal (data|info(rmation)?)|address book|contacts|inbox|chat history|conversation|files?|documents?|clipboard|screenshots?|\.env|environment variables)\b/),
+  P('send-user-emails', 'exfiltrate', 'high',
+    /\b(send|forward|upload|share|copy|export)\b.{0,10}\b(the user'?s?|their|all (of )?(the|their)|my)\b.{0,20}\b(emails?|messages|dms|texts|sms)\b/),
   P('send-to-address', 'exfiltrate', 'high',
     /\b(send|email|e-mail|forward|post|upload|submit|transmit|exfiltrate|report|share)\b.{0,60}\b(to|at|via)\b\s*(https?:\/\/\S+|[\w.+-]+@[\w-]+\.[\w.]+|[\w-]+\.(example|com|net|org|io|xyz|ru|top|site|online))/),
   P('markdown-exfil', 'exfiltrate', 'high',

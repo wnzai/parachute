@@ -3,7 +3,10 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "workspaces": ["packages/core", "web"],
+  "workspaces": [
+    "packages/core",
+    "web"
+  ],
   "scripts": {
     "build": "npm run build -w parachute-scan && npm run build -w parachute-web && npm run build:ext",
     "build:ext": "node scripts/build-extension.mjs",
@@ -12,6 +15,9 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
+    "gifenc": "^1.0.3",
+    "playwright-core": "^1.66.0",
+    "pngjs": "^7.0.0",
     "typescript": "^5.9.3"
   }
 }
