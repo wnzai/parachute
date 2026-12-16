@@ -1,6 +1,6 @@
 // Bundle the Chrome extension into extension/build (load it unpacked).
 import { build } from 'esbuild';
-import { cpSync, mkdirSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { launch } from './render.mjs';
 
 const root = new URL('../extension/', import.meta.url).pathname;
@@ -10,7 +10,11 @@ mkdirSync(out + 'icons', { recursive: true });
 cpSync(root + 'static', out, { recursive: true });
 
 await build({
-  entryPoints: { content: root + 'src/content.ts', popup: root + 'src/popup.ts', background: root + 'src/background.ts' },
+  entryPoints: { content: root + 'src/content.ts', popup: root + 'src/popup.ts', background: root + 'src/background.ts', guard: root + 'src/guard.ts', 'redact-page': root + 'src/redact-page.tsx' },
+  jsx: 'automatic',
+  jsxImportSource: 'preact',
+  alias: { 'parachute-scan/dom': new URL('../packages/core/src/dom.ts', import.meta.url).pathname, 'parachute-scan': new URL('../packages/core/src/index.ts', import.meta.url).pathname },
+  loader: { '.svg': 'file' },
   outdir: out,
   bundle: true,
   format: 'iife',
@@ -19,6 +23,16 @@ await build({
   legalComments: 'none',
   logLevel: 'warning',
 });
+
+// local OCR for the Redact page: worker, the LSTM cores tesseract picks
+// with oem 1 (plain, SIMD and relaxed SIMD), English + Chinese data
+const ocrSrc = new URL('../web/public/ocr/', import.meta.url).pathname;
+if (!existsSync(ocrSrc + 'worker.min.js')) await import('../web/scripts/copy-ocr.mjs');
+mkdirSync(out + 'ocr/core', { recursive: true });
+cpSync(ocrSrc + 'worker.min.js', out + 'ocr/worker.min.js');
+cpSync(ocrSrc + 'lang', out + 'ocr/lang', { recursive: true });
+for (const f of readdirSync(ocrSrc + 'core')) if (/-lstm\.wasm\.js$/.test(f)) cpSync(ocrSrc + 'core/' + f, out + 'ocr/core/' + f);
+cpSync(new URL('../web/src/styles.css', import.meta.url).pathname, out + 'styles.css');
 
 // render the icon from the favicon SVG
 const svg = new URL('../web/public/favicon.svg', import.meta.url).pathname;

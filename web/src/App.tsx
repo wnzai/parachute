@@ -4,6 +4,7 @@ import { Home } from './pages/Home';
 import { Scanner } from './pages/Scanner';
 import { Museum } from './pages/Museum';
 import { Install } from './pages/Install';
+import { Redact } from './pages/Redact';
 
 export function App() {
   const [lang, t] = useLang();
@@ -17,6 +18,7 @@ export function App() {
       <header class="top">
         <a href="#/" class="brand"><img src="favicon.svg" alt="" width="28" height="28" /> Parachute</a>
         <nav>
+          {link('redact', '🙈 ' + t.nav_redact)}
           {link('scan', t.nav_scan)}
           {link('museum', t.nav_museum)}
           {link('install', t.nav_install)}
@@ -28,6 +30,7 @@ export function App() {
       </header>
       <main>
         {route.page === 'home' && <Home />}
+        {route.page === 'redact' && <Redact mode={route.id} />}
         {route.page === 'scan' && <Scanner />}
         {route.page === 'museum' && <Museum id={route.id} />}
         {route.page === 'install' && <Install />}

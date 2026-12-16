@@ -2,7 +2,7 @@
 // parachute-scan CLI: scan a URL, file or stdin for instructions hidden for AI agents.
 
 import { readFileSync } from 'node:fs';
-import { scan, LEVEL_LABEL, type Finding, type ScanResult } from './index.ts';
+import { scan, LEVEL_LABEL, redact, type Finding, type ScanResult } from './index.ts';
 import { fetchPage } from './fetch.ts';
 
 const VERSION = '0.1.0';
@@ -12,6 +12,12 @@ const HELP = `
 
   Usage
     parachute-scan <url | file | -> [options]
+    parachute-scan redact <file | -> [--json]
+
+  redact             mask private data (phones, IDs, cards, keys, passwords…)
+                     with placeholders like [PHONE_1] before you paste text
+                     into an AI. --json also prints the placeholder mapping.
+                     Fully local; never touches the network.
 
   Options
     --json             print the full result as JSON
@@ -149,7 +155,39 @@ function render(r: ScanResult, source: string, c: ReturnType<typeof paint>, quie
 
 // ------------------------------------------------------------------ main
 
+async function redactCmd(argv: string[]) {
+  let target: string | undefined;
+  let json = false;
+  for (const x of argv) {
+    if (x === '--json') json = true;
+    else if (x === '-h' || x === '--help') { process.stdout.write(HELP); process.exit(0); }
+    else if (x === '-' || !x.startsWith('-')) { if (target) die('only one target allowed'); target = x; }
+    else die(`unknown option ${x}`);
+  }
+  if (!target) {
+    if (process.stdin.isTTY) die('redact needs a file or - for stdin');
+    target = '-';
+  }
+  if (/^https?:\/\//i.test(target)) die('redact works on local text only: pass a file or -');
+  let input: string;
+  try { input = target === '-' ? await readStdin() : readFileSync(target, 'utf8'); }
+  catch (e) { die((e as Error).message); }
+  const r = redact(input);
+  if (json) {
+    const mapping = Object.fromEntries(Object.entries(r.vault.items).map(([k, v]) => [`[${k}]`, v.value]));
+    process.stdout.write(JSON.stringify({
+      text: r.text,
+      mapping,
+      findings: r.findings.map((f) => ({ type: f.type, severity: f.severity, placeholder: f.placeholder, masked: f.masked, start: f.start, end: f.end })),
+    }, null, 2) + '\n');
+  } else {
+    process.stdout.write(r.text);
+    if (process.stderr.isTTY) process.stderr.write(`\n🪂 parachute: masked ${r.findings.length} private item(s)\n`);
+  }
+}
+
 async function main() {
+  if (process.argv[2] === 'redact') return redactCmd(process.argv.slice(3));
   const args = parseArgs(process.argv.slice(2));
   if (!args.target) {
     if (process.stdin.isTTY) { process.stdout.write(HELP); process.exit(2); }

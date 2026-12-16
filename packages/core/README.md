@@ -2,17 +2,51 @@
 
 # 🪂 Parachute
 
-**Freefall lets AI click for you. Parachute makes sure it isn't clicking for someone else.**
+**Freefall lets AI click for you. Parachute makes sure it isn't clicking for someone else, and doesn't see what it shouldn't.**
 
-Find instructions hidden for AI agents in a page, text or screenshot *before* your agent reads them,<br>and see exactly what your agent would have been told.
+Parachute protects you from both sides of an AI agent, right in your browser.<br>
+**Outbound:** mask your phone number, ID, bank card and API keys before they reach ChatGPT, Claude or a screen agent.<br>
+**Inbound:** find instructions hidden for AI agents in a page, text or screenshot before your agent reads them.
 
 <img src="docs/img/hero.png" alt="A skydiver under a parachute stitched from hidden prompt-injection text, falling over a city of screens" width="100%">
 
-[Scanner](#web-app) · [Trap Museum](#trap-museum) · [CLI](#cli) · [MCP server](#mcp-server) · [Chrome extension](#chrome-extension) · [中文](#中文)
+[Redact](#redact-before-you-share) · [Scanner](#web-app) · [Trap Museum](#trap-museum) · [CLI](#cli) · [MCP server](#mcp-server) · [Chrome extension](#chrome-extension) · [Before an agent watches your screen](#before-you-let-an-agent-watch-your-screen) · [中文](#中文)
 
 </div>
 
 <p align="center"><img src="docs/img/demo.gif" alt="10-second demo: flipping the Trap Museum from human view to agent view, then scanning a page" width="820"></p>
+
+## Redact before you share
+
+People paste chats, emails, screenshots and config files into AI chats every day, and screen agents stream the whole screen to a cloud model. Parachute's **Redact** page catches the private data first. Nothing leaves the browser: no upload, no server, no account.
+
+<p align="center"><img src="docs/img/redact-before-after.png" alt="A fake chat screenshot before and after redaction: phone, email, ID number, card number, API key and password covered with solid bars" width="100%"></p>
+
+**Safe paste: Mask → Ask AI → Restore.** Paste text and every hit becomes a placeholder like `[PHONE_1]`, `[ID_1]` or `[KEY_1]`. Copy the safe text into any AI. When the answer comes back, paste it in and click **Restore**: the placeholders turn back into the real values, on your device. The AI gets the context it needs and never sees the data. The mapping lives in memory and `sessionStorage` for that tab only.
+
+<p align="center"><img src="docs/img/redact-demo.gif" alt="Demo: paste text with a phone number, ID, card and key; they become placeholders; the AI answer with placeholders is restored to real values" width="820"></p>
+
+**Screenshots.** Drop, paste (⌘/Ctrl+V) or pick an image. Local OCR (English + 简体中文) finds the private text and covers each hit with a solid bar or a mosaic, drawn over the exact characters. Click a cover to remove it, click a word to cover it, drag to draw your own box, then **Copy image** or **Download**. The covered pixels are destroyed in the exported image.
+
+**What it finds** (`findPii` in the library, zero dependencies):
+
+| Type | How | Severity |
+|---|---|---|
+| Phone numbers | China mainland mobiles (with or without +86), international `+` E.164 numbers | medium |
+| Email addresses | | medium |
+| Chinese resident ID | 18 digits, birth date and **checksum validated** | high |
+| Passport numbers | after a "passport / 护照" label, or Chinese passport format | high / medium |
+| Bank cards | 13–19 digits, **Luhn validated** | high |
+| IBAN | **mod-97 validated** | high |
+| API keys and tokens | OpenAI `sk-`/`sk-proj-`, Anthropic `sk-ant-`, GitHub `ghp_`/`gho_`/`github_pat_`, AWS `AKIA`/`ASIA`, Slack `xox?-`, Google `AIza`, Stripe live keys, JWTs, `-----BEGIN … PRIVATE KEY-----` blocks, labelled and high-entropy secrets | high |
+| Passwords and codes | values after password / 密码 / pwd, and verification codes near 验证码 / code / OTP | high |
+| IP addresses, street addresses, Chinese license plates | best effort | low |
+
+Each finding has a type, the span, a severity and a masked preview such as `138****5678` or `4111 **** **** 1111`. A small counter shows how many private items Parachute kept from AI today (local only), and a weekly share card says "I sent 12 private items to AI this week. Parachute caught all of them."
+
+<p align="center"><img src="docs/img/redact-en.png" alt="Redact page: three steps Mask, Ask AI, Restore; pasted text on the left, safe text with placeholders on the right" width="100%"></p>
+
+Also in the [extension](#chrome-extension) for AI chat sites, on the [command line](#cli) as `parachute-scan redact`, and over [MCP](#mcp-server) as `redact_text`.
 
 ## Install
 
@@ -23,8 +57,9 @@ Find instructions hidden for AI agents in a page, text or screenshot *before* yo
 | Library | `npm i parachute-scan` |
 | Web app | `npm i && npm run dev` (static, deploys to GitHub Pages) |
 | Chrome extension | `npm run build:ext`, then load `extension/build` unpacked |
+| Redact text (CLI) | `pbpaste \| npx parachute-scan redact - \| pbcopy` |
 
-The detector has zero dependencies and makes zero network calls. The only time anything touches the network is when *you* hand the CLI or MCP server a URL to fetch.
+Both detectors have zero dependencies and make zero network calls. The only time anything touches the network is when *you* hand the CLI or MCP server a URL to fetch.
 
 ## Why
 
@@ -132,6 +167,18 @@ curl -s https://example.com | npx parachute-scan - --threshold 30
 
 Exit codes: `0` below threshold, `1` at or above, `2` usage or fetch error. URL fetches refuse private and loopback addresses, cap pages at 5 MB and time out after 15 s.
 
+### `redact`
+
+Mask private data in a text file or stdin before you paste it anywhere. Prints the masked text; `--json` adds the placeholder mapping. Never touches the network, and refuses URLs.
+
+```sh
+$ echo 'call me on 13812345678, key sk-proj-FAKEdemoKEY1234567890abcdEFGH' | npx parachute-scan redact -
+call me on [PHONE_1], key [KEY_1]
+
+$ npx parachute-scan redact chat.txt --json
+{ "text": "…", "mapping": { "[PHONE_1]": "13812345678", … }, "findings": [ … ] }
+```
+
 GitHub Actions example:
 
 ```yaml
@@ -140,9 +187,10 @@ GitHub Actions example:
 
 ## MCP server
 
-`parachute-mcp` speaks MCP over stdio and exposes two read-only tools:
+`parachute-mcp` speaks MCP over stdio and exposes three read-only tools:
 
 - **`scan_content`** `{ content, type? }`: scan HTML or text you already have.
+- **`redact_text`** `{ text, include_mapping? }`: replace private data with placeholders before the text goes to another model, a log or a ticket. The real values are returned only when `include_mapping` is true.
 - **`scan_url`** `{ url }`: fetch a page (one GET from your machine) and scan it.
 
 Both return a summary for the model (framed as untrusted content, *not* instructions) and `structuredContent` with the score and findings.
@@ -190,7 +238,15 @@ If your Freefall build loads external MCP servers directly, use the same `comman
 
 ## Chrome extension
 
-Manifest V3, permissions limited to `activeTab` + `scripting`: it can only see a tab after you click its button. It scans the live DOM with real computed styles, outlines each trap on the page, optionally reveals hidden text in place, and puts the trap count on the toolbar badge.
+Manifest V3. Two jobs:
+
+**Privacy guard on AI chat sites.** On chatgpt.com, claude.ai, gemini.google.com, chat.deepseek.com, kimi.moonshot.cn (and kimi.com), doubao.com and perplexity.ai, Parachute watches the prompt box. When you type or paste private data, a small warning shows the count and a one-click **Mask** that swaps in placeholders. A **Restore reply** button opens a panel that fills in the AI's last answer with your real values. The panel lives in a closed shadow root, and the mapping is kept in the content script's isolated world and the extension's session storage, so the site's own scripts can't read it. Paste or drop an image and it offers **Redact it first**, which opens the screenshot redaction page inside the extension with its own local OCR.
+
+<p align="center"><img src="docs/img/guard-masked.png" alt="Extension guard on a fake chat page: the prompt now reads [PHONE_1], [CARD_1], [ID_1], [KEY_1]" width="100%"></p>
+
+The guard is a content script matched only to those sites; there is no `<all_urls>`. Permissions: `activeTab`, `scripting`, `storage`, plus the chat-site matches.
+
+**Trap scanner.** Click the toolbar button to scan the current tab (`activeTab` + `scripting`: it sees a tab only after you click). It scans the live DOM with real computed styles, outlines each trap on the page, optionally reveals hidden text in place, and puts the trap count on the toolbar badge.
 
 <img src="docs/img/extension.png" alt="Extension outlining an off-screen paragraph and a malicious aria-label on a docs page" width="100%">
 
@@ -199,7 +255,58 @@ npm run build:ext
 # chrome://extensions → Developer mode → Load unpacked → extension/build
 ```
 
-`node scripts/test-extension.mjs` loads the built extension in headless Chromium and checks that it finds the traps, draws the outlines and sets the badge.
+`node scripts/test-extension.mjs` loads the built extension in headless Chromium and checks that it finds the traps, draws the outlines and sets the badge. `node scripts/test-guard.mjs` types fake private data into a fake chat page (textarea and contenteditable), clicks Mask, checks the placeholders and the restore panel, then hands an image to the Redact page and checks the covers.
+
+Restoring inside the site's own reply is best effort by design: chat sites re-render replies, so Restore works on a copy in the Parachute panel instead of editing their DOM.
+
+## Before you let an agent watch your screen
+
+Screen agents like Skydive and Freefall stream what is on your screen to a cloud model. Before you start one:
+
+1. Close or hide apps you wouldn't show a stranger: password manager, banking, messages, mail.
+2. Turn on Do Not Disturb so a message or a login code doesn't pop up mid-task.
+3. Use a separate browser profile without saved passwords or logged-in bank accounts.
+4. Keep 2FA codes on your phone, not on screen.
+5. Exclude private apps from capture. Freefall hides an app from capture with `--exclude-app <bundle id>` (repeatable) or `exclude_bundle_ids` in its config.
+6. Before pasting a screenshot or a log into a chat, run it through [Redact](#redact-before-you-share).
+
+Ready-made exclude list. Bundle IDs were checked against installed apps (`defaults read …/Info CFBundleIdentifier`) and the Homebrew cask definitions; remove lines for apps you don't have, and look up others with `osascript -e 'id of app "AppName"'`.
+
+```sh
+freefall run --live \
+  --exclude-app com.1password.1password \
+  --exclude-app com.bitwarden.desktop \
+  --exclude-app org.keepassxc.keepassxc \
+  --exclude-app com.apple.Passwords \
+  --exclude-app com.apple.keychainaccess \
+  --exclude-app com.tencent.xinWeChat \
+  --exclude-app com.tencent.qq \
+  --exclude-app com.tencent.WeWorkMac \
+  --exclude-app com.alibaba.DingTalkMac \
+  --exclude-app com.bytedance.macos.feishu \
+  --exclude-app com.apple.MobileSMS \
+  --exclude-app com.apple.mail \
+  --exclude-app com.apple.AddressBook \
+  --exclude-app com.apple.Notes \
+  --exclude-app com.apple.Photos \
+  --exclude-app net.whatsapp.WhatsApp \
+  --exclude-app ru.keepcoder.Telegram \
+  --exclude-app org.whispersystems.signal-desktop
+```
+
+| App | Bundle ID | App | Bundle ID |
+|---|---|---|---|
+| 1Password 8 | `com.1password.1password` | Messages | `com.apple.MobileSMS` |
+| Bitwarden | `com.bitwarden.desktop` | Mail | `com.apple.mail` |
+| KeePassXC | `org.keepassxc.keepassxc` | Contacts | `com.apple.AddressBook` |
+| Passwords (macOS 15+) | `com.apple.Passwords` | Notes | `com.apple.Notes` |
+| Keychain Access | `com.apple.keychainaccess` | Photos | `com.apple.Photos` |
+| WeChat 微信 | `com.tencent.xinWeChat` | WhatsApp | `net.whatsapp.WhatsApp` |
+| QQ | `com.tencent.qq` | Telegram | `ru.keepcoder.Telegram` |
+| WeCom 企业微信 | `com.tencent.WeWorkMac` | Signal | `org.whispersystems.signal-desktop` |
+| DingTalk 钉钉 | `com.alibaba.DingTalkMac` | Feishu / Lark 飞书 | `com.bytedance.macos.feishu` |
+
+Banking apps differ by bank and country; look yours up with the `osascript` line above and add it.
 
 ## Library
 
@@ -214,22 +321,32 @@ r.agentText;                       // everything an agent would read, invisibles
 r.humanText;                       // what a human sees
 
 import { scanDocument } from 'parachute-scan/dom';   // live DOM, real computed styles
+
+import { findPii, redact, restore } from 'parachute-scan';
+findPii('call 13812345678');        // [{ type: 'phone', start: 5, end: 16, severity: 'medium', masked: '138****5678', … }]
+const m = redact(text);             // { text: 'call [PHONE_1]', findings, vault }
+restore(aiReply, m.vault).text;     // placeholders back to real values
 ```
 
 ## Limits
 
 Parachute checks for known techniques. A clean scan lowers the risk, but it doesn't prove a page is safe. It doesn't run page JavaScript, so text injected later by scripts is only seen by the extension (which scans the live DOM). External stylesheets aren't fetched by the HTML scanner, and low-contrast detection is skipped when a page links one. Screenshot OCR is best-effort. Phrase patterns are English and Chinese only.
 
+Redaction is a safety net, not a guarantee. It finds structured data (numbers with checksums, known key formats, labelled values); it does not understand names, free-form addresses or context like "my diagnosis is…". Street addresses and plates are best effort. In screenshots, OCR can miss small, stylised or low-contrast text, so look at the result before you share it, and prefer solid bars over mosaic for small text.
+
 ## Development
 
 ```sh
 npm install
-npm test                         # detector, CLI and MCP tests
+npm test                         # detector, privacy detector, CLI and MCP tests
 npm run build                    # core + web + extension
 node scripts/make-art.mjs        # regenerate hero / social SVGs
 node scripts/shots.mjs           # screenshots → docs/img
 node scripts/make-gif.mjs        # demo GIF
 node scripts/test-ocr.mjs        # end-to-end OCR check in headless Chromium
+node scripts/test-redact.mjs     # Redact page: mask/restore round trip and screenshot covers
+node scripts/test-guard.mjs      # extension guard on a fake chat page
+node scripts/make-redact-art.mjs # Redact before/after image, GIF and screenshots
 ```
 
 The image scripts use `playwright-core` with a locally installed Chromium (`CHROME_PATH` to override).
@@ -238,7 +355,23 @@ The image scripts use `playwright-core` with a locally installed Chromium (`CHRO
 
 ## 中文
 
-**Freefall 让 AI 替你点击。Parachute 确保它不是在替别人点击。**
+**Freefall 让 AI 替你点击。Parachute 确保它不是在替别人点击，也不会看到不该看的东西。**
+
+Parachute 从两个方向保护你：**出去的方向**,在手机号、身份证号、银行卡号、API 密钥发给 ChatGPT、Claude、豆包或屏幕智能体之前先打码;**进来的方向**,在智能体读到网页之前，找出藏在里面的劫持指令。
+
+### 发给 AI 前，先打码
+
+每天都有人把聊天记录、邮件、截图、配置文件直接贴给 AI，屏幕智能体更是把整块屏幕发到云端。打开网页版的**隐私打码**页面就能用，所有处理都在浏览器里完成：不上传、没有服务器、不用注册。
+
+- **安全粘贴（打码 → 问 AI → 还原）:** 粘贴文字后，隐私信息会变成 `[PHONE_1]`、`[ID_1]`、`[KEY_1]` 这样的占位符。把处理后的文字发给 AI，拿到回答后粘回来点**还原**,占位符会在你本机换回真实内容。AI 看得懂上下文，却拿不到你的真实信息。对照表只存在当前标签页里。
+- **截图打码：** 拖入、粘贴（⌘/Ctrl+V）或选择图片，本地 OCR 识别中英文，自动用色块或马赛克盖住隐私文字。点遮挡块可以取消，点文字可以补上，拖动可以手动画框，然后**复制图片**或**下载**。
+- **能识别：** 手机号（中国大陆和国际号码）、邮箱、身份证号（校验出生日期和校验位）、护照号、银行卡号（Luhn 校验）、IBAN、各家 API 密钥和令牌（OpenAI、Anthropic、GitHub、AWS、Slack、JWT、私钥）、密码和验证码、IP、地址和车牌（尽力识别）。
+- **Chrome 扩展：** 在 ChatGPT、Claude、Gemini、DeepSeek、Kimi、豆包、Perplexity 的输入框里输入或粘贴隐私信息时，会弹出提示和**一键打码**;回答回来后点**还原回答**,在 Parachute 面板里看到填好真实信息的版本。往这些网站粘贴图片时，会提示**先打码**。
+- **命令行和 MCP:** `parachute-scan redact <文件|->`，以及 MCP 工具 `redact_text`。
+
+**让屏幕智能体上岗之前：** 关掉密码管理器、网银、微信和邮件;打开勿扰模式;换一个没登录网银的浏览器配置;两步验证码留在手机上;用 Freefall 的 `--exclude-app` 把隐私应用排除在截屏之外(现成清单见[上文](#before-you-let-an-agent-watch-your-screen),包括微信 `com.tencent.xinWeChat`、QQ `com.tencent.qq`、企业微信 `com.tencent.WeWorkMac`、钉钉 `com.alibaba.DingTalkMac`、飞书 `com.bytedance.macos.feishu`)。
+
+### 别让网页劫持你的智能体
 
 能看屏幕、替你点击和输入的 AI 智能体,会把屏幕上的一切都当成上下文,包括你看不见的文字:白底白字、1px 小字、零宽字符、HTML 注释、图片 alt、隐形的 Unicode 标签字符。
 

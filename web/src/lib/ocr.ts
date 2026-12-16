@@ -24,7 +24,7 @@ type Progress = (label: string, pct: number) => void;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const workers = new Map<string, Promise<any>>();
 
-async function getWorker(langs: string, onProgress?: Progress) {
+export async function getWorker(langs: string, onProgress?: Progress) {
   let w = workers.get(langs);
   if (!w) {
     w = (async () => {
@@ -45,10 +45,10 @@ async function getWorker(langs: string, onProgress?: Progress) {
   return w;
 }
 
-async function loadCanvas(file: Blob): Promise<HTMLCanvasElement> {
+export async function loadCanvas(file: Blob, max = 2600): Promise<HTMLCanvasElement> {
   const bmp = await createImageBitmap(file);
   // keep OCR fast on huge retina screenshots
-  const scale = Math.min(1, 2600 / Math.max(bmp.width, bmp.height));
+  const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
   const c = document.createElement('canvas');
   c.width = Math.round(bmp.width * scale);
   c.height = Math.round(bmp.height * scale);

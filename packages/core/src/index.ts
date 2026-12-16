@@ -46,3 +46,7 @@ export function scanChunks(chunks: Chunk[], input = chunks.map((c) => c.text).jo
   void _i;
   return result;
 }
+
+// Outbound: private data you should not send to an AI
+export { findPii, redact, restore, createVault, maskValue, luhn, cnIdValid, ibanValid, piiCounts, PII_INFO } from './pii.ts';
+export type { PiiFinding, PiiType, PiiSeverity, Vault, RedactResult, FindPiiOptions } from './pii.ts';

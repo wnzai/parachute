@@ -13,15 +13,31 @@ export function Home() {
       <section class="hero">
         <img class="hero-art" src="hero.svg" alt="A skydiver under a parachute stitched from hidden prompt-injection text, falling over a city of screens" />
         <div class="hero-copy">
-          <p class="kicker">{t.hero_kicker}</p>
+          <p class="kicker">{t.hero_kicker2}</p>
           <h1><span>{t.hero_title_1}</span><span class="accent">{t.hero_title_2}</span></h1>
-          <p class="sub">{t.hero_sub}</p>
+          <p class="sub">{t.hero_sub2}</p>
           <div class="row">
-            <button class="btn primary big" onClick={() => go('/scan')}>🪂 {t.hero_cta_scan}</button>
-            <button class="btn big" onClick={() => go('/museum')}>🏛 {t.hero_cta_museum}</button>
+            <button class="btn primary big" onClick={() => go('/redact')}>🙈 {t.hero_cta_redact}</button>
+            <button class="btn big" onClick={() => go('/scan')}>🪂 {t.hero_cta_scan}</button>
+            <button class="btn big ghost" onClick={() => go('/museum')}>🏛 {t.hero_cta_museum}</button>
           </div>
           <p class="privacy">🔒 {t.privacy_badge}</p>
         </div>
+      </section>
+
+      <section class="sides">
+        <a class="side panel out" href="#/redact">
+          <span class="dir">{lang === 'zh' ? '出去的方向 · 新功能' : 'Outbound · new'}</span>
+          <b>🙈 {lang === 'zh' ? '别让 AI 看到你的隐私' : 'Keep your private data from the AI'}</b>
+          <p>{lang === 'zh' ? '手机号、身份证、银行卡、密钥、验证码，在发给 ChatGPT 之前自动换成 [PHONE_1] 这样的占位符，回答回来再在本机还原。截图也能一键打码。' : 'Phone numbers, IDs, bank cards, keys and codes become placeholders like [PHONE_1] before you send text to ChatGPT, and turn back into real values when the answer comes back. Screenshots get covered in one click.'}</p>
+          <span class="go">{t.hero_cta_redact} →</span>
+        </a>
+        <a class="side panel in" href="#/scan">
+          <span class="dir">{lang === 'zh' ? '进来的方向' : 'Inbound'}</span>
+          <b>🪂 {lang === 'zh' ? '别让网页劫持你的智能体' : 'Stop pages hijacking your agent'}</b>
+          <p>{t.hero_sub}</p>
+          <span class="go">{t.hero_cta_scan} →</span>
+        </a>
       </section>
 
       <section class="strip">

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
 
-export type Route = { page: 'home' | 'scan' | 'museum' | 'install'; id?: string };
+export type Route = { page: 'home' | 'redact' | 'scan' | 'museum' | 'install'; id?: string };
 
 export function parse(hash = location.hash): Route {
   const [, page, id] = hash.replace(/^#\/?/, '/').split('/');
-  if (page === 'scan' || page === 'museum' || page === 'install') return { page, id: id ? decodeURIComponent(id) : undefined };
+  if (page === 'redact' || page === 'scan' || page === 'museum' || page === 'install') return { page, id: id ? decodeURIComponent(id) : undefined };
   return { page: 'home' };
 }
 

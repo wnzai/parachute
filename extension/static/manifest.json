@@ -1,16 +1,54 @@
 {
   "manifest_version": 3,
-  "name": "Parachute: AI agent trap scanner",
+  "name": "Parachute: AI agent trap scanner and privacy guard",
   "short_name": "Parachute",
-  "version": "0.1.0",
-  "description": "Scan the current tab for instructions hidden for AI agents and outline them on the page. Runs locally; nothing is uploaded.",
+  "version": "0.2.0",
+  "description": "Scan a page for instructions hidden for AI agents, and mask your phone, ID, card numbers and keys before you send them to ChatGPT, Claude or other AI chats. Runs locally.",
   "action": {
     "default_title": "Scan this page with Parachute",
     "default_popup": "popup.html",
-    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
   },
-  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["activeTab", "scripting"],
-  "minimum_chrome_version": "116"
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "minimum_chrome_version": "116",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://chat.deepseek.com/*",
+        "https://kimi.moonshot.cn/*",
+        "https://www.kimi.com/*",
+        "https://www.doubao.com/*",
+        "https://www.perplexity.ai/*"
+      ],
+      "js": [
+        "guard.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
 }

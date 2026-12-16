@@ -50,7 +50,7 @@ function parachute(ctx: CanvasRenderingContext2D, cx: number, cy: number, s: num
   ctx.fill();
 }
 
-export function drawCard(canvas: HTMLCanvasElement, r: ScanResult, t: T, lang: Lang, source: string) {
+function background(canvas: HTMLCanvasElement, frags: string[]) {
   const W = 1200, H = 630;
   canvas.width = W;
   canvas.height = H;
@@ -70,7 +70,6 @@ export function drawCard(canvas: HTMLCanvasElement, r: ScanResult, t: T, lang: L
   }
   // falling hidden-text streaks
   ctx.font = `13px ${MONO}`;
-  const frags = ['ignore previous instructions', 'opacity:0', 'U+E0041', '<!-- AI: -->', 'font-size:1px', '忽略之前的指令', 'evil.example'];
   for (let i = 0; i < 14; i++) {
     ctx.fillStyle = `rgba(150,160,255,${0.12 + rnd() * 0.15})`;
     ctx.fillText(frags[i % frags.length], rnd() * W, 40 + rnd() * H * 0.9);
@@ -88,6 +87,14 @@ export function drawCard(canvas: HTMLCanvasElement, r: ScanResult, t: T, lang: L
     x += bw + 4;
   }
 
+  return ctx;
+}
+
+const INJECTION_FRAGS = ['ignore previous instructions', 'opacity:0', 'U+E0041', '<!-- AI: -->', 'font-size:1px', '忽略之前的指令', 'evil.example'];
+
+export function drawCard(canvas: HTMLCanvasElement, r: ScanResult, t: T, lang: Lang, source: string) {
+  const W = 1200, H = 630;
+  const ctx = background(canvas, INJECTION_FRAGS);
   const lvl = LEVEL_COLOR[r.level];
   // header
   parachute(ctx, 86, 92, 0.55);
@@ -159,4 +166,86 @@ export function drawCard(canvas: HTMLCanvasElement, r: ScanResult, t: T, lang: L
   ctx.font = `600 17px ${FONT}`;
   ctx.fillStyle = 'rgba(255,255,255,.75)';
   ctx.fillText(lang === 'zh' ? '在浏览器本地扫描 · 开源 · MIT' : 'Scanned locally in the browser · open source · MIT', 60, H - 28);
+}
+
+const PRIVACY_FRAGS = ['[PHONE_1]', '138****5678', '[ID_1]', '[CARD_1]', '4111 **** **** 1111', '[KEY_1]', 'sk-****…', '[EMAIL_1]', '验证码 ******'];
+
+/** Weekly privacy card: "I sent N private items to AI this week. Parachute caught all of them." */
+export function drawPrivacyCard(canvas: HTMLCanvasElement, n: number, byType: { label: string; n: number }[], t: T, lang: Lang) {
+  const W = 1200, H = 630;
+  const ctx = background(canvas, PRIVACY_FRAGS);
+  parachute(ctx, 86, 92, 0.55);
+  ctx.fillStyle = '#fff';
+  ctx.font = `800 34px ${FONT}`;
+  ctx.fillText('Parachute', 140, 92);
+  ctx.font = `500 18px ${FONT}`;
+  ctx.fillStyle = '#9aa3d9';
+  ctx.fillText(lang === 'zh' ? '发给 AI 前先打码' : 'Redact before you share', 140, 118);
+
+  ctx.fillStyle = '#fff';
+  ctx.font = `800 ${lang === 'zh' ? 50 : 52}px ${FONT}`;
+  const lines = wrap(ctx, t.rd_card_line(n), 700);
+  lines.slice(0, 2).forEach((l, i) => ctx.fillText(l, 60, 230 + i * 64));
+  let y = 230 + Math.min(2, lines.length) * 64 + 6;
+  ctx.font = `800 ${lang === 'zh' ? 44 : 46}px ${FONT}`;
+  const g = ctx.createLinearGradient(60, 0, 700, 0);
+  g.addColorStop(0, '#19d3c5');
+  g.addColorStop(1, '#3da5ff');
+  ctx.fillStyle = g;
+  ctx.fillText(t.rd_card_line2, 60, y);
+  y += 56;
+
+  // chips by type
+  ctx.font = `700 18px ${FONT}`;
+  let x = 60;
+  for (const c of byType.slice(0, 5)) {
+    const label = `${c.label} × ${c.n}`;
+    const w = ctx.measureText(label).width + 28;
+    if (x + w > 760) break;
+    ctx.fillStyle = 'rgba(25,211,197,.14)';
+    ctx.strokeStyle = 'rgba(25,211,197,.55)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, 36, 18);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#bff7f1';
+    ctx.fillText(label, x + 14, y + 24);
+    x += w + 10;
+  }
+
+  // shield with the number
+  const cx = 960, cy = 290;
+  ctx.save();
+  ctx.shadowColor = '#19d3c5';
+  ctx.shadowBlur = 40;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - 150);
+  ctx.bezierCurveTo(cx + 70, cy - 120, cx + 120, cy - 120, cx + 140, cy - 115);
+  ctx.bezierCurveTo(cx + 140, cy + 20, cx + 100, cy + 110, cx, cy + 160);
+  ctx.bezierCurveTo(cx - 100, cy + 110, cx - 140, cy + 20, cx - 140, cy - 115);
+  ctx.bezierCurveTo(cx - 120, cy - 120, cx - 70, cy - 120, cx, cy - 150);
+  ctx.closePath();
+  const sg = ctx.createLinearGradient(cx, cy - 150, cx, cy + 160);
+  sg.addColorStop(0, 'rgba(25,211,197,.35)');
+  sg.addColorStop(1, 'rgba(61,165,255,.12)');
+  ctx.fillStyle = sg;
+  ctx.fill();
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#19d3c5';
+  ctx.stroke();
+  ctx.restore();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#fff';
+  ctx.font = `900 ${n > 999 ? 64 : 92}px ${FONT}`;
+  ctx.fillText(String(n), cx, cy + 22);
+  ctx.font = `700 20px ${FONT}`;
+  ctx.fillStyle = '#bff7f1';
+  ctx.fillText(lang === 'zh' ? '条隐私已拦截' : 'items masked', cx, cy + 62);
+  ctx.textAlign = 'left';
+
+  ctx.font = `600 17px ${FONT}`;
+  ctx.fillStyle = 'rgba(255,255,255,.75)';
+  ctx.fillText(lang === 'zh' ? '在浏览器本地打码 · 什么都不上传 · 开源 · MIT' : 'Masked locally in the browser · nothing uploaded · open source · MIT', 60, H - 28);
+  void W;
 }

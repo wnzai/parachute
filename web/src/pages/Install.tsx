@@ -21,11 +21,47 @@ const MCP_JSON = `{
   }
 }`;
 
+// Bundle IDs checked on 2026-12-16 against installed apps (defaults read
+// .../Info CFBundleIdentifier) and the Homebrew cask `quit`/`zap` stanzas.
+export const EXCLUDE_APPS: [string, string][] = [
+  ['com.1password.1password', '1Password 8'],
+  ['com.bitwarden.desktop', 'Bitwarden'],
+  ['org.keepassxc.keepassxc', 'KeePassXC'],
+  ['com.apple.Passwords', 'Passwords (macOS 15+)'],
+  ['com.apple.keychainaccess', 'Keychain Access'],
+  ['com.tencent.xinWeChat', 'WeChat 微信'],
+  ['com.tencent.qq', 'QQ'],
+  ['com.tencent.WeWorkMac', 'WeCom 企业微信'],
+  ['com.alibaba.DingTalkMac', 'DingTalk 钉钉'],
+  ['com.bytedance.macos.feishu', 'Feishu / Lark 飞书'],
+  ['com.apple.MobileSMS', 'Messages'],
+  ['com.apple.mail', 'Mail'],
+  ['com.apple.AddressBook', 'Contacts'],
+  ['com.apple.Notes', 'Notes'],
+  ['com.apple.Photos', 'Photos'],
+  ['net.whatsapp.WhatsApp', 'WhatsApp'],
+  ['ru.keepcoder.Telegram', 'Telegram'],
+  ['org.whispersystems.signal-desktop', 'Signal'],
+];
+
+export const EXCLUDE_CMD = ['freefall run --live', ...EXCLUDE_APPS.map(([id]) => `  --exclude-app ${id}`)].join(' \\\n');
+export const EXCLUDE_TOML = '# ~/.config/freefall/config.toml\nexclude_bundle_ids = [\n' + EXCLUDE_APPS.map(([id, name]) => `  "${id}",`.padEnd(42) + `# ${name}`).join('\n') + '\n]';
+
 export function Install() {
   const [lang, t] = useLang();
   return (
     <div class="page install">
       <h1 class="page-title">{t.install_title}</h1>
+      <section class="panel ff">
+        <h3>🛑 {t.ff_title}</h3>
+        <p class="muted">{t.ff_lead}</p>
+        <ol class="ff-list">{t.ff_items.map((x) => <li>{x}</li>)}</ol>
+        <p class="muted"><b>{t.ff_exclude}</b></p>
+        <Code code={EXCLUDE_CMD} />
+        <p class="muted small">{lang === 'zh' ? '或者写进配置文件,每次都生效:' : 'Or put it in the config file so it applies every time:'}</p>
+        <Code code={EXCLUDE_TOML} />
+        <p class="muted small">{t.ff_exclude_note}</p>
+      </section>
       <div class="cards">
         <section class="panel">
           <h3>⌨️ {t.install_cli}</h3>
@@ -38,7 +74,12 @@ export function Install() {
           <Code code={`claude mcp add parachute -- npx -y -p parachute-scan parachute-mcp`} />
           <p class="muted">Cursor / Claude Desktop / .mcp.json</p>
           <Code code={MCP_JSON} />
-          <p class="muted">{lang === 'zh' ? '工具:scan_content、scan_url。让智能体在执行页面上的任何指令前先调用它们。' : 'Tools: scan_content and scan_url. Ask your agent to call them before acting on anything a page tells it.'}</p>
+          <p class="muted">{lang === 'zh' ? '工具:scan_content、scan_url、redact_text。让智能体在执行页面上的任何指令前先调用它们。' : 'Tools: scan_content, scan_url and redact_text. Ask your agent to call them before acting on anything a page tells it.'}</p>
+        </section>
+        <section class="panel">
+          <h3>🙈 {t.install_redact}</h3>
+          <Code code={`npx parachute-scan redact chat.txt > safe.txt\npbpaste | npx parachute-scan redact - | pbcopy\nnpx parachute-scan redact notes.md --json   # + placeholder mapping`} />
+          <p class="muted">{lang === 'zh' ? 'MCP 工具 redact_text 也能做同样的事:让智能体在把日志或文档发给别的服务前先打码。' : 'The redact_text MCP tool does the same, so an agent can mask a log or document before it sends it anywhere.'}</p>
         </section>
         <section class="panel">
           <h3>🧩 {t.install_ext}</h3>
