@@ -1,0 +1,22 @@
+name: New detector request
+description: Ask Parachute to catch a new kind of private data or a new hiding technique
+labels: [detector]
+body:
+  - type: input
+    id: what
+    attributes:
+      label: What should be caught?
+      placeholder: "Japanese My Number, Korean resident registration number, UK National Insurance number…"
+    validations: { required: true }
+  - type: textarea
+    id: format
+    attributes:
+      label: Format and how to tell it apart
+      description: Length, prefixes, checksum, the labels people usually write before it. Links to an official spec help.
+    validations: { required: true }
+  - type: textarea
+    id: examples
+    attributes:
+      label: Fake examples, and look-alikes that must NOT be caught
+      description: Fake values only.
+      render: text

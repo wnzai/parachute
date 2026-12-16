@@ -1,0 +1,29 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Do not paste real private data.** This issue is public. Replace any real values with fake ones."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, what you expected and what you saw.
+    validations: { required: true }
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where?
+      options: [Website, Installed web app, Chrome extension, Edge extension, Firefox extension, CLI, MCP server, Library]
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes:
+      label: Browser / OS / Node version
+      placeholder: "Chrome 131 on Windows 11 / Safari on iOS 18 / Node 22"
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `parachute doctor` (CLI and MCP issues)
+      render: text

@@ -1,0 +1,43 @@
+name: Report a bypass
+description: Parachute missed private data or a hidden instruction (for example, from the Arena)
+title: "Bypass: "
+labels: [bypass]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Bypasses are how Parachute gets better.
+        **Use fake data only.** Never paste a real phone number, ID, card, key or password here: this issue is public.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What was missed?
+      options:
+        - Private data in text
+        - Private data in a screenshot
+        - Hidden instruction for an AI agent
+    validations: { required: true }
+  - type: textarea
+    id: input
+    attributes:
+      label: Input that Parachute missed
+      description: Paste the text or HTML (fake values only). For a screenshot, attach the image.
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened?
+      placeholder: "The phone number 139… should have become [PHONE_1]"
+  - type: input
+    id: where
+    attributes:
+      label: Where did you try it?
+      placeholder: "Website / extension on chatgpt.com / CLI 0.2.0"
+  - type: checkboxes
+    id: fake
+    attributes:
+      label: Checks
+      options:
+        - label: Everything in this issue is fake data
+          required: true
