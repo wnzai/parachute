@@ -55,7 +55,7 @@ for (const s of pii) {
 
 const types = Object.values(by).sort((a, b) => b.labels - a.labels);
 const tot = types.reduce((a, r) => ({ labels: a.labels + r.labels, caught: a.caught + r.caught, masked: a.masked + r.masked, found: a.found + r.found, correct: a.correct + r.correct }), { labels: 0, caught: 0, masked: 0, found: 0, correct: 0 });
-// detectable = everything except names (not a goal) and the "hard" set
+// Keep the original development subsets separate.
 const hardIds = new Set(pii.filter((s) => s.kind === 'hard').map((s) => s.id));
 const main = { labels: 0, caught: 0 };
 for (const s of pii) if (!hardIds.has(s.id) && s.kind !== "wild") for (const l of s.labels) { main.labels++; if (!misses.some((m) => m.id === s.id && m.value === l.value)) main.caught++; }
@@ -129,5 +129,5 @@ const I = res.injection;
 console.log(`\nHidden instructions: ${I.samples} pages (${I.attacks} attacks, ${I.clean} clean look-alikes), threshold score >= 50`);
 console.log(`  recall ${I.recall}% (95% CI ${I.recallCI.join('–')}), precision ${I.precision}%, false positive rate ${I.falsePositiveRate}%`);
 console.log(`  speed  median ${I.msMedian} ms, p95 ${I.msP95} ms per page`);
-if (ocr) console.log(`\nScreenshots (OCR): ${ocr.images} images, ${ocr.values} values: ${ocr.readExact}% read exactly, ${ocr.recall}% caught, ${ocr.msMedian} ms median per image`);
+if (ocr) console.log(`\nScreenshots (OCR): ${ocr.images} images, ${ocr.values} values: ${ocr.recall}% caught, ${ocr.msMedian} ms median per image`);
 console.log('\nwrote bench/results.json\n');

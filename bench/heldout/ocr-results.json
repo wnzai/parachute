@@ -1,0 +1,605 @@
+{
+ "method": "real Redact page (web/dist) in headless Chromium, offline OCR, eng+chi_sim",
+ "images": 57,
+ "values": 57,
+ "recall": 94.7,
+ "recallOnTextCaught": 94.7,
+ "textCaught": 57,
+ "anyCover": 94.7,
+ "cleanImages": 16,
+ "cleanImagesWithBoxes": 0,
+ "cleanBoxes": 0,
+ "msMedian": 308,
+ "byTheme": {
+  "wechat-light": {
+   "n": 15,
+   "w": 390,
+   "dpr": 3,
+   "recall": 93.3
+  },
+  "dark": {
+   "n": 14,
+   "w": 390,
+   "dpr": 3,
+   "recall": 85.7
+  },
+  "desktop": {
+   "n": 14,
+   "w": 900,
+   "dpr": 1,
+   "recall": 100
+  },
+  "desktop-hidpi": {
+   "n": 14,
+   "w": 900,
+   "dpr": 2,
+   "recall": 100
+  }
+ },
+ "rows": [
+  {
+   "id": "h4",
+   "theme": "wechat-light",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h8",
+   "theme": "dark",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h12",
+   "theme": "desktop",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h16",
+   "theme": "desktop-hidpi",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h20",
+   "theme": "wechat-light",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h24",
+   "theme": "dark",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h28",
+   "theme": "desktop",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h32",
+   "theme": "desktop-hidpi",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h36",
+   "theme": "wechat-light",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h40",
+   "theme": "dark",
+   "type": "phone",
+   "covered": false,
+   "covers": [],
+   "textCaught": true
+  },
+  {
+   "id": "h44",
+   "theme": "desktop",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h48",
+   "theme": "desktop-hidpi",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h52",
+   "theme": "wechat-light",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h56",
+   "theme": "dark",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h60",
+   "theme": "desktop",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h64",
+   "theme": "desktop-hidpi",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h68",
+   "theme": "wechat-light",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h72",
+   "theme": "dark",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h76",
+   "theme": "desktop",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h80",
+   "theme": "desktop-hidpi",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h84",
+   "theme": "wechat-light",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h88",
+   "theme": "dark",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h92",
+   "theme": "desktop",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h96",
+   "theme": "desktop-hidpi",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h100",
+   "theme": "wechat-light",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h104",
+   "theme": "dark",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h108",
+   "theme": "desktop",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h112",
+   "theme": "desktop-hidpi",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h116",
+   "theme": "wechat-light",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h120",
+   "theme": "dark",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h124",
+   "theme": "desktop",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h128",
+   "theme": "desktop-hidpi",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h133",
+   "theme": "wechat-light",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h137",
+   "theme": "dark",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h141",
+   "theme": "desktop",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h145",
+   "theme": "desktop-hidpi",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h149",
+   "theme": "wechat-light",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h153",
+   "theme": "dark",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h157",
+   "theme": "desktop",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h161",
+   "theme": "desktop-hidpi",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h165",
+   "theme": "wechat-light",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h169",
+   "theme": "dark",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h173",
+   "theme": "desktop",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h177",
+   "theme": "desktop-hidpi",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h181",
+   "theme": "wechat-light",
+   "type": "password",
+   "covered": false,
+   "covers": [],
+   "textCaught": true
+  },
+  {
+   "id": "h185",
+   "theme": "dark",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h189",
+   "theme": "desktop",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h193",
+   "theme": "desktop-hidpi",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h197",
+   "theme": "wechat-light",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h201",
+   "theme": "dark",
+   "type": "password",
+   "covered": false,
+   "covers": [],
+   "textCaught": true
+  },
+  {
+   "id": "h205",
+   "theme": "desktop",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h209",
+   "theme": "desktop-hidpi",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h213",
+   "theme": "wechat-light",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h217",
+   "theme": "dark",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h221",
+   "theme": "desktop",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h225",
+   "theme": "desktop-hidpi",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "h229",
+   "theme": "wechat-light",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  }
+ ]
+}

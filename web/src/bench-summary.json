@@ -186,7 +186,7 @@
    }
   ],
   "msMedian": 0.006,
-  "msP95": 0.036
+  "msP95": 0.04
  },
  "injection": {
   "samples": 130,
@@ -204,21 +204,21 @@
   "precision": 100,
   "falsePositiveRate": 0,
   "threshold": 50,
-  "msMedian": 0.11,
-  "msP95": 0.326
+  "msMedian": 0.117,
+  "msP95": 0.29
  },
  "ocr": {
   "method": "real Redact page (web/dist) in headless Chromium, offline OCR, eng+chi_sim",
   "images": 48,
   "values": 48,
   "recall": 79.1,
-  "recallOnTextCaught": 81.8,
-  "textCaught": 44,
+  "recallOnTextCaught": 82.6,
+  "textCaught": 46,
   "anyCover": 79.1,
   "cleanImages": 16,
   "cleanImagesWithBoxes": 0,
   "cleanBoxes": 0,
-  "msMedian": 316,
+  "msMedian": 311,
   "byTheme": {
    "wechat-light": {
     "n": 12,

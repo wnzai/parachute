@@ -10,13 +10,16 @@ import { serve } from '../scripts/shots.mjs';
 import { findPii } from '../packages/core/src/index.ts';
 import { launch } from '../scripts/render.mjs';
 
-const pii = JSON.parse(readFileSync(new URL('./data/pii.json', import.meta.url), 'utf8'));
+// --heldout renders the frozen screenshot rows separately from the original set.
+const heldout = process.argv.includes('--heldout');
+const dir = heldout ? './heldout' : './data';
+const pii = JSON.parse(readFileSync(new URL(`${dir}/pii.json`, import.meta.url), 'utf8'));
 const N = Number(process.env.OCR_IMAGES ?? 48);
 
 // pick single-value samples from the templated and wild sets, mixed types
 const pool = pii.filter((s) => s.labels.length === 1 && (s.kind === 'chat' || s.kind === 'line' || s.kind === 'wild') && s.labels[0].type !== 'private-key');
-const chosen = [];
-for (let i = 0; chosen.length < N && i < pool.length * 3; i += 7) chosen.push(pool[(i * 13) % pool.length]);
+const chosen = heldout ? pii.filter((s) => s.kind === 'screenshot') : [];
+for (let i = 0; !heldout && chosen.length < N && i < pool.length * 3; i += 7) chosen.push(pool[(i * 13) % pool.length]);
 
 const THEMES = [
   { name: 'wechat-light', bg: '#ededed', me: '#95ec69', them: '#fff', fg: '#111', w: 390, dpr: 3, size: 17 },
@@ -103,6 +106,6 @@ const res = {
   byTheme: Object.fromEntries(THEMES.map((t) => { const r = rows.filter((x) => x.theme === t.name); return [t.name, { n: r.length, w: t.w, dpr: t.dpr, recall: pct(r.filter((x) => x.covered).length, r.length) }]; })),
   rows,
 };
-writeFileSync(new URL('./ocr-results.json', import.meta.url), JSON.stringify(res, null, 1) + '\n');
+writeFileSync(new URL(heldout ? './heldout/ocr-results.json' : './ocr-results.json', import.meta.url), JSON.stringify(res, null, 1) + '\n');
 console.log(`\n${res.images} screenshots: ${res.recall}% of values covered with the right type (${res.recallOnTextCaught}% of the ones the text detector catches); ${cleanImgs}/${cleanN} clean screenshots got a box; median ${res.msMedian} ms per image`);
 console.log(res.byTheme);
