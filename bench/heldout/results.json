@@ -1,0 +1,74 @@
+{
+ "samples": 370,
+ "clean": 120,
+ "cleanFlagged": 2,
+ "labels": 270,
+ "caught": 270,
+ "found": 272,
+ "correct": 270,
+ "recall": 100,
+ "recallCI": [
+  98.5,
+  100
+ ],
+ "precision": 99.2,
+ "precisionCI": [
+  97.3,
+  99.7
+ ],
+ "msMedian": 0.006,
+ "msP95": 0.018,
+ "msTotal": 8,
+ "types": [
+  {
+   "type": "phone",
+   "labels": 150,
+   "caught": 150,
+   "found": 152,
+   "correct": 150,
+   "recall": 100,
+   "recallCI": [
+    97.5,
+    100
+   ],
+   "precision": 98.6,
+   "precisionCI": [
+    95.3,
+    99.6
+   ]
+  },
+  {
+   "type": "password",
+   "labels": 120,
+   "caught": 120,
+   "found": 120,
+   "correct": 120,
+   "recall": 100,
+   "recallCI": [
+    96.8,
+    100
+   ],
+   "precision": 100,
+   "precisionCI": [
+    96.8,
+    100
+   ]
+  }
+ ],
+ "falsePositives": [
+  {
+   "id": "h315",
+   "kind": "clean",
+   "type": "phone",
+   "value": "0831 4738 8348",
+   "text": "[WhatsApp] USPS 9400 0831 4738 8348 1061 49"
+  },
+  {
+   "id": "h316",
+   "kind": "clean",
+   "type": "phone",
+   "value": "0831 4738 8348",
+   "text": "Name: Jordan Lee\nNotes: USPS 9400 0831 4738 8348 1061 49\nSubmitted 2026-04-02"
+  }
+ ]
+}
