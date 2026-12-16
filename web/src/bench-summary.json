@@ -6,10 +6,10 @@
   "withData": 358,
   "clean": 128,
   "cleanFlagged": 0,
-  "recall": 87.5,
+  "recall": 93.9,
   "recallCI": [
-   84.1,
-   90.2
+   91.3,
+   95.8
   ],
   "recallMain": 100,
   "recallMainCI": [
@@ -17,17 +17,17 @@
    100
   ],
   "mainLabels": 334,
-  "recallHard": 8,
+  "recallHard": 54,
   "hardLabels": 50,
-  "recallWild": 84.3,
+  "recallWild": 93.7,
   "recallWildCI": [
-   73.5,
-   91.2
+   85,
+   97.5
   ],
   "wildLabels": 64,
   "wildClean": 28,
   "wildFalsePositives": 0,
-  "masked": 87.5,
+  "masked": 93.9,
   "precision": 100,
   "precisionCI": [
    99,
@@ -39,9 +39,9 @@
     "label": "Phone number",
     "labelZh": "手机号",
     "labels": 86,
-    "caught": 66,
-    "recall": 76.7,
-    "found": 66,
+    "caught": 85,
+    "recall": 98.8,
+    "found": 85,
     "precision": 100
    },
    {
@@ -99,9 +99,9 @@
     "label": "Password",
     "labelZh": "密码",
     "labels": 34,
-    "caught": 24,
-    "recall": 70.5,
-    "found": 24,
+    "caught": 34,
+    "recall": 100,
+    "found": 34,
     "precision": 100
    },
    {
@@ -185,8 +185,8 @@
     "precision": 100
    }
   ],
-  "msMedian": 0.005,
-  "msP95": 0.034
+  "msMedian": 0.006,
+  "msP95": 0.036
  },
  "injection": {
   "samples": 130,
@@ -204,8 +204,8 @@
   "precision": 100,
   "falsePositiveRate": 0,
   "threshold": 50,
-  "msMedian": 0.115,
-  "msP95": 0.335
+  "msMedian": 0.11,
+  "msP95": 0.326
  },
  "ocr": {
   "method": "real Redact page (web/dist) in headless Chromium, offline OCR, eng+chi_sim",

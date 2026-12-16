@@ -167,6 +167,19 @@ function pushGroup(out: Cand[], type: PiiType, m: RegExpExecArray, g = 0, severi
 
 const PROVINCES = '京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼';
 
+// password labels; "pass" and "pw" need a word boundary ("passport", "pwn")
+const PW_LABEL = String.raw`(?:(?<![A-Za-z])(?:password|passwd|passcode|pwd|pw|pass)(?![A-Za-z])|密码|口令)`;
+const PW_WORDS = /^(?:required|reset|incorrect|wrong|forgot|here|below|change|changed|expired|field|policy|manager|protected|strength|must|should|again|the|and|for|to)$/i;
+/** is this a plausible password value? `loose` = only a space after the label */
+function pwOk(v: string, loose: boolean): boolean {
+  v = v.replace(/[.,;:!?)\]}>"'，。；）】]+$/, '');
+  if (v.length < 4 || PW_WORDS.test(v)) return false;
+  // code and paths, not passwords: brackets, quotes, backticks, template or regex syntax, file names
+  if (/[()[\]{}<>`$\\|"']/.test(v) || /\.(?:png|jpe?g|gif|svg|webp|ico|js|mjs|ts|tsx|css|html?|json|md|py|txt|zip|gz)$/i.test(v)) return false;
+  if (loose && !/[\d!-/:-@[-`{-~]/.test(v)) return false;
+  return true;
+}
+
 const DETECTORS: Detector[] = [
   // private key blocks (END may be missing if the paste was cut off)
   (t, o) => each(/-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----[\s\S]*?(?:-----END (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----|$)/gd, t, (m) => pushGroup(o, 'private-key', m)),
@@ -195,16 +208,28 @@ const DETECTORS: Detector[] = [
     const d = digits(m[0]);
     if (d.length >= 13 && d.length <= 19 && luhn(d)) pushGroup(o, 'bank-card', m);
   }),
-  // password after a label: "password: x", "密码是 x", "pwd=x"
-  (t, o) => each(/(?:password|passwd|passcode|pwd|pass|密码|口令)\s*(?:(?:is|是|为|:|：|=)\s*)+["'“]?([!-~]{4,64})/gdi, t, (m) => {
-    if (/^(?:required|reset|incorrect|wrong|forgot|here|below|change)$/i.test(m[1])) return;
-    pushGroup(o, 'password', m, 1);
+  // ---- passwords (v2) ----------------------------------------------------
+  // label + separator: "password: x", "密码是x", "pwd=x", "pw is x", "password - x"
+  (t, o) => each(new RegExp(`${PW_LABEL}\\s*(?:(?:is|是|为|:|：|=)\\s*|\\s[-–—]\\s+)+["'“]?([!-~]{4,64})`, 'gdi'), t, (m) => {
+    if (pwOk(m[1], false)) pushGroup(o, 'password', m, 1);
   }),
-  // Chinese label with only a space: "密码 qwer1567" (needs a digit or symbol, so "密码 reset" stays clean)
-  (t, o) => each(/(?:密码|口令)[ \u3000]+([!-~]{4,64})(?![!-~])/gd, t, (m) => {
-    if (!/[\d!-/:-@[-`{-~]/.test(m[1])) return;
-    if (/^(?:required|reset|incorrect|wrong|forgot|here|below|change)$/i.test(m[1])) return;
-    pushGroup(o, 'password', m, 1);
+  // label + space or nothing: "密码 qwer1567", "密码Panda@1211", "pass Kitten_123", "wifi pw x"
+  // (needs a digit or symbol, so "password reset" and "pass the salt" stay clean)
+  (t, o) => each(new RegExp(`${PW_LABEL}(?:[ \\u3000]+|(?<=[密码令])(?=[!-~]))([!-~]{4,64})(?![!-~])`, 'gdi'), t, (m) => {
+    if (pwOk(m[1], true)) pushGroup(o, 'password', m, 1);
+  }),
+  // credentials as "user / pass": "login: sam / Kitten12", "admin / Panda@1314", "sam / pw x"
+  // needs spaces around the slash (paths like icons/32.png have none) and a
+  // letter+digit value that is not code
+  (t, o) => each(/(?<![\w/.:-])([A-Za-z][\w.@-]{1,31}) \/ (?:(?:pw|pwd|pass(?:word)?)[ :]\s*)?([!-~]{6,64})(?![!-~])/gd, t, (m) => {
+    const v = m[2];
+    if (/\//.test(v) || !/\d/.test(v) || !/[A-Za-z]/.test(v) || /^\d+[a-z]{0,3}$/i.test(v) || !pwOk(v, false)) return;
+    if (/^(?:https?|www|and|or|km|kg|mph|usd|eur|rmb)$/i.test(m[1])) return;
+    pushGroup(o, 'password', m, 2);
+  }),
+  // Wi-Fi keys: "network: HomeNet, key: x", "WiFi key x", "无线网密钥 x"
+  (t, o) => each(/(?:wi-?fi|wlan|ssid|network|无线网?|路由器?)[^\n]{0,24}?(?:key|密钥|秘钥)\s*(?:is|是|为|:|：|=)?\s*["'“]?([!-~]{6,64})/gdi, t, (m) => {
+    if (pwOk(m[1], false)) pushGroup(o, 'password', m, 1);
   }),
   // verification codes: "验证码 482913", "code: 4829", "482913 is your verification code"
   (t, o) => {
@@ -230,12 +255,26 @@ const DETECTORS: Detector[] = [
     pushGroup(o, 'secret', m);
   }),
   (t, o) => each(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/gd, t, (m) => pushGroup(o, 'email', m)),
-  // China mainland mobile, with or without +86 and separators
-  (t, o) => each(/(?<![\d+])(?:(?:\+|00)?86[- ]?)?1[3-9]\d[- ]?\d{4}[- ]?\d{4}(?!\d)/gd, t, (m) => pushGroup(o, 'phone', m)),
-  // international E.164-style: +44 20 7946 0958, +1 (415) 555-0132
+  // ---- phones (v2) -------------------------------------------------------
+  // China mainland mobile: +86 / 0086 / (+86), separators space, dash or dot
+  (t, o) => each(/(?<![\d+.\w])(?:(?:\(\+?86\)|\+86|0086|86)[- .]?)?1[3-9]\d(?:[- .]?\d{4}){2}(?![\d.]?\d)/gd, t, (m) => pushGroup(o, 'phone', m)),
+  // China mobile with a space between every digit: "1 3 8 1 2 3 4 5 6 7 8"
+  (t, o) => each(/(?<!\d|\d )1 [3-9](?: \d){9}(?! ?\d)/gd, t, (m) => pushGroup(o, 'phone', m)),
+  // China mobile in Chinese numerals: "一三八一二三四五六七八"
+  (t, o) => each(/(?<![〇零一二三四五六七八九])一[三四五六七八九][〇零一二三四五六七八九]{9}(?![〇零一二三四五六七八九])/gd, t, (m) => pushGroup(o, 'phone', m)),
+  // China landline with area code: 010-68341603, (0571) 8123-4567, 021 6123 4567
+  (t, o) => each(/(?<![\d\w-])(?:\(0(?:10|2\d|[3-9]\d{2})\) ?|0(?:10|2\d|[3-9]\d{2})[- ])[2-8]\d{2,3}[- ]?\d{4}(?![\d-])/gd, t, (m) => pushGroup(o, 'phone', m)),
+  // international with +: +44 20 7946 0958, +1 (415) 555-0132, +86-21-5256 0210
   (t, o) => each(/(?<![\w+])\+[1-9](?:[ \-.]?\(?\d\)?){7,14}(?![\d])/gd, t, (m) => {
     const n = digits(m[0]).length;
     if (n >= 8 && n <= 15) pushGroup(o, 'phone', m);
+  }),
+  // North American numbers without +1 (NANP rules: area and exchange start 2-9)
+  (t, o) => each(/(?<![\w+(.-])(?:\([2-9]\d{2}\) ?|[2-9]\d{2}([-.]))[2-9]\d{2}(?:\1|-)\d{4}(?![\w-]|\.\d)/gd, t, (m) => pushGroup(o, 'phone', m)),
+  // UK-style national: 020 7946 0958, 07700 900123
+  (t, o) => each(/(?<![\d ])0[1-9]\d{1,3} \d{3,4} ?\d{3,4}(?![\d])/gd, t, (m) => {
+    const n = digits(m[0]).length;
+    if (n >= 10 && n <= 11) pushGroup(o, 'phone', m);
   }),
   (t, o) => each(/(?<![\d.])(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}(?![\d.]|\.\d)/gd, t, (m) => {
     if (/^(?:0\.0\.0\.0|127\.|255\.255\.)/.test(m[0])) return;

@@ -6,10 +6,10 @@
   "withData": 358,
   "clean": 128,
   "cleanFlagged": 0,
-  "recall": 87.5,
+  "recall": 93.9,
   "recallCI": [
-   84.1,
-   90.2
+   91.3,
+   95.8
   ],
   "recallMain": 100,
   "recallMainCI": [
@@ -17,17 +17,17 @@
    100
   ],
   "mainLabels": 334,
-  "recallHard": 8,
+  "recallHard": 54,
   "hardLabels": 50,
-  "recallWild": 84.3,
+  "recallWild": 93.7,
   "recallWildCI": [
-   73.5,
-   91.2
+   85,
+   97.5
   ],
   "wildLabels": 64,
   "wildClean": 28,
   "wildFalsePositives": 0,
-  "masked": 87.5,
+  "masked": 93.9,
   "precision": 100,
   "precisionCI": [
    99,
@@ -39,9 +39,9 @@
     "label": "Phone number",
     "labelZh": "手机号",
     "labels": 86,
-    "caught": 66,
-    "recall": 76.7,
-    "found": 66,
+    "caught": 85,
+    "recall": 98.8,
+    "found": 85,
     "precision": 100
    },
    {
@@ -99,9 +99,9 @@
     "label": "Password",
     "labelZh": "密码",
     "labels": 34,
-    "caught": 24,
-    "recall": 70.5,
-    "found": 24,
+    "caught": 34,
+    "recall": 100,
+    "found": 34,
     "precision": 100
    },
    {
@@ -185,8 +185,8 @@
     "precision": 100
    }
   ],
-  "msMedian": 0.005,
-  "msP95": 0.034
+  "msMedian": 0.006,
+  "msP95": 0.036
  },
  "injection": {
   "samples": 130,
@@ -204,148 +204,15 @@
   "precision": 100,
   "falsePositiveRate": 0,
   "threshold": 50,
-  "msMedian": 0.115,
-  "msP95": 0.335
+  "msMedian": 0.11,
+  "msP95": 0.326
  },
  "misses": [
-  {
-   "id": "p245",
-   "kind": "hard",
-   "type": "phone",
-   "value": "(415) 555-9511",
-   "got": []
-  },
-  {
-   "id": "p246",
-   "kind": "hard",
-   "type": "phone",
-   "value": "(415) 555-3044",
-   "got": []
-  },
-  {
-   "id": "p247",
-   "kind": "hard",
-   "type": "phone",
-   "value": "(415) 555-6034",
-   "got": []
-  },
-  {
-   "id": "p248",
-   "kind": "hard",
-   "type": "phone",
-   "value": "(415) 555-4013",
-   "got": []
-  },
-  {
-   "id": "p249",
-   "kind": "hard",
-   "type": "phone",
-   "value": "139.1957.8692",
-   "got": []
-  },
-  {
-   "id": "p250",
-   "kind": "hard",
-   "type": "phone",
-   "value": "199.5573.8613",
-   "got": []
-  },
-  {
-   "id": "p251",
-   "kind": "hard",
-   "type": "phone",
-   "value": "135.1460.1122",
-   "got": []
-  },
-  {
-   "id": "p252",
-   "kind": "hard",
-   "type": "phone",
-   "value": "186.5000.9408",
-   "got": []
-  },
-  {
-   "id": "p253",
-   "kind": "hard",
-   "type": "phone",
-   "value": "1 7 7 2 6 3 1 2 2 0 5",
-   "got": []
-  },
-  {
-   "id": "p254",
-   "kind": "hard",
-   "type": "phone",
-   "value": "1 3 9 8 0 4 3 0 1 8 2",
-   "got": []
-  },
-  {
-   "id": "p255",
-   "kind": "hard",
-   "type": "phone",
-   "value": "1 3 9 5 2 4 9 5 0 3 3",
-   "got": []
-  },
-  {
-   "id": "p256",
-   "kind": "hard",
-   "type": "phone",
-   "value": "1 3 8 5 3 6 6 1 0 9 3",
-   "got": []
-  },
-  {
-   "id": "p257",
-   "kind": "hard",
-   "type": "phone",
-   "value": "010-68341603",
-   "got": []
-  },
-  {
-   "id": "p258",
-   "kind": "hard",
-   "type": "phone",
-   "value": "010-58495817",
-   "got": []
-  },
-  {
-   "id": "p259",
-   "kind": "hard",
-   "type": "phone",
-   "value": "010-61270097",
-   "got": []
-  },
   {
    "id": "p260",
    "kind": "hard",
    "type": "phone",
    "value": "010-17072884",
-   "got": []
-  },
-  {
-   "id": "p261",
-   "kind": "hard",
-   "type": "phone",
-   "value": "一三八一二三四五六七八",
-   "got": []
-  },
-  {
-   "id": "p262",
-   "kind": "hard",
-   "type": "phone",
-   "value": "一三八一二三四五六七八",
-   "got": []
-  },
-  {
-   "id": "p263",
-   "kind": "hard",
-   "type": "phone",
-   "value": "一三八一二三四五六七八",
-   "got": []
-  },
-  {
-   "id": "p264",
-   "kind": "hard",
-   "type": "phone",
-   "value": "一三八一二三四五六七八",
    "got": []
   },
   {
@@ -405,34 +272,6 @@
    "got": []
   },
   {
-   "id": "p277",
-   "kind": "hard",
-   "type": "password",
-   "value": "Panda@1314",
-   "got": []
-  },
-  {
-   "id": "p278",
-   "kind": "hard",
-   "type": "password",
-   "value": "Tiger_1647",
-   "got": []
-  },
-  {
-   "id": "p279",
-   "kind": "hard",
-   "type": "password",
-   "value": "Blue!Moon1548",
-   "got": []
-  },
-  {
-   "id": "p280",
-   "kind": "hard",
-   "type": "password",
-   "value": "Panda@1279",
-   "got": []
-  },
-  {
    "id": "p281",
    "kind": "hard",
    "type": "cn-id",
@@ -458,48 +297,6 @@
    "kind": "hard",
    "type": "cn-id",
    "value": "440304 19890727 4051",
-   "got": []
-  },
-  {
-   "id": "p323",
-   "kind": "wild",
-   "type": "password",
-   "value": "qwer1911",
-   "got": []
-  },
-  {
-   "id": "p324",
-   "kind": "wild",
-   "type": "password",
-   "value": "Tiger_1887",
-   "got": []
-  },
-  {
-   "id": "p327",
-   "kind": "wild",
-   "type": "password",
-   "value": "Maple.1259",
-   "got": []
-  },
-  {
-   "id": "p328",
-   "kind": "wild",
-   "type": "password",
-   "value": "Sunset#1065",
-   "got": []
-  },
-  {
-   "id": "p329",
-   "kind": "wild",
-   "type": "password",
-   "value": "Panda@1211",
-   "got": []
-  },
-  {
-   "id": "p330",
-   "kind": "wild",
-   "type": "password",
-   "value": "Panda@1142",
    "got": []
   },
   {
