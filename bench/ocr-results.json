@@ -1,0 +1,501 @@
+{
+ "method": "real Redact page (web/dist) in headless Chromium, offline OCR, eng+chi_sim",
+ "images": 48,
+ "values": 48,
+ "recall": 79.1,
+ "recallOnTextCaught": 81.8,
+ "textCaught": 44,
+ "anyCover": 79.1,
+ "cleanImages": 16,
+ "cleanImagesWithBoxes": 0,
+ "cleanBoxes": 0,
+ "msMedian": 316,
+ "byTheme": {
+  "wechat-light": {
+   "n": 12,
+   "w": 390,
+   "dpr": 3,
+   "recall": 75
+  },
+  "dark": {
+   "n": 12,
+   "w": 390,
+   "dpr": 3,
+   "recall": 75
+  },
+  "desktop": {
+   "n": 12,
+   "w": 900,
+   "dpr": 1,
+   "recall": 83.3
+  },
+  "desktop-hidpi": {
+   "n": 12,
+   "w": 900,
+   "dpr": 2,
+   "recall": 83.3
+  }
+ },
+ "rows": [
+  {
+   "id": "p2",
+   "theme": "wechat-light",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p175",
+   "theme": "dark",
+   "type": "ip",
+   "covered": true,
+   "covers": [
+    "IP address"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p28",
+   "theme": "desktop",
+   "type": "email",
+   "covered": true,
+   "covers": [
+    "Email"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p200",
+   "theme": "desktop-hidpi",
+   "type": "address",
+   "covered": true,
+   "covers": [
+    "Street address"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p41",
+   "theme": "wechat-light",
+   "type": "cn-id",
+   "covered": false,
+   "covers": [],
+   "textCaught": true
+  },
+  {
+   "id": "p285",
+   "theme": "dark",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p54",
+   "theme": "desktop",
+   "type": "passport",
+   "covered": false,
+   "covers": [],
+   "textCaught": true
+  },
+  {
+   "id": "p294",
+   "theme": "desktop-hidpi",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p69",
+   "theme": "wechat-light",
+   "type": "passport",
+   "covered": true,
+   "covers": [
+    "Passport number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p303",
+   "theme": "dark",
+   "type": "cn-id",
+   "covered": true,
+   "covers": [
+    "Chinese ID number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p85",
+   "theme": "desktop",
+   "type": "bank-card",
+   "covered": true,
+   "covers": [
+    "Bank card"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p312",
+   "theme": "desktop-hidpi",
+   "type": "bank-card",
+   "covered": false,
+   "covers": [],
+   "textCaught": true
+  },
+  {
+   "id": "p99",
+   "theme": "wechat-light",
+   "type": "api-key",
+   "covered": false,
+   "covers": [],
+   "textCaught": true
+  },
+  {
+   "id": "p321",
+   "theme": "dark",
+   "type": "api-key",
+   "covered": false,
+   "covers": [],
+   "textCaught": true
+  },
+  {
+   "id": "p117",
+   "theme": "desktop",
+   "type": "api-key",
+   "covered": true,
+   "covers": [
+    "API key"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p330",
+   "theme": "desktop-hidpi",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": false
+  },
+  {
+   "id": "p141",
+   "theme": "wechat-light",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p339",
+   "theme": "dark",
+   "type": "otp",
+   "covered": false,
+   "covers": [],
+   "textCaught": false
+  },
+  {
+   "id": "p162",
+   "theme": "desktop",
+   "type": "otp",
+   "covered": true,
+   "covers": [
+    "Verification code"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p348",
+   "theme": "desktop-hidpi",
+   "type": "address",
+   "covered": true,
+   "covers": [
+    "Street address"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p174",
+   "theme": "wechat-light",
+   "type": "otp",
+   "covered": true,
+   "covers": [
+    "Verification code"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p27",
+   "theme": "dark",
+   "type": "email",
+   "covered": true,
+   "covers": [
+    "Email"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p194",
+   "theme": "desktop",
+   "type": "address",
+   "covered": false,
+   "covers": [],
+   "textCaught": true
+  },
+  {
+   "id": "p37",
+   "theme": "desktop-hidpi",
+   "type": "email",
+   "covered": true,
+   "covers": [
+    "Email"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p214",
+   "theme": "wechat-light",
+   "type": "plate",
+   "covered": false,
+   "covers": [],
+   "textCaught": true
+  },
+  {
+   "id": "p53",
+   "theme": "dark",
+   "type": "passport",
+   "covered": true,
+   "covers": [
+    "Passport number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p293",
+   "theme": "desktop",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p68",
+   "theme": "desktop-hidpi",
+   "type": "passport",
+   "covered": true,
+   "covers": [
+    "Passport number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p302",
+   "theme": "wechat-light",
+   "type": "cn-id",
+   "covered": true,
+   "covers": [
+    "Chinese ID number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p83",
+   "theme": "dark",
+   "type": "bank-card",
+   "covered": true,
+   "covers": [
+    "Bank card"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p311",
+   "theme": "desktop",
+   "type": "bank-card",
+   "covered": true,
+   "covers": [
+    "Bank card"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p98",
+   "theme": "desktop-hidpi",
+   "type": "iban",
+   "covered": true,
+   "covers": [
+    "IBAN"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p320",
+   "theme": "wechat-light",
+   "type": "api-key",
+   "covered": true,
+   "covers": [
+    "Possible secret"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p116",
+   "theme": "dark",
+   "type": "api-key",
+   "covered": true,
+   "covers": [
+    "Possible secret"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p329",
+   "theme": "desktop",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": false
+  },
+  {
+   "id": "p136",
+   "theme": "desktop-hidpi",
+   "type": "password",
+   "covered": true,
+   "covers": [
+    "Password"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p338",
+   "theme": "wechat-light",
+   "type": "otp",
+   "covered": true,
+   "covers": [
+    "Verification code"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p160",
+   "theme": "dark",
+   "type": "otp",
+   "covered": true,
+   "covers": [
+    "Verification code"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p347",
+   "theme": "desktop",
+   "type": "address",
+   "covered": true,
+   "covers": [
+    "Street address"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p171",
+   "theme": "desktop-hidpi",
+   "type": "otp",
+   "covered": true,
+   "covers": [
+    "Verification code"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p21",
+   "theme": "wechat-light",
+   "type": "email",
+   "covered": true,
+   "covers": [
+    "Email"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p191",
+   "theme": "dark",
+   "type": "address",
+   "covered": false,
+   "covers": [],
+   "textCaught": false
+  },
+  {
+   "id": "p36",
+   "theme": "desktop",
+   "type": "email",
+   "covered": true,
+   "covers": [
+    "Email"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p213",
+   "theme": "desktop-hidpi",
+   "type": "plate",
+   "covered": false,
+   "covers": [],
+   "textCaught": true
+  },
+  {
+   "id": "p51",
+   "theme": "wechat-light",
+   "type": "passport",
+   "covered": true,
+   "covers": [
+    "Passport number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p292",
+   "theme": "dark",
+   "type": "phone",
+   "covered": true,
+   "covers": [
+    "Phone number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p67",
+   "theme": "desktop",
+   "type": "passport",
+   "covered": true,
+   "covers": [
+    "Passport number"
+   ],
+   "textCaught": true
+  },
+  {
+   "id": "p301",
+   "theme": "desktop-hidpi",
+   "type": "cn-id",
+   "covered": true,
+   "covers": [
+    "Chinese ID number"
+   ],
+   "textCaught": true
+  }
+ ]
+}
