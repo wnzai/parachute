@@ -14,7 +14,7 @@ export function wilson(k, n) {
 }
 
 /**
- * detect(text) -> [{ type, start, end, value }]
+ * detect(text, sample) -> [{ type, start, end, value }]
  * opts.types: only score these types (others are ignored on both sides)
  */
 export function scoreSet(samples, detect, opts = {}) {
@@ -25,11 +25,11 @@ export function scoreSet(samples, detect, opts = {}) {
   let clean = 0, cleanFlagged = 0;
   for (const s of samples) {
     const t0 = performance.now();
-    const f = detect(s.text).filter((x) => !only || only.has(x.type));
+    const f = detect(s.text, s).filter((x) => !only || only.has(x.type));
     times.push(performance.now() - t0);
     const spans = s.labels.filter((l) => !only || only.has(l.type)).map((l) => {
-      const start = s.text.indexOf(l.value);
-      if (start < 0) throw new Error(`label not in text: ${s.id}`);
+      const start = l.start ?? s.text.indexOf(l.value);
+      if (start < 0 || !s.text.startsWith(l.value, start)) throw new Error(`label not in text: ${s.id}`);
       return { ...l, start, end: start + l.value.length };
     });
     for (const l of spans) {
