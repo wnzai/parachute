@@ -1,0 +1,17 @@
+{
+  "name": "parachute",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": ["packages/core", "web"],
+  "scripts": {
+    "build": "npm run build -w parachute-scan && npm run build -w parachute-web && npm run build:ext",
+    "build:ext": "node scripts/build-extension.mjs",
+    "test": "npm test -w parachute-scan",
+    "dev": "npm run dev -w parachute-web"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

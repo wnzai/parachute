@@ -1,0 +1,52 @@
+{
+  "name": "parachute-scan",
+  "version": "0.1.0",
+  "description": "Find instructions hidden for AI agents in web pages, text and screenshots before your agent reads them. Local, zero network, zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "prompt-injection",
+    "ai-agent",
+    "computer-use",
+    "security",
+    "llm",
+    "mcp",
+    "scanner",
+    "hidden-text",
+    "unicode",
+    "ascii-smuggling"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./dom": {
+      "types": "./dist/dom.d.ts",
+      "default": "./dist/dom.js"
+    }
+  },
+  "bin": {
+    "parachute-scan": "./dist/cli.js",
+    "parachute-mcp": "./dist/mcp.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/cli.js dist/mcp.js",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3"
+  }
+}
