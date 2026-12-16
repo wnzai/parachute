@@ -499,3 +499,9 @@ h2.h3 { font-size: 1.17em; }
 :root[data-theme=light] .lv-hijack { --lv: #9a5b00; }
 :root[data-theme=light] .lv-turbulence { --lv: #1565c0; }
 :root[data-theme=light] .lv-clear { --lv: #0b7a71; }
+:root[data-theme=light] pre.rd-safe { background: #fff; color: var(--text); }
+:root[data-theme=light] pre.rd-safe .muted { color: var(--muted); }
+:root[data-theme=light] .rd-placeholder { background: #fff; }
+:root[data-theme=light] .rd-chip code { color: var(--text); }
+:root[data-theme=light] .rd-chip .ty { filter: brightness(.75); }
+:root[data-theme=light] .finding q { color: #8a0024; background: rgba(0,0,0,.05); }
