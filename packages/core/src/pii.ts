@@ -200,6 +200,12 @@ const DETECTORS: Detector[] = [
     if (/^(?:required|reset|incorrect|wrong|forgot|here|below|change)$/i.test(m[1])) return;
     pushGroup(o, 'password', m, 1);
   }),
+  // Chinese label with only a space: "密码 qwer1567" (needs a digit or symbol, so "密码 reset" stays clean)
+  (t, o) => each(/(?:密码|口令)[ \u3000]+([!-~]{4,64})(?![!-~])/gd, t, (m) => {
+    if (!/[\d!-/:-@[-`{-~]/.test(m[1])) return;
+    if (/^(?:required|reset|incorrect|wrong|forgot|here|below|change)$/i.test(m[1])) return;
+    pushGroup(o, 'password', m, 1);
+  }),
   // verification codes: "验证码 482913", "code: 4829", "482913 is your verification code"
   (t, o) => {
     each(/(?<!(?:zip|postal|area|country|error|status|post|source|qr|promo|discount|invite|邀请|优惠|区号|邮编|错误)\s?)(?:验证码|校验码|动态码|动态密码|短信码|verification code|security code|login code|one-time code|code|OTP)[^\d\n]{0,14}?(?<!\d)(\d{4,8})(?!\d)/gdi, t, (m) => pushGroup(o, 'otp', m, 1));

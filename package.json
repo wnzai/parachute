@@ -31,7 +31,9 @@
     "build:ext": "node scripts/build-extension.mjs",
     "test": "npm test -w parachute-scan && node --test scripts/*.test.mjs",
     "dev": "npm run dev -w parachute-web",
-    "build:bin": "node scripts/build-bin.mjs"
+    "build:bin": "node scripts/build-bin.mjs",
+    "bench": "node bench/gen.mjs && node bench/run.mjs",
+    "bench:ocr": "node bench/ocr.mjs"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",

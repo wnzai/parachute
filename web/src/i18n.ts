@@ -294,32 +294,58 @@ const zh: Dict = {
 
 const DICTS: Record<Lang, Dict> = { en, zh };
 
-function initial(): Lang {
-  const q = new URLSearchParams(location.search).get('lang');
-  if (q === 'zh' || q === 'en') return q;
-  const saved = localStorage.getItem('parachute-lang');
-  if (saved === 'zh' || saved === 'en') return saved;
-  return navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+/** Site languages. Tool pages (Redact, Scanner, Museum) have English and
+ *  Simplified Chinese text; the other locales fall back to the nearest one. */
+export type Locale = 'en' | 'zh' | 'zh-TW' | 'ja' | 'ko' | 'es';
+export const LOCALES: [Locale, string][] = [['en', 'English'], ['zh', '简体中文'], ['zh-TW', '繁體中文'], ['ja', '日本語'], ['ko', '한국어'], ['es', 'Español']];
+const HTML_LANG: Record<Locale, string> = { en: 'en', zh: 'zh-CN', 'zh-TW': 'zh-TW', ja: 'ja', ko: 'ko', es: 'es' };
+const isLocale = (x: unknown): x is Locale => LOCALES.some(([l]) => l === x);
+export const baseOf = (l: Locale): Lang => (l === 'zh' || l === 'zh-TW' ? 'zh' : 'en');
+
+export function detectLocale(nav: string): Locale {
+  const n = nav.toLowerCase();
+  if (/^zh-(tw|hk|mo|hant)/.test(n)) return 'zh-TW';
+  if (n.startsWith('zh')) return 'zh';
+  for (const l of ['ja', 'ko', 'es'] as const) if (n.startsWith(l)) return l;
+  return 'en';
 }
 
-let current: Lang = initial();
-const listeners = new Set<(l: Lang) => void>();
+function initial(): Locale {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (isLocale(q)) return q;
+  let saved: string | null = null;
+  try { saved = localStorage.getItem('parachute-lang'); } catch { /* private mode */ }
+  if (isLocale(saved)) return saved;
+  return detectLocale(navigator.language ?? 'en');
+}
 
-export function setLang(l: Lang) {
+let current: Locale = initial();
+const listeners = new Set<(l: Locale) => void>();
+
+export function setLang(l: Locale) {
   current = l;
-  localStorage.setItem('parachute-lang', l);
-  document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+  try { localStorage.setItem('parachute-lang', l); } catch { /* private mode */ }
+  document.documentElement.lang = HTML_LANG[l];
   listeners.forEach((f) => f(l));
 }
 
-export function useLang(): [Lang, Dict] {
+export function useLocale(): Locale {
   const [l, set] = useState(current);
   useEffect(() => {
     listeners.add(set);
     return () => void listeners.delete(set);
   }, []);
-  return [l, DICTS[l]];
+  return l;
 }
 
+/** [base language of the tool pages, their strings] */
+export function useLang(): [Lang, Dict] {
+  const b = baseOf(useLocale());
+  return [b, DICTS[b]];
+}
+
+/** pick the string for the current locale from a 6-language table */
+export type L6 = Record<Locale, string>;
+
 export type T = Dict;
-document.documentElement.lang = current === 'zh' ? 'zh-CN' : 'en';
+document.documentElement.lang = HTML_LANG[current];
