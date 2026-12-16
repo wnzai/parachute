@@ -495,3 +495,7 @@ h2.h3 { font-size: 1.17em; }
 :root[data-theme=light] .ff-list { color: var(--sub); }
 :root[data-theme=light] .exhibits .no { color: #c2002f; }
 :root[data-theme=light] .chip { color: #4a2fb8; }
+:root[data-theme=light] .lv-mayday { --lv: #c2002f; }
+:root[data-theme=light] .lv-hijack { --lv: #9a5b00; }
+:root[data-theme=light] .lv-turbulence { --lv: #1565c0; }
+:root[data-theme=light] .lv-clear { --lv: #0b7a71; }
