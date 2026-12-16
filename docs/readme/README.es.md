@@ -24,7 +24,9 @@
 
 <p align="center"><a href="https://wunianze666-netizen.github.io/parachute/">Web</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/redact/example">Pruébalo</a> · <a href="#instalar">Instalar</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/bench">Resultados</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/arena">Arena</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/faq">Preguntas</a> · <a href="../../PRIVACY.md">Privacidad</a> · <a href="../../DISCLAIMER.md">Aviso legal</a></p>
 
-Medido con 486 muestras sintéticas en chino e inglés: **100%** de los datos privados detectados en chats, correos y formularios de plantilla (intervalo 95% 98.8–100%), **84.3%** en 64 mensajes escritos como reales, precisión **100%** y 0 falsas alarmas en 128 textos parecidos pero inofensivos. Capturas: **79.1%** de los valores tapados en 48 capturas de chat. No detecta nombres sueltos, letra manuscrita ni direcciones sin número.
+Medido con 486 muestras sintéticas en chino e inglés: **100%** de los datos privados detectados en chats, correos y formularios de plantilla (intervalo 95% 98.8–100%), **93.7%** en 64 mensajes escritos como reales, precisión **100%** y 0 falsas alarmas en 128 textos parecidos pero inofensivos. Capturas: **79.1%** de los valores tapados en 48 capturas de chat. No detecta nombres sueltos, letra manuscrita ni direcciones sin número.
+
+La comparación con Presidio y los resultados del conjunto de reserva se actualizarán aquí. Consulta la [versión en inglés](../../README.md#measured).
 
 También en la otra dirección: el **Escáner** encuentra instrucciones ocultas para agentes de IA en páginas, correos o capturas antes de que tu agente las lea.
 
@@ -51,8 +53,8 @@ También en la otra dirección: el **Escáner** encuentra instrucciones ocultas 
 
 - No detecta nombres sueltos (es una decisión: parecen palabras normales).
 - Se le escapan las direcciones sin número.
-- Se le escapan fijos sin prefijo, números escritos en caracteres chinos y números con un símbolo entre cada cifra.
-- Se le escapan contraseñas sin etiqueta.
+- Puede pasar por alto algunos teléfonos fijos o confundir un número de seguimiento con un teléfono.
+- Puede omitir o tapar solo en parte las contraseñas cortas, sin etiqueta o con espacios.
 - Letra manuscrita, fotos de papel y texto pequeño o borroso en capturas a menudo no se leen. Las capturas de móvil van peor que las de ordenador.
 - El conjunto de prueba es sintético y lo escribió este proyecto. Toma los números como un máximo y revisa antes de enviar.
 

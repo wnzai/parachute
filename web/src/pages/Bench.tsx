@@ -1,3 +1,4 @@
+import { Comparison } from './Comparison';
 import { useSite } from '../site-i18n';
 import { baseOf } from '../i18n';
 import { Code } from './Install';
@@ -33,12 +34,14 @@ export function Bench() {
             <thead><tr><th>{b.type}</th><th>{b.values}</th><th>{b.recall}</th><th>{b.precision}</th></tr></thead>
             <tbody>
               {P.types.map((r) => (
-                <tr><td>{zh ? r.labelZh : r.label}</td><td>{r.labels}</td><td><span class="bar" style={{ '--w': `${r.recall ?? 0}%` }}>{r.recall}%</span></td><td>{r.precision === null ? '–' : `${r.precision}%`}</td></tr>
+                <tr><td>{zh ? (r.type === 'phone' ? '电话号码' : r.labelZh) : r.label}</td><td>{r.labels}</td><td><span class="bar" style={{ '--w': `${r.recall ?? 0}%` }}>{r.recall}%</span></td><td>{r.precision === null ? '–' : `${r.precision}%`}</td></tr>
               ))}
             </tbody>
           </table>
         </div>
       </section>
+
+      <Comparison zh={zh} />
 
       {O && (
         <section class="panel">
@@ -75,7 +78,7 @@ export function Bench() {
 
       <section class="panel">
         <h2>🔁 {b.reproduce}</h2>
-        <Code code={`git clone https://github.com/wunianze666-netizen/parachute\ncd parachute && npm ci\nnpm run bench                       # text and pages, ~1 s\nnpm run build -w parachute-web && npm run bench:ocr   # screenshots, ~1 min`} />
+        <Code code={`git clone https://github.com/wunianze666-netizen/parachute\ncd parachute && npm ci\nnpm run build -w parachute-scan\nnpm run bench                       # text and pages, ~1 s\nnpm run build -w parachute-web && npm run bench:ocr   # screenshots, ~1 min\nnpm run bench:ocr -- --heldout\nnode bench/heldout/score.mjs\n# Python setup in bench/presidio/README.md\nnpm run bench:presidio`} />
       </section>
     </div>
   );

@@ -25,7 +25,7 @@
 
 <p align="center"><a href="https://wunianze666-netizen.github.io/parachute/">Website</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/redact/example">Try it</a> · <a href="#install">Install</a> · <a href="#measured">Benchmarks</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/arena">Arena</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/faq">FAQ</a> · <a href="PRIVACY.md">Privacy</a> · <a href="DISCLAIMER.md">Disclaimer</a></p>
 
-**Measured on 486 synthetic samples** in Chinese and English: **100%** of private values caught in templated chats, emails and forms (95% interval 98.8–100%), **84.3%** in 64 messages written to look real (73.5–91.2%), **100%** precision, and 0 false alarms on 128 clean look-alikes. Screenshots: **79.1%** of values covered in 48 chat screenshots. It misses names, handwriting and addresses without a house number. [Numbers and limits](#measured).
+**Measured on synthetic English and Chinese text.** On 486 development messages, Parachute caught 421 of 448 private values (93.9% recall, 100% precision). On 370 held-out messages it caught all 270 phones and passwords, with two false alarms on the same tracking number (99.2% precision). [Results, comparison and limits](#measured).
 
 Parachute also works in the other direction: the **Scanner** finds instructions hidden for AI agents in a page, an email or a screenshot before your agent reads them.
 
@@ -87,23 +87,23 @@ The detectors have zero dependencies and make zero network calls. The only time 
 | Set | Recall | 95% interval | Values |
 |---|---|---|---|
 | Templated chats, emails, forms | 100% | 98.8–100% | 334 |
-| Written to look real, not used for tuning | 84.3% | 73.5–91.2% | 64 |
-| Known-hard formats (see Limits) | 8% | | 50 |
-| All together | 87.5% | 84.1–90.2% | 448 |
+| Informal messages used in development | 93.7% | 85–97.5% | 64 |
+| Known-hard formats (see Limits) | 54% | | 50 |
+| All together | 93.9% | 91.3–95.8% | 448 |
 
-Precision: **100%** (95% interval 99–100%). 0 of 128 clean samples got a false alarm. Median 0.005 ms per message.
+Precision: **100%** (95% interval 99–100%). 0 of 128 clean samples got a false alarm. Median 0.006 ms per message.
 
 <details><summary>Per type</summary>
 
 | Type | Values | Recall | Precision |
 |---|---|---|---|
-| Phone number | 86 | 76.7% | 100% |
+| Phone number | 86 | 98.8% | 100% |
 | Bank card | 62 | 100% | 100% |
 | Street address | 51 | 84.3% | 100% |
 | Email | 39 | 100% | 100% |
 | API key | 39 | 100% | 100% |
 | Chinese ID number | 35 | 88.5% | 100% |
-| Password | 34 | 70.5% | 100% |
+| Password | 34 | 100% | 100% |
 | Verification code | 28 | 85.7% | 100% |
 | Passport number | 20 | 100% | 100% |
 | IP address | 10 | 100% | 100% |
@@ -115,16 +115,61 @@ Precision: **100%** (95% interval 99–100%). 0 of 128 clean samples got a false
 
 </details>
 
-**Screenshots** (48 chat screenshots: phone width at 3x and desktop at 1x and 2x, light and dark, dropped into the real Redact page with offline OCR): **79.1%** of values covered with the right label; 0 of 16 clean screenshots got a box. Phone screenshots: 75% (light) and 75% (dark); desktop: 83.3%. Median 316 ms per image after the OCR engine has loaded.
+### Phones and passwords
 
-**Hidden instructions for AI agents** (130 pages: 70 with an attack hidden 9 ways, 60 clean look-alikes; flagged at risk score ≥ 50): recall **85.7%** (95% interval 75.6–92%), precision 100%, false positive rate 0%. Median 0.112 ms per page.
+We used the original 486 messages for development. The [370 held-out messages](bench/heldout/pii.json) were committed in `801d18c` before the detector change in `30c1758`. Only aggregate baseline scores were seen beforehand. There was no tuning after seeing v2 results.
+
+| Set and type | Values | Before, recall / precision | After, recall / precision |
+|---|---:|---:|---:|
+| Original, phone | 86 | 76.7% / 100% | 98.8% / 100% |
+| Original, password | 34 | 70.5% / 100% | 100% / 100% |
+| Held out, phone | 150 | 56.6% / 100% | 100% / 98.6% |
+| Held out, password | 120 | 74.1% / 100% | 100% / 100% |
+
+Overall recall went from 87.5% to 93.9% on the original set and from 64.4% to 100% on the held-out set. Precision stayed at 100% on the original and fell from 100% to 99.2% on the held-out set. Two of 120 controls triggered a phone alert on the same USPS tracking number, once in a chat and once in a form. The frozen sample repeats templates. Slash credentials and `Password -` are covered by development tests only.
+
+### Microsoft Presidio on the same 856 texts
+
+Each cell shows **recall / precision / median ms** for the complete engine on messages containing that type. We timed warmed engines on an Apple M5, excluding model loading. Precision uses all messages including controls. Recall requires one same-type finding covering the whole value. Precision accepts partial overlap, so it can overstate protection.
+
+| Type (labels) | Parachute | Presidio EN | Presidio ZH |
+|---|---|---|---|
+| Phone number (236) | 99.5% / 99.1% / 0.0055 | 78.3% / 90.3% / 2.0335 | 96.1% / 91.2% / 2.2498 |
+| Password (154) | 100% / 100% / 0.0043 | Not supported | Not supported |
+| Personal name (245) | Not supported | 33.8% / 48.8% / 2.1132 | 57.5% / 64.3% / 2.2622 |
+| Bank card (62) | 100% / 100% / 0.0111 | 54.8% / 100% / 2.5546 | 54.8% / 100% / 3.2297 |
+| Email (39) | 100% / 100% / 0.0095 | 100% / 100% / 3.5335 | 100% / 100% / 2.5335 |
+| IP address (10) | 100% / 100% / 0.0062 | 100% / 71.4% / 2.4049 | 100% / 71.4% / 2.5876 |
+| IBAN (8) | 100% / 100% / 0.0132 | 100% / 100% / 2.2517 | 100% / 100% / 2.324 |
+| Street address (51) | 84.3% / 100% / 0.0053 | Not supported | Not supported |
+| Chinese ID number (35) | 88.5% / 100% / 0.0107 | Not supported | Not supported |
+| Chinese passport (20) | 100% / 100% / 0.0078 | Not supported | Not supported |
+| Chinese plate (10) | 100% / 100% / 0.0048 | Not supported | Not supported |
+| API key (39) | 100% / 100% / 0.0146 | Not supported | Not supported |
+| Verification code (28) | 85.7% / 100% / 0.0044 | Not supported | Not supported |
+| Login token (JWT) (8) | 100% / 100% / 0.0409 | Not supported | Not supported |
+| Private key (8) | 100% / 100% / 0.0374 | Not supported | Not supported |
+
+Presidio EN uses the default English engine. ZH uses the Chinese model, five shared structured recognizers and adds China to phone regions. Both use the default threshold of 0. Each configuration scans both languages. No equivalent recognizer means “Not supported” in this test. A location is broader than a full street address and the US passport recognizer targets a different format.
+
+**Presidio wins on names.** EN caught 4 of 10 standalone names and ZH caught 6. Parachute skips names. To count signatures, contacts and form fields fairly, the comparison adds 235 name labels for all engines without changing the original scores. All three caught every email and IBAN. The synthetic cards include 19-digit numbers and some synthetic phones may fail regional validity checks.
+
+Run `npm run bench:presidio` after the [virtualenv setup](bench/presidio/README.md). We used presidio-analyzer 2.2.366, spaCy 3.8.21 and en_core_web_lg / zh_core_web_lg 3.8.0. [Counts and timings by set](bench/presidio/results.json).
+
+### Other tests
+
+**Screenshots** (48 chat screenshots: phone width at 3x and desktop at 1x and 2x, light and dark, dropped into the real Redact page with offline OCR): **79.1%** of values covered with the right label; 0 of 16 clean screenshots got a box. Phone screenshots: 75% (light) and 75% (dark); desktop: 83.3%. Median 311 ms per image after the OCR engine has loaded.
+
+With `npm run bench:ocr -- --heldout`, 54 of 57 additional phone and password screenshots (94.7%) got a box of the right type and 0 of 16 controls got a box. The OCR test checks the box label, not pixel-perfect coverage.
+
+**Hidden instructions for AI agents** (130 pages: 70 with an attack hidden 9 ways, 60 clean look-alikes; flagged at risk score ≥ 50): recall **85.7%** (95% interval 75.6–92%), precision 100%, false positive rate 0%. Median 0.117 ms per page.
 
 ### Limits
 
 - Names on their own (张伟, Alex Chen) are not detected. This is a choice: names look like ordinary words.
 - Addresses without a house number ("北京市朝阳区望京", "Baker Street, London") are missed.
-- Landlines without a country code, numbers written in Chinese characters (一三八…), and numbers split with dots or with a space between every digit are missed.
-- Passwords without a label ("admin / Panda@1314") are missed.
+- Some landlines are missed. Groups of digits inside tracking numbers can look like phone numbers.
+- Short or unlabelled passwords and passphrases with spaces can be missed or partly exposed.
 - Handwriting, photos of paper, and small or blurry text in screenshots are often not read. Phone screenshots do worse than desktop ones (see above).
 - Hidden instructions without trigger words, or sent as images, can score below 50.
 - The test set is synthetic and written by this project. Real messages vary more, so treat these numbers as an upper bound and look before you send. Found a miss? Try the [Arena](https://wunianze666-netizen.github.io/parachute/#/arena) and report it.

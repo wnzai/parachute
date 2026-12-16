@@ -408,6 +408,23 @@ pre.rd-safe.restored { min-height: 150px; border-color: rgba(61,165,255,.45); }
 /* bench, privacy */
 .bench section, .privacy-page .table-wrap { margin-top: 18px; }
 .bench h2 { margin-top: 0; }
+.bench-switch { display: flex; flex-wrap: wrap; gap: 6px; }
+.bench-switch button { cursor: pointer; border: 1px solid var(--line); border-radius: 20px; padding: 6px 12px; color: var(--text); background: transparent; font-size: 14px; }
+.bench-switch button[aria-pressed=true] { border-color: var(--violet); background: rgba(124,92,255,.14); font-weight: 700; }
+.compare { font-variant-numeric: tabular-nums; }
+.compare tbody th { color: var(--text); font-size: 14px; text-transform: none; letter-spacing: 0; }
+.compare td small { display: block; color: var(--muted); }
+@media (max-width: 720px) {
+  .bench .panel { padding: 15px; }
+  .bench-switch button { font-size: 13px; padding: 7px 8px; }
+  .bench .tbl:not(.compare) :is(td, th) { padding: 6px 4px; font-size: 12px; letter-spacing: 0; }
+  .bench .bar { min-width: 64px; }
+  .compare thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .compare tbody, .compare tr, .compare tbody th { display: block; }
+  .compare tbody th { background: rgba(124,92,255,.09); border-radius: 6px; border: 0; margin-top: 12px; }
+  .compare tbody td { display: flex; justify-content: space-between; font-size: 14px; text-align: right; }
+  .compare td::before { content: attr(data-engine); color: var(--sub); }
+}
 .table-wrap { overflow-x: auto; }
 .tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
 .tbl th, .tbl td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
