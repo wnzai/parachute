@@ -6,7 +6,7 @@ import { createInterface } from 'node:readline';
 import { scan, LEVEL_LABEL, redact, type ScanResult } from './index.ts';
 import { fetchPage } from './fetch.ts';
 
-const SERVER = { name: 'parachute', version: '0.1.0' };
+const SERVER = { name: 'parachute', version: '0.2.0' };
 const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 
 const TOOLS = [

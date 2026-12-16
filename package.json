@@ -1,8 +1,27 @@
 {
   "name": "parachute",
+  "version": "0.2.0",
+  "description": "Mask your private info before AI sees it, and find instructions hidden for AI agents. CLI, MCP server, setup and doctor in one dependency-free file.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wunianze666-netizen/parachute.git"
+  },
+  "homepage": "https://wunianze666-netizen.github.io/parachute/",
   "private": true,
-  "version": "0.1.0",
   "type": "module",
+  "bin": {
+    "parachute": "bin/parachute.mjs",
+    "parachute-scan": "bin/parachute.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "workspaces": [
     "packages/core",
     "web"
@@ -10,8 +29,9 @@
   "scripts": {
     "build": "npm run build -w parachute-scan && npm run build -w parachute-web && npm run build:ext",
     "build:ext": "node scripts/build-extension.mjs",
-    "test": "npm test -w parachute-scan",
-    "dev": "npm run dev -w parachute-web"
+    "test": "npm test -w parachute-scan && node --test scripts/*.test.mjs",
+    "dev": "npm run dev -w parachute-web",
+    "build:bin": "node scripts/build-bin.mjs"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",

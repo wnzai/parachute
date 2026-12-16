@@ -5,14 +5,26 @@ import { readFileSync } from 'node:fs';
 import { scan, LEVEL_LABEL, redact, type Finding, type ScanResult } from './index.ts';
 import { fetchPage } from './fetch.ts';
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 
 const HELP = `
   parachute-scan — find instructions hidden for AI agents
 
   Usage
-    parachute-scan <url | file | -> [options]
-    parachute-scan redact <file | -> [--json]
+    parachute <url | file | -> [options]     scan for hidden agent instructions
+    parachute redact <file | -> [--json]     mask private data
+    parachute setup [--dry-run] [--remove] [--only <id,id>]
+    parachute doctor
+    parachute mcp                            run the MCP server (stdio)
+
+  (parachute-scan is the same command under its npm name.)
+
+  setup              add the Parachute MCP server to the AI apps found on
+                     this machine: Claude Code, Claude Desktop, Cursor, Codex,
+                     Windsurf, Gemini CLI, VS Code. Backs up each config to
+                     <file>.parachute-bak first. --only claude-code,cursor
+  doctor             check Node, the MCP server and each app, and say what
+                     is missing
 
   redact             mask private data (phones, IDs, cards, keys, passwords…)
                      with placeholders like [PHONE_1] before you paste text
@@ -187,7 +199,20 @@ async function redactCmd(argv: string[]) {
 }
 
 async function main() {
-  if (process.argv[2] === 'redact') return redactCmd(process.argv.slice(3));
+  const sub = process.argv[2];
+  if (sub === 'redact') return redactCmd(process.argv.slice(3));
+  if (sub === 'mcp') { await import('./mcp.ts'); return; }
+  if (sub === 'setup' || sub === 'doctor') {
+    const { setup, doctor } = await import('./setup.ts');
+    if (sub === 'doctor') { process.exitCode = await doctor(); return; }
+    const rest = process.argv.slice(3);
+    const at = rest.indexOf('--only');
+    const bad = rest.find((x, i) => x.startsWith('-') && !['--dry-run', '--remove', '--only'].includes(x) && rest[i - 1] !== '--only');
+    if (bad) die(`unknown option ${bad}`);
+    const r = setup({ dryRun: rest.includes('--dry-run'), remove: rest.includes('--remove'), only: at >= 0 ? (rest[at + 1] ?? '').split(',').filter(Boolean) : undefined });
+    process.exitCode = r.skipped.length ? 1 : 0;
+    return;
+  }
   const args = parseArgs(process.argv.slice(2));
   if (!args.target) {
     if (process.stdin.isTTY) { process.stdout.write(HELP); process.exit(2); }
