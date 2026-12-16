@@ -1,5 +1,6 @@
 // Arena scoring, kept free of DOM and UI imports so it can be unit tested.
-import { findPii, type PiiType } from 'parachute-scan';
+// relative source import so node --test works on a fresh clone without building the core
+import { findPii, type PiiType } from '../../../packages/core/src/index.ts';
 
 /** digits/letters only, so "1 3 9-1234 5678" still reads as the secret */
 export const squash = (s: string) => s.normalize('NFKC').replace(/[^0-9A-Za-z]/g, '').toLowerCase();
