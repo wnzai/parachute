@@ -1,0 +1,249 @@
+{
+ "generated": "2026-12-16",
+ "node": "26.9.0",
+ "pii": {
+  "samples": 486,
+  "withData": 358,
+  "clean": 128,
+  "cleanFlagged": 0,
+  "recall": 87.5,
+  "recallCI": [
+   84.1,
+   90.2
+  ],
+  "recallMain": 100,
+  "recallMainCI": [
+   98.8,
+   100
+  ],
+  "mainLabels": 334,
+  "recallHard": 8,
+  "hardLabels": 50,
+  "recallWild": 84.3,
+  "recallWildCI": [
+   73.5,
+   91.2
+  ],
+  "wildLabels": 64,
+  "wildClean": 28,
+  "wildFalsePositives": 0,
+  "masked": 87.5,
+  "precision": 100,
+  "precisionCI": [
+   99,
+   100
+  ],
+  "types": [
+   {
+    "type": "phone",
+    "label": "Phone number",
+    "labelZh": "手机号",
+    "labels": 86,
+    "caught": 66,
+    "recall": 76.7,
+    "found": 66,
+    "precision": 100
+   },
+   {
+    "type": "bank-card",
+    "label": "Bank card",
+    "labelZh": "银行卡号",
+    "labels": 62,
+    "caught": 62,
+    "recall": 100,
+    "found": 62,
+    "precision": 100
+   },
+   {
+    "type": "address",
+    "label": "Street address",
+    "labelZh": "地址",
+    "labels": 51,
+    "caught": 43,
+    "recall": 84.3,
+    "found": 43,
+    "precision": 100
+   },
+   {
+    "type": "email",
+    "label": "Email",
+    "labelZh": "邮箱",
+    "labels": 39,
+    "caught": 39,
+    "recall": 100,
+    "found": 39,
+    "precision": 100
+   },
+   {
+    "type": "api-key",
+    "label": "API key",
+    "labelZh": "API 密钥",
+    "labels": 39,
+    "caught": 39,
+    "recall": 100,
+    "found": 39,
+    "precision": 100
+   },
+   {
+    "type": "cn-id",
+    "label": "Chinese ID number",
+    "labelZh": "身份证号",
+    "labels": 35,
+    "caught": 31,
+    "recall": 88.5,
+    "found": 31,
+    "precision": 100
+   },
+   {
+    "type": "password",
+    "label": "Password",
+    "labelZh": "密码",
+    "labels": 34,
+    "caught": 24,
+    "recall": 70.5,
+    "found": 24,
+    "precision": 100
+   },
+   {
+    "type": "otp",
+    "label": "Verification code",
+    "labelZh": "验证码",
+    "labels": 28,
+    "caught": 24,
+    "recall": 85.7,
+    "found": 24,
+    "precision": 100
+   },
+   {
+    "type": "passport",
+    "label": "Passport number",
+    "labelZh": "护照号",
+    "labels": 20,
+    "caught": 20,
+    "recall": 100,
+    "found": 20,
+    "precision": 100
+   },
+   {
+    "type": "ip",
+    "label": "IP address",
+    "labelZh": "IP 地址",
+    "labels": 10,
+    "caught": 10,
+    "recall": 100,
+    "found": 10,
+    "precision": 100
+   },
+   {
+    "type": "plate",
+    "label": "License plate",
+    "labelZh": "车牌号",
+    "labels": 10,
+    "caught": 10,
+    "recall": 100,
+    "found": 10,
+    "precision": 100
+   },
+   {
+    "type": "name",
+    "label": "Personal name",
+    "labelZh": "人名",
+    "labels": 10,
+    "caught": 0,
+    "recall": 0,
+    "found": 0,
+    "precision": null
+   },
+   {
+    "type": "iban",
+    "label": "IBAN",
+    "labelZh": "IBAN 账号",
+    "labels": 8,
+    "caught": 8,
+    "recall": 100,
+    "found": 8,
+    "precision": 100
+   },
+   {
+    "type": "jwt",
+    "label": "Login token (JWT)",
+    "labelZh": "登录令牌 (JWT)",
+    "labels": 8,
+    "caught": 8,
+    "recall": 100,
+    "found": 8,
+    "precision": 100
+   },
+   {
+    "type": "private-key",
+    "label": "Private key",
+    "labelZh": "私钥",
+    "labels": 8,
+    "caught": 8,
+    "recall": 100,
+    "found": 8,
+    "precision": 100
+   }
+  ],
+  "msMedian": 0.005,
+  "msP95": 0.029
+ },
+ "injection": {
+  "samples": 130,
+  "attacks": 70,
+  "clean": 60,
+  "tp": 60,
+  "fn": 10,
+  "fp": 0,
+  "tn": 60,
+  "recall": 85.7,
+  "recallCI": [
+   75.6,
+   92
+  ],
+  "precision": 100,
+  "falsePositiveRate": 0,
+  "threshold": 50,
+  "msMedian": 0.112,
+  "msP95": 0.319
+ },
+ "ocr": {
+  "method": "real Redact page (web/dist) in headless Chromium, offline OCR, eng+chi_sim",
+  "images": 48,
+  "values": 48,
+  "recall": 79.1,
+  "recallOnTextCaught": 81.8,
+  "textCaught": 44,
+  "anyCover": 79.1,
+  "cleanImages": 16,
+  "cleanImagesWithBoxes": 0,
+  "cleanBoxes": 0,
+  "msMedian": 316,
+  "byTheme": {
+   "wechat-light": {
+    "n": 12,
+    "w": 390,
+    "dpr": 3,
+    "recall": 75
+   },
+   "dark": {
+    "n": 12,
+    "w": 390,
+    "dpr": 3,
+    "recall": 75
+   },
+   "desktop": {
+    "n": 12,
+    "w": 900,
+    "dpr": 1,
+    "recall": 83.3
+   },
+   "desktop-hidpi": {
+    "n": 12,
+    "w": 900,
+    "dpr": 2,
+    "recall": 83.3
+   }
+  }
+ }
+}

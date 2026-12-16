@@ -109,9 +109,9 @@ function WithChips({ text, vault, lang }: { text: string; vault: Vault; lang: La
   return <>{out}</>;
 }
 
-function TextMode({ onStep }: { onStep: (n: number) => void }) {
+function TextMode({ onStep, example }: { onStep: (n: number) => void; example?: boolean }) {
   const [lang, t] = useLang();
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState(example ? EXAMPLE[lang] : '');
   const [kept, setKept] = useState<Set<string>>(new Set());
   const [vault, setVault] = useState<Vault>(loadVault);
   const [reply, setReply] = useState('');
@@ -445,7 +445,7 @@ export const redactHandoff: { image?: Blob; fromExt?: boolean } = {};
 
 export function Redact({ mode }: { mode?: string }) {
   const [, t] = useLang();
-  const [tab, setTab] = useState<'text' | 'image'>(mode === 'image' ? 'image' : 'text');
+  const [tab, setTab] = useState<'text' | 'image'>(mode === 'image' || mode === 'shared' ? 'image' : 'text');
   const [step, setStep] = useState(1);
   const [initial] = useState(() => redactHandoff.image ?? null);
   useEffect(() => { redactHandoff.image = undefined; }, []);
@@ -473,7 +473,7 @@ export function Redact({ mode }: { mode?: string }) {
           <button role="tab" aria-selected={tab === 'text'} class={tab === 'text' ? 'on' : ''} onClick={() => setTab('text')}>📝 {t.rd_tab_text}</button>
           <button role="tab" aria-selected={tab === 'image'} class={tab === 'image' ? 'on' : ''} onClick={() => setTab('image')}>🖼 {t.rd_tab_image}</button>
         </div>
-        <div style={{ display: tab === 'text' ? 'block' : 'none' }}><div class="tab-body"><TextMode onStep={setStep} /></div></div>
+        <div style={{ display: tab === 'text' ? 'block' : 'none' }}><div class="tab-body"><TextMode onStep={setStep} example={mode === 'example'} /></div></div>
         {tab === 'image' && <ImageMode initial={initial} fromExt={!!redactHandoff.fromExt} />}
       </div>
       <PrivacyCard />

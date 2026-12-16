@@ -1,12 +1,12 @@
 {
   "name": "parachute-web",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "prepare-ocr": "node scripts/copy-ocr.mjs",
     "dev": "npm run prepare-ocr && vite",
-    "build": "npm run prepare-ocr && tsc --noEmit -p tsconfig.json && vite build",
+    "build": "npm run prepare-ocr && tsc --noEmit -p tsconfig.json && vite build && node ../scripts/postbuild-web.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -6,8 +6,6 @@ import { extname, join } from 'node:path';
 import { launch } from './render.mjs';
 
 const root = new URL('../web/dist/', import.meta.url).pathname;
-const out = process.argv[2] ?? new URL('../docs/img/', import.meta.url).pathname;
-mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.wasm': 'application/wasm', '.gz': 'application/gzip', '.json': 'application/json' };
 
 export function serve(port = 0) {
@@ -25,6 +23,8 @@ export function serve(port = 0) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  const out = process.argv[2] ?? new URL('../docs/img/', import.meta.url).pathname;
+  mkdirSync(out, { recursive: true });
   const srv = await serve();
   const base = `http://127.0.0.1:${srv.address().port}/`;
   const browser = await launch();

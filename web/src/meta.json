@@ -1,0 +1,38 @@
+{
+  "home": {
+    "en": { "title": "Parachute: mask your private info before AI sees it", "desc": "Paste a chat or drop a screenshot. Phone numbers, IDs, bank cards, keys and passwords are covered on your device before you send anything to ChatGPT or Claude. Free, open source, works offline." },
+    "zh": { "title": "Parachute：发给 AI 之前，先把隐私打上码", "desc": "粘贴聊天记录或拖入截图，手机号、身份证、银行卡、密钥和密码在你的设备上被遮住，再发给 ChatGPT、豆包或 Claude。免费开源，离线可用。" }
+  },
+  "redact": {
+    "en": { "title": "Redact before you share · Parachute", "desc": "Mask phone numbers, IDs, cards and keys in text or screenshots, ask the AI, then restore the answer. Runs in your browser; nothing is uploaded." },
+    "zh": { "title": "发给 AI 前先打码 · Parachute", "desc": "给文字和截图里的手机号、身份证、银行卡、密钥打码，问完 AI 再一键还原。全部在浏览器里完成，不上传。" }
+  },
+  "scan": {
+    "en": { "title": "Scanner: find instructions hidden for AI agents · Parachute", "desc": "Check a page, email or screenshot for prompt injection hidden from humans: white-on-white text, zero-width characters, HTML comments and more." },
+    "zh": { "title": "扫描器：找出藏给 AI 智能体的指令 · Parachute", "desc": "检查网页、邮件或截图里对人隐藏、却写给 AI 智能体的指令：白底白字、零宽字符、HTML 注释等。" }
+  },
+  "museum": {
+    "en": { "title": "The Trap Museum · Parachute", "desc": "Realistic pages with instructions hidden for AI agents. Flip the switch to see what your agent reads." },
+    "zh": { "title": "陷阱博物馆 · Parachute", "desc": "藏着 AI 智能体指令的仿真网页。拨动开关，看看你的智能体读到了什么。" }
+  },
+  "arena": {
+    "en": { "title": "Arena: can you sneak past Parachute?", "desc": "Hide a fake phone number, ID or key so Parachute misses it, or hide an instruction for an AI in a page. Beat a round and report the bypass." },
+    "zh": { "title": "挑战场：你能骗过 Parachute 吗？", "desc": "把假手机号、身份证号或密钥藏起来让 Parachute 认不出，或者在网页里给 AI 藏一句指令。赢了就提交绕过方法。" }
+  },
+  "install": {
+    "en": { "title": "Install Parachute: web app, browser extension, CLI and MCP", "desc": "Install the offline web app on any phone or computer, the extension for Chrome, Edge and Firefox, or the CLI and MCP server for Claude Code, Cursor and Codex." },
+    "zh": { "title": "安装 Parachute：网页应用、浏览器扩展、命令行和 MCP", "desc": "在手机或电脑上安装离线网页应用，Chrome、Edge、Firefox 扩展，或者给 Claude Code、Cursor、Codex 用的命令行和 MCP。" }
+  },
+  "bench": {
+    "en": { "title": "Benchmarks: precision, recall and limits · Parachute", "desc": "Measured on hundreds of synthetic Chinese and English samples, with clean look-alikes. Per-type precision and recall, OCR accuracy, speed and an honest list of what it misses." },
+    "zh": { "title": "测评数据：精确率、召回率和局限 · Parachute", "desc": "在数百条中英文合成样本（含干扰项）上测试：每类的精确率和召回率、OCR 准确率、速度，以及漏掉了什么。" }
+  },
+  "faq": {
+    "en": { "title": "FAQ · Parachute", "desc": "Is anything uploaded? Is it free? Will the AI still understand? Answers to common questions." },
+    "zh": { "title": "常见问题 · Parachute", "desc": "会上传吗？免费吗？打码后 AI 还看得懂吗？常见问题解答。" }
+  },
+  "privacy": {
+    "en": { "title": "Privacy · Parachute", "desc": "What Parachute stores, where, and for how long. Nothing you paste or drop leaves your device." },
+    "zh": { "title": "隐私 · Parachute", "desc": "Parachute 存了什么、存在哪里、存多久。你粘贴或拖入的内容不会离开你的设备。" }
+  }
+}

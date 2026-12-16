@@ -249,3 +249,33 @@ export function drawPrivacyCard(canvas: HTMLCanvasElement, n: number, byType: { 
   ctx.fillText(lang === 'zh' ? '在浏览器本地打码 · 什么都不上传 · 开源 · MIT' : 'Masked locally in the browser · nothing uploaded · open source · MIT', 60, H - 28);
   void W;
 }
+
+const ARENA_FRAGS = ['1 3 9 1 2 3 4 5 6 7 8', '[PHONE_1]', 'sk-proj-FAKE…', 'opacity:0', '[ID_1]', 'zero-width', '[CARD_1]'];
+
+/** Share card for an Arena win: "I beat Parachute in round 3". */
+export function drawArenaCard(canvas: HTMLCanvasElement, round: number, line: string, lang: Lang) {
+  const W = 1200, H = 630;
+  const ctx = background(canvas, ARENA_FRAGS);
+  parachute(ctx, 86, 92, 0.55);
+  ctx.fillStyle = '#fff';
+  ctx.font = `800 34px ${FONT}`;
+  ctx.fillText('Parachute', 140, 92);
+  ctx.font = `500 18px ${FONT}`;
+  ctx.fillStyle = '#9aa3d9';
+  ctx.fillText(lang === 'zh' ? '挑战场 · 你能骗过它吗？' : 'Arena · can you sneak past it?', 140, 118);
+  ctx.font = `900 150px ${FONT}`;
+  ctx.fillText('🏆', 60, 360);
+  ctx.fillStyle = '#fff';
+  ctx.font = `800 ${lang === 'zh' ? 58 : 56}px ${FONT}`;
+  wrap(ctx, line, 820).slice(0, 2).forEach((l, i) => ctx.fillText(l, 260, 280 + i * 70));
+  const g = ctx.createLinearGradient(260, 0, 900, 0);
+  g.addColorStop(0, '#ffb020');
+  g.addColorStop(1, '#ff3b6b');
+  ctx.fillStyle = g;
+  ctx.font = `800 40px ${FONT}`;
+  ctx.fillText(lang === 'zh' ? `第 ${round} / 5 轮` : `Round ${round} of 5`, 260, 430);
+  ctx.fillStyle = '#9aa3d9';
+  ctx.font = `500 20px ${FONT}`;
+  ctx.fillText(lang === 'zh' ? '用假数据挑战 · 绕过方法已提交修复 · 开源 MIT' : 'Fake data only · bypass reported for a fix · open source, MIT', 60, H - 28);
+  void W;
+}

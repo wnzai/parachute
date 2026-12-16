@@ -1,0 +1,28 @@
+{
+  "name": "Parachute: mask private info before AI sees it",
+  "short_name": "Parachute",
+  "description": "Mask phone numbers, IDs, bank cards, keys and passwords in text and screenshots before you send them to an AI. Runs on your device, works offline.",
+  "id": "./",
+  "start_url": "./#/redact",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05061a",
+  "theme_color": "#05061a",
+  "lang": "en",
+  "categories": ["productivity", "security", "utilities"],
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Redact text", "url": "./#/redact", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
+    { "name": "Redact a screenshot", "url": "./#/redact/image", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] }
+  ],
+  "share_target": {
+    "action": "./share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": { "title": "title", "text": "text", "files": [{ "name": "image", "accept": ["image/png", "image/jpeg", "image/webp", "image/*"] }] }
+  }
+}

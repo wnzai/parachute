@@ -16,7 +16,7 @@ function wilson(k, n) {
   if (!n) return null;
   const z = 1.96, p = k / n, d = 1 + z * z / n;
   const c = (p + z * z / (2 * n)) / d, h = (z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / d;
-  return [Math.floor(1000 * (c - h)) / 10, Math.floor(1000 * (c + h)) / 10];
+  return [Math.floor(1000 * (c - h)) / 10, k === n ? 100 : Math.floor(1000 * (c + h)) / 10];
 }
 
 const by = {};
@@ -111,6 +111,10 @@ let ocr = null;
 try { ocr = JSON.parse(readFileSync(new URL('./ocr-results.json', import.meta.url), 'utf8')); } catch { /* run npm run bench:ocr */ }
 if (ocr) res.ocr = ocr;
 writeFileSync(new URL('./results.json', import.meta.url), JSON.stringify(res, null, 1) + '\n');
+// small copy for the website (Benchmarks page, home page numbers)
+const { misses: _m, falsePositives: _f, injectionMisses: _im, injectionFalsePositives: _if, ...summary } = res;
+if (summary.ocr) { const { rows: _r, ...o } = summary.ocr; summary.ocr = o; }
+writeFileSync(new URL('../web/src/bench-summary.json', import.meta.url), JSON.stringify(summary, null, 1) + '\n');
 
 const P = res.pii;
 console.log(`\nPrivate data: ${P.samples} samples (${P.withData} with private data, ${P.clean} clean look-alikes)`);
