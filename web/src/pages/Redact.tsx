@@ -157,7 +157,7 @@ function TextMode({ onStep, example }: { onStep: (n: number) => void; example?: 
     <div class="rd-text">
       <div class="rd-cols">
         <section class="rd-col">
-          <h3><span class="badge">1</span> {t.rd_step1}</h3>
+          <h2 class="h3"><span class="badge">1</span> {t.rd_step1}</h2>
           <textarea class="rd-input" value={input} placeholder={t.rd_input_ph} spellcheck={false}
             onInput={(e) => { setInput((e.target as HTMLTextAreaElement).value); setRestored(null); }} />
           <div class="row">
@@ -187,7 +187,7 @@ function TextMode({ onStep, example }: { onStep: (n: number) => void; example?: 
         </section>
 
         <section class="rd-col">
-          <h3><span class="badge">2</span> {t.rd_safe}</h3>
+          <h2 class="h3"><span class="badge">2</span> {t.rd_safe}</h2>
           <pre class="rd-safe" data-testid="safe">{input ? <WithChips text={preview.text} vault={preview.vault} lang={lang} /> : <span class="muted">{t.rd_step2_sub}</span>}</pre>
           <div class="row">
             <button class="btn primary big" disabled={!input.trim()} onClick={() => { commit(); void copy('safe', preview.text); }}>
@@ -199,7 +199,7 @@ function TextMode({ onStep, example }: { onStep: (n: number) => void; example?: 
       </div>
 
       <section class="rd-restore">
-        <h3><span class="badge">3</span> {t.rd_step3}</h3>
+        <h2 class="h3"><span class="badge">3</span> {t.rd_step3}</h2>
         <div class="rd-cols">
           <div class="rd-col">
             <textarea class="rd-reply" value={reply} placeholder={t.rd_reply_ph} spellcheck={false}

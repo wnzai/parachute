@@ -1,12 +1,13 @@
 // Serve web/dist and capture screenshots of each page.
 //   node scripts/shots.mjs [outDir]
 import { createServer } from 'node:http';
+import { gzipSync } from 'node:zlib';
 import { readFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { launch } from './render.mjs';
 
 const root = new URL('../web/dist/', import.meta.url).pathname;
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.wasm': 'application/wasm', '.gz': 'application/gzip', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.wasm': 'application/wasm', '.gz': 'application/gzip', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.jpg': 'image/jpeg', '.gif': 'image/gif' };
 
 export function serve(port = 0) {
   return new Promise((res) => {
@@ -16,7 +17,13 @@ export function serve(port = 0) {
       if (!f.startsWith(root)) { rsp.writeHead(403); return rsp.end(); }
       if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html');
       if (!existsSync(f)) { rsp.writeHead(404); return rsp.end('not found'); }
-      rsp.writeHead(200, { 'content-type': TYPES[extname(f)] ?? 'application/octet-stream' });
+      const type = TYPES[extname(f)] ?? 'application/octet-stream';
+      // gzip text like GitHub Pages does, so Lighthouse numbers are comparable
+      if (/^(text|application\/(json|javascript))|svg/.test(type) && /gzip/.test(req.headers['accept-encoding'] ?? '')) {
+        rsp.writeHead(200, { 'content-type': type, 'content-encoding': 'gzip' });
+        return rsp.end(gzipSync(readFileSync(f)));
+      }
+      rsp.writeHead(200, { 'content-type': type });
       rsp.end(readFileSync(f));
     }).listen(port, '127.0.0.1', () => res(srv));
   });

@@ -81,8 +81,6 @@ const withMeta = (page, lang) => {
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${img}`)
     .replace(/(<link rel="canonical" href=")[^"]*/, `$1${url}`);
   if (lang === 'zh') h = h.replace('<html lang="en">', '<html lang="zh-CN">').replace(/(<meta property="og:locale" content=")[^"]*/, '$1zh_CN');
-  // WeChat picks the first large image in the body when og tags are missing
-  h = h.replace('<body>', `<body><img src="${img}" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">`);
   // land on the right page, keep the language
   if (page !== 'home' || lang === 'zh') h = h.replace('<head>', `<head><script>if(!location.hash)history.replaceState(null,'',location.pathname+'?lang=${lang}#/${page === 'home' ? '' : page}')</script>`);
   return h;

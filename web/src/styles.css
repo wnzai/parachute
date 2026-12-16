@@ -365,7 +365,7 @@ pre.rd-safe.restored { min-height: 150px; border-color: rgba(61,165,255,.45); }
 .stat-row > div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 .stat-row b { display: block; font-size: 32px; font-weight: 900; background: linear-gradient(90deg, var(--teal), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stat-row span { color: var(--muted); font-size: 14px; line-height: 1.4; display: block; }
-.stat-row small { font-size: 12px; opacity: .85; }
+.stat-row small { font-size: 12px; }
 .arena-teaser { display: flex; gap: 24px; align-items: center; justify-content: space-between; border-color: rgba(255,176,32,.45); background: linear-gradient(135deg, rgba(255,176,32,.12), rgba(255,59,107,.08)); }
 .arena-teaser h2 { margin: 0 0 6px; }
 .arena-teaser p { margin: 0; color: var(--sub, #cdd2f5); }
@@ -483,3 +483,8 @@ pre.rd-safe.restored { min-height: 150px; border-color: rgba(61,165,255,.45); }
 }
 .hero2 h1 { background: none; color: var(--text); }
 .hero2 h1 .hl { color: var(--teal); }
+/* contrast fixes (Lighthouse) */
+.ba-tag.l { background: #a3002c; }
+.ba-tag.r { background: #05061a; color: #5ff0e3; }
+pre.rd-safe .muted { color: #a9b0dd; }
+.rd-col h2.h3, .rd-restore h2.h3 { margin: 0; font-size: 16px; display: flex; gap: 8px; align-items: center; }

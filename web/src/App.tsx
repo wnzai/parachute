@@ -72,7 +72,8 @@ export function useStars(): string | null {
       const c = JSON.parse(sessionStorage.getItem(KEY) ?? 'null');
       if (c && Date.now() - c.t < 3600_000) { setN(c.n); return; }
     } catch { /* ignore */ }
-    if (!navigator.onLine) return;
+    // only on the real site: local previews and tests should make no outside requests
+    if (!navigator.onLine || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
     fetch('https://api.github.com/repos/wunianze666-netizen/parachute', { headers: { accept: 'application/vnd.github+json' }, referrerPolicy: 'no-referrer', credentials: 'omit' })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {

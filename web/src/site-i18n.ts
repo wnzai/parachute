@@ -173,7 +173,7 @@ const en = {
       ['Extension: placeholder mapping per tab', 'Extension session storage', 'Until the tab or browser closes'],
     ] as [string, string, string][],
     cols: ['What', 'Where', 'How long'],
-    network: 'Network requests: the site loads its own files from GitHub Pages, and the home page footer asks api.github.com for the star count. No analytics, no cookies, no third-party scripts. The Scanner\'s URL tab asks the site you typed directly, from your browser.',
+    network: 'Network requests: the site loads its own files from GitHub Pages, and the footer asks api.github.com for the star count (once an hour at most). No analytics, no cookies, no third-party scripts. The Scanner\'s URL tab asks the site you typed directly, from your browser.',
     cli: 'CLI and MCP: run on your computer. Only scan_url makes a request, to the URL you give it.',
   },
 };
@@ -350,7 +350,7 @@ const zh: SiteT = {
       ['扩展：每个标签页的占位符对应表', '扩展的 session 存储', '标签页或浏览器关闭即清除'],
     ],
     cols: ['内容', '存在哪里', '保存多久'],
-    network: '网络请求：网站从 GitHub Pages 加载自己的文件；首页底部会向 api.github.com 查询星标数。没有统计、没有 Cookie、没有第三方脚本。扫描器的“网址”标签会由你的浏览器直接请求你输入的网站。',
+    network: '网络请求：网站从 GitHub Pages 加载自己的文件；页面底部会向 api.github.com 查询星标数（最多每小时一次）。没有统计、没有 Cookie、没有第三方脚本。扫描器的“网址”标签会由你的浏览器直接请求你输入的网站。',
     cli: '命令行和 MCP：在你的电脑上运行。只有 scan_url 会发出请求，目标是你给的网址。',
   },
 };
