@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><img src="icons/32.png" width="22" height="22" alt=""><b>Parachute</b><span class="sub" data-i="tag">AI agent trap scanner</span></header>
+  <div id="state" class="state">
+    <button id="scan" class="primary" data-i="scan">🪂 Scan this page</button>
+    <label class="check"><input type="checkbox" id="reveal" checked> <span data-i="reveal">Reveal hidden text on the page</span></label>
+  </div>
+  <div id="result" hidden>
+    <div class="verdict"><div class="score" id="score">0</div><div><div class="lvl" id="lvl"></div><div id="count"></div></div></div>
+    <ul id="list"></ul>
+    <div class="row"><button id="rescan" data-i="rescan">Scan again</button><button id="clear" data-i="clear">Clear outlines</button></div>
+  </div>
+  <p id="err" class="err" hidden></p>
+  <footer data-i="foot">Runs locally. Nothing leaves your browser.</footer>
+  <script src="popup.js"></script>
+</body></html>

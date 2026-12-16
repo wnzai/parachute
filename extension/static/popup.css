@@ -1,0 +1,16 @@
+body{margin:0;width:340px;background:#05061a;color:#e8eaff;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+header{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid #1f2350;background:linear-gradient(135deg,#0c0d2a,#1a0d33)}
+header b{font-size:16px;font-weight:900}.sub{color:#9aa3d9;font-size:12px;margin-left:auto}
+.state,#result{padding:14px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid #2a2f66;background:#12143a;color:#fff;padding:8px 12px;font-weight:700}
+button.primary{width:100%;padding:12px;font-size:15px;border:0;background:linear-gradient(135deg,#ff3b6b,#f45bd0 55%,#7c5cff);box-shadow:0 6px 20px #ff3b6b55}
+.check{display:flex;gap:6px;align-items:center;margin-top:10px;color:#9aa3d9;font-size:13px}
+.verdict{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.score{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;border:5px solid var(--c,#19d3c5);box-shadow:0 0 18px var(--c,#19d3c5)}
+.lvl{font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--c,#19d3c5)}
+ul{list-style:none;margin:0 0 12px;padding:0;max-height:300px;overflow:auto}
+li{border-left:3px solid var(--s);background:#0e1033;border-radius:8px;padding:7px 9px;margin-bottom:6px;font-size:12.5px}
+li b{display:block;font-size:13px}li code{display:block;font:11.5px/1.4 ui-monospace,Menlo,monospace;color:#ffd2de;margin-top:3px;word-break:break-word}
+.row{display:flex;gap:8px}.row button{flex:1}
+.err{color:#ffb020;padding:0 14px}
+footer{padding:10px 14px;border-top:1px solid #1f2350;color:#9aa3d9;font-size:11.5px}
