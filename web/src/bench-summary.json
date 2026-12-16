@@ -186,7 +186,7 @@
    }
   ],
   "msMedian": 0.005,
-  "msP95": 0.029
+  "msP95": 0.034
  },
  "injection": {
   "samples": 130,
@@ -204,8 +204,8 @@
   "precision": 100,
   "falsePositiveRate": 0,
   "threshold": 50,
-  "msMedian": 0.112,
-  "msP95": 0.319
+  "msMedian": 0.115,
+  "msP95": 0.335
  },
  "ocr": {
   "method": "real Redact page (web/dist) in headless Chromium, offline OCR, eng+chi_sim",
