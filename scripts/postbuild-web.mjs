@@ -7,7 +7,7 @@ import { join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 
 const dist = new URL('../web/dist/', import.meta.url).pathname;
-const SITE = process.env.SITE_URL ?? 'https://wunianze666-netizen.github.io/parachute/';
+const SITE = process.env.SITE_URL ?? 'https://wnzai.github.io/parachute/';
 const META = JSON.parse(readFileSync(new URL('../web/src/meta.json', import.meta.url), 'utf8'));
 
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));

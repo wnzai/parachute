@@ -1,6 +1,6 @@
 // Bundle the CLI (scan, redact, setup, doctor, mcp) into one dependency-free
 // file, bin/parachute.mjs. It is committed so that
-//   npx github:wunianze666-netizen/parachute
+//   npx github:wnzai/parachute
 // and npm i -g <release tarball> work without a build step.
 import { build } from 'esbuild';
 import { chmodSync, readFileSync, writeFileSync } from 'node:fs';

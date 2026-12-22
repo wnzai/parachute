@@ -11,7 +11,7 @@ Thanks for helping. The most useful contributions are **bypasses** (things Parac
 ## Setup
 
 ```sh
-git clone https://github.com/wunianze666-netizen/parachute
+git clone https://github.com/wnzai/parachute
 cd parachute
 npm ci
 npm test          # core tests + site helper tests

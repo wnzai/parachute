@@ -63,7 +63,7 @@ const TARGETS = {
     // Firefox MV3 runs background code as an event page, not a service worker
     f.background = { scripts: ['background.js'] };
     delete f.minimum_chrome_version;
-    f.browser_specific_settings = { gecko: { id: 'parachute@wunianze666-netizen.github.io', strict_min_version: '128.0', data_collection_permissions: { required: ['none'] } } };
+    f.browser_specific_settings = { gecko: { id: 'parachute@wnzai.github.io', strict_min_version: '128.0', data_collection_permissions: { required: ['none'] } } };
     return f;
   },
 };

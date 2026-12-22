@@ -142,7 +142,7 @@ export function Scanner() {
             {urlState === 'failed' && (
               <div class="warn">
                 {t.url_failed}
-                <code class="cmd">npx github:wunianze666-netizen/parachute {url.trim() || 'https://example.com'}</code>
+                <code class="cmd">npx github:wnzai/parachute {url.trim() || 'https://example.com'}</code>
               </div>
             )}
           </div>

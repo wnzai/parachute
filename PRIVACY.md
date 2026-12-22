@@ -18,7 +18,7 @@
 
 ## Network requests
 
-- **Website and installed app:** load their own files from GitHub Pages (`wunianze666-netizen.github.io`). The OCR engine and language data are served from the same place, not a CDN.
+- **Website and installed app:** load their own files from GitHub Pages (`wnzai.github.io`). The OCR engine and language data are served from the same place, not a CDN.
 - **Star count:** the footer asks `api.github.com` for the repository's star count, at most once an hour. It sends no data you entered. GitHub sees your IP address, as with any visit to GitHub.
 - **Scanner, URL tab:** your browser requests the URL you typed, directly from that site. There is no proxy.
 - **Share and report links** (Arena, share cards) open X or GitHub only when you click them, with the text shown to you first.
@@ -31,4 +31,4 @@ Turn on airplane mode after your first visit and reload: masking still works. Or
 
 ## Contact
 
-Questions: open an issue at https://github.com/wunianze666-netizen/parachute/issues (do not include real private data).
+Questions: open an issue at https://github.com/wnzai/parachute/issues (do not include real private data).

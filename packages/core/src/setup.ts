@@ -7,7 +7,7 @@ import { homedir, platform } from 'node:os';
 import { dirname, join } from 'node:path';
 import { spawnSync, spawn } from 'node:child_process';
 
-export const REPO = 'wunianze666-netizen/parachute';
+export const REPO = 'wnzai/parachute';
 const NAME = 'parachute';
 
 export interface ServerCmd { command: string; args: string[] }
@@ -237,7 +237,7 @@ export async function doctor(o: { home?: string; log?: (s: string) => void } = {
   }
   log('');
   log(problems ? `  ${problems} problem(s) found.` : '  Everything looks good.');
-  log('  Website (no install): https://wunianze666-netizen.github.io/parachute/');
+  log('  Website (no install): https://wnzai.github.io/parachute/');
   log('');
   return problems ? 1 : 0;
 }

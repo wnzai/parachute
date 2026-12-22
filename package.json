@@ -5,9 +5,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wunianze666-netizen/parachute.git"
+    "url": "git+https://github.com/wnzai/parachute.git"
   },
-  "homepage": "https://wunianze666-netizen.github.io/parachute/",
+  "homepage": "https://wnzai.github.io/parachute/",
   "private": true,
   "type": "module",
   "bin": {

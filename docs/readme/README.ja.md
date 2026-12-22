@@ -4,15 +4,15 @@
 <h1 align="center">Parachute</h1>
 <p align="center"><b>AI に見せる前に、個人情報をマスク。</b><br>チャットを貼り付けるか、スクリーンショットをドロップするだけ。電話番号、ID 番号、カード番号、キー、パスワードを端末の中で隠してから ChatGPT や Claude に送れます。回答はあとで元に戻せます。</p>
 
-<p align="center"><b>インストール不要で試す:</b> <a href="https://wunianze666-netizen.github.io/parachute/#/redact/example">wunianze666-netizen.github.io/parachute</a> · スマホ対応、オフラインでも動作</p>
+<p align="center"><b>インストール不要で試す:</b> <a href="https://wnzai.github.io/parachute/#/redact/example">wnzai.github.io/parachute</a> · スマホ対応、オフラインでも動作</p>
 
-<p align="center"><code>npx github:wunianze666-netizen/parachute setup</code> · Claude Code、Cursor、Codex などに MCP サーバーを追加 · Node.js 18+</p>
+<p align="center"><code>npx github:wnzai/parachute setup</code> · Claude Code、Cursor、Codex などに MCP サーバーを追加 · Node.js 18+</p>
 
 <p align="center">
-  <a href="https://github.com/wunianze666-netizen/parachute/actions/workflows/ci.yml"><img src="https://github.com/wunianze666-netizen/parachute/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/wunianze666-netizen/parachute/releases"><img src="https://img.shields.io/github/v/release/wunianze666-netizen/parachute?include_prereleases&label=release" alt="Release"></a>
+  <a href="https://github.com/wnzai/parachute/actions/workflows/ci.yml"><img src="https://github.com/wnzai/parachute/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/wnzai/parachute/releases"><img src="https://img.shields.io/github/v/release/wnzai/parachute?include_prereleases&label=release" alt="Release"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
-  <a href="https://github.com/wunianze666-netizen/parachute/stargazers"><img src="https://img.shields.io/github/stars/wunianze666-netizen/parachute?style=flat" alt="Stars"></a>
+  <a href="https://github.com/wnzai/parachute/stargazers"><img src="https://img.shields.io/github/stars/wnzai/parachute?style=flat" alt="Stars"></a>
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
   </picture>
 </p>
 
-<p align="center"><a href="https://wunianze666-netizen.github.io/parachute/">Web サイト</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/redact/example">試す</a> · <a href="#インストール">インストール</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/bench">ベンチマーク</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/arena">アリーナ</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/faq">FAQ</a> · <a href="../../PRIVACY.md">プライバシー</a> · <a href="../../DISCLAIMER.md">免責事項</a></p>
+<p align="center"><a href="https://wnzai.github.io/parachute/">Web サイト</a> · <a href="https://wnzai.github.io/parachute/#/redact/example">試す</a> · <a href="#インストール">インストール</a> · <a href="https://wnzai.github.io/parachute/#/bench">ベンチマーク</a> · <a href="https://wnzai.github.io/parachute/#/arena">アリーナ</a> · <a href="https://wnzai.github.io/parachute/#/faq">FAQ</a> · <a href="../../PRIVACY.md">プライバシー</a> · <a href="../../DISCLAIMER.md">免責事項</a></p>
 
 中国語と英語の合成サンプル 486 件で測定：テンプレートのチャット、メール、フォームで **100%**（95% 区間 98.8–100%）、実際の文面に似せた 64 件で **93.7%**、適合率 **100%**、無害な類似テキスト 128 件で誤検出 0 件。スクショ 48 枚で **79.1%** の値を隠せました。単独の人名、手書き文字、番地のない住所は検出できません。
 
@@ -40,11 +40,11 @@
 
 | 目的 | 方法 |
 |---|---|
-| 今すぐ、どの端末でも | [Web サイト](https://wunianze666-netizen.github.io/parachute/) を開くだけ。 |
+| 今すぐ、どの端末でも | [Web サイト](https://wnzai.github.io/parachute/) を開くだけ。 |
 | スマホやパソコンのアプリとして | サイトで **インストール**（Chrome、Edge）、**共有 → ホーム画面に追加**（iPhone、iPad）、**ファイル → Dock に追加**（Mac の Safari）。オフラインでも動きます。 |
-| ブラウザ拡張機能 | Releases から [Chrome](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-chrome.zip)、[Edge](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-edge.zip)、[Firefox](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-firefox.zip) 用 zip をダウンロードし、[インストールページ](https://wunianze666-netizen.github.io/parachute/#/install) の 3 ステップで追加。ストア版は準備中。 |
-| コーディングエージェント（MCP） | `npx github:wunianze666-netizen/parachute setup`、確認は `… doctor` |
-| コマンドライン | `npm i -g https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute.tgz` のあと `parachute redact chat.txt` |
+| ブラウザ拡張機能 | Releases から [Chrome](https://github.com/wnzai/parachute/releases/latest/download/parachute-extension-chrome.zip)、[Edge](https://github.com/wnzai/parachute/releases/latest/download/parachute-extension-edge.zip)、[Firefox](https://github.com/wnzai/parachute/releases/latest/download/parachute-extension-firefox.zip) 用 zip をダウンロードし、[インストールページ](https://wnzai.github.io/parachute/#/install) の 3 ステップで追加。ストア版は準備中。 |
+| コーディングエージェント（MCP） | `npx github:wnzai/parachute setup`、確認は `… doctor` |
+| コマンドライン | `npm i -g https://github.com/wnzai/parachute/releases/latest/download/parachute.tgz` のあと `parachute redact chat.txt` |
 | npm | `npx parachute-scan`（近日公開） |
 
 `parachute setup` は Claude Code、Claude Desktop、Cursor、Codex、Windsurf、Gemini CLI、VS Code を見つけて MCP サーバーを追加します。変更前に設定ファイルをバックアップし、読めないファイルは上書きしません。`parachute doctor` は足りないものを分かりやすく伝えます。

@@ -40,9 +40,9 @@ jobs:
           cat >> notes.md <<'MD'
 
           ### Install
-          - **Web app, no install:** https://wunianze666-netizen.github.io/parachute/
-          - **CLI and MCP:** `npx github:wunianze666-netizen/parachute setup`, or `npm i -g https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute.tgz`
-          - **Extension:** download the zip for your browser below and follow the 3 steps on the [Install page](https://wunianze666-netizen.github.io/parachute/#/install).
+          - **Web app, no install:** https://wnzai.github.io/parachute/
+          - **CLI and MCP:** `npx github:wnzai/parachute setup`, or `npm i -g https://github.com/wnzai/parachute/releases/latest/download/parachute.tgz`
+          - **Extension:** download the zip for your browser below and follow the 3 steps on the [Install page](https://wnzai.github.io/parachute/#/install).
 
           Check a download: `sha256sum -c SHA256SUMS --ignore-missing`
           MD

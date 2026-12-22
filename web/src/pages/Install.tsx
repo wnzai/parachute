@@ -19,7 +19,7 @@ const MCP_JSON = `{
   "mcpServers": {
     "parachute": {
       "command": "npx",
-      "args": ["-y", "github:wunianze666-netizen/parachute", "mcp"]
+      "args": ["-y", "github:wnzai/parachute", "mcp"]
     }
   }
 }`;
@@ -50,7 +50,7 @@ export const EXCLUDE_APPS: [string, string][] = [
 export const EXCLUDE_CMD = ['freefall run --live', ...EXCLUDE_APPS.map(([id]) => `  --exclude-app ${id}`)].join(' \\\n');
 export const EXCLUDE_TOML = '# ~/.config/freefall/config.toml\nexclude_bundle_ids = [\n' + EXCLUDE_APPS.map(([id, name]) => `  "${id}",`.padEnd(42) + `# ${name}`).join('\n') + '\n]';
 
-const REPO = 'https://github.com/wunianze666-netizen/parachute';
+const REPO = 'https://github.com/wnzai/parachute';
 const REL = `${REPO}/releases/latest/download`;
 
 function PwaCard() {
@@ -111,16 +111,16 @@ function CliCard() {
     <section class="panel inst" id="cli">
       <h2 class="h3">⌨️ {s.install.cliTitle}</h2>
       <p class="muted">{s.install.cliDesc}</p>
-      <Code code={`npx github:wunianze666-netizen/parachute setup`} />
+      <Code code={`npx github:wnzai/parachute setup`} />
       <p class="muted small">{s.install.cliSetup}</p>
-      <Code code={`npx github:wunianze666-netizen/parachute doctor`} />
+      <Code code={`npx github:wnzai/parachute doctor`} />
       <p class="muted small">{s.install.cliDoctor}</p>
       <details>
         <summary>npm i -g · redact · scan</summary>
         <Code code={`npm i -g ${REL}/parachute.tgz\nparachute setup\nparachute redact chat.txt > safe.txt\npbpaste | parachute redact - | pbcopy\nparachute https://example.com`} />
         <p class="muted small">{s.install.npmSoon}: <code>npx parachute-scan</code></p>
         <p class="muted">Claude Code</p>
-        <Code code={`claude mcp add parachute -- npx -y github:wunianze666-netizen/parachute mcp`} />
+        <Code code={`claude mcp add parachute -- npx -y github:wnzai/parachute mcp`} />
         <p class="muted">Cursor / Claude Desktop / .mcp.json</p>
         <Code code={MCP_JSON} />
       </details>

@@ -3,22 +3,22 @@
 <p align="center"><img src="web/public/icons/192.png" width="88" alt="Parachute"></p>
 <h1 align="center">Parachute</h1>
 <p align="center">
-  <a href="https://github.com/wunianze666-netizen/parachute/actions/workflows/ci.yml"><img src="https://github.com/wunianze666-netizen/parachute/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/wunianze666-netizen/parachute/releases"><img src="https://img.shields.io/github/v/release/wunianze666-netizen/parachute?label=release" alt="Release"></a>
+  <a href="https://github.com/wnzai/parachute/actions/workflows/ci.yml"><img src="https://github.com/wnzai/parachute/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/wnzai/parachute/releases"><img src="https://img.shields.io/github/v/release/wnzai/parachute?label=release" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
-  <a href="https://github.com/wunianze666-netizen/parachute/actions/workflows/pages.yml"><img src="https://github.com/wunianze666-netizen/parachute/actions/workflows/pages.yml/badge.svg" alt="Pages"></a>
-  <a href="https://github.com/wunianze666-netizen/parachute/stargazers"><img src="https://img.shields.io/github/stars/wunianze666-netizen/parachute?style=flat" alt="Stars"></a>
+  <a href="https://github.com/wnzai/parachute/actions/workflows/pages.yml"><img src="https://github.com/wnzai/parachute/actions/workflows/pages.yml/badge.svg" alt="Pages"></a>
+  <a href="https://github.com/wnzai/parachute/stargazers"><img src="https://img.shields.io/github/stars/wnzai/parachute?style=flat" alt="Stars"></a>
 </p>
 
 <p align="center"><b>Mask your private info before AI sees it.</b><br>
 Replace sensitive text with placeholders, then restore the values in an AI reply. Cover private details in screenshots or scan pages for hidden instructions. Processing runs on your device.</p>
 
-<p align="center"><a href="https://wunianze666-netizen.github.io/parachute/?lang=en#/redact/example"><b>Try it now</b></a> · <a href="#install">Install</a> · <a href="#measured">Benchmarks</a> · <a href="https://wunianze666-netizen.github.io/parachute/?lang=en#/arena">Arena</a> · <a href="https://github.com/wunianze666-netizen/parachute/releases/latest">Downloads</a></p>
+<p align="center"><a href="https://wnzai.github.io/parachute/?lang=en#/redact/example"><b>Try it now</b></a> · <a href="#install">Install</a> · <a href="#measured">Benchmarks</a> · <a href="https://wnzai.github.io/parachute/?lang=en#/arena">Arena</a> · <a href="https://github.com/wnzai/parachute/releases/latest">Downloads</a></p>
 
 <p align="center"><b>发给 AI 之前，先把隐私打上码。</b><br>
 用占位符替换文字中的隐私信息，收到 AI 回复后再一键还原。也可以遮住截图里的敏感内容，或扫描网页中的隐藏指令。所有检测都在本机完成。</p>
 
-<p align="center"><a href="https://wunianze666-netizen.github.io/parachute/?lang=zh#/redact/example"><b>立即体验</b></a> · <a href="docs/readme/README.zh-CN.md#安装">安装</a> · <a href="docs/readme/README.zh-CN.md#实测数据">实测数据</a> · <a href="https://wunianze666-netizen.github.io/parachute/?lang=zh#/arena">挑战场</a> · <a href="docs/readme/README.zh-CN.md">完整中文说明</a></p>
+<p align="center"><a href="https://wnzai.github.io/parachute/?lang=zh#/redact/example"><b>立即体验</b></a> · <a href="docs/readme/README.zh-CN.md#安装">安装</a> · <a href="docs/readme/README.zh-CN.md#实测数据">实测数据</a> · <a href="https://wnzai.github.io/parachute/?lang=zh#/arena">挑战场</a> · <a href="docs/readme/README.zh-CN.md">完整中文说明</a></p>
 
 <p align="center">
   <picture>
@@ -31,9 +31,9 @@ Replace sensitive text with placeholders, then restore the values in an AI reply
 
 ## Redact before you share
 
-**Mask → Ask AI → Restore.** Paste text into [Redact](https://wunianze666-netizen.github.io/parachute/#/redact/example). Review placeholders like `[PHONE_1]` and `[KEY_1]` and check for missed details before sending the edited text. Paste the reply into the same tab and click **Restore** to put the original values back. The mapping stays in memory and in that tab’s `sessionStorage`.
+**Mask → Ask AI → Restore.** Paste text into [Redact](https://wnzai.github.io/parachute/#/redact/example). Review placeholders like `[PHONE_1]` and `[KEY_1]` and check for missed details before sending the edited text. Paste the reply into the same tab and click **Restore** to put the original values back. The mapping stays in memory and in that tab’s `sessionStorage`.
 
-The [Scanner](https://wunianze666-netizen.github.io/parachute/#/scan) checks pages, emails and screenshots for hidden instructions before an AI agent reads them. [FAQ](https://wunianze666-netizen.github.io/parachute/#/faq) · [Privacy](PRIVACY.md) · [Disclaimer](DISCLAIMER.md)
+The [Scanner](https://wnzai.github.io/parachute/#/scan) checks pages, emails and screenshots for hidden instructions before an AI agent reads them. [FAQ](https://wnzai.github.io/parachute/#/faq) · [Privacy](PRIVACY.md) · [Disclaimer](DISCLAIMER.md)
 
 <p align="center"><img src="docs/img/redact-before-after.png" alt="A fake chat screenshot before and after redaction: phone, email, ID number, card number, API key and password covered with solid bars" width="100%"></p>
 
@@ -63,13 +63,13 @@ Also in the [extension](#browser-extension) for AI chat sites, on the [command l
 
 | You want | Do this |
 |---|---|
-| Use it now, any device | Open [the website](https://wunianze666-netizen.github.io/parachute/). Nothing to install. |
+| Use it now, any device | Open [the website](https://wnzai.github.io/parachute/). Nothing to install. |
 | An app on your phone or computer | On the website: **Install** (Chrome, Edge), **Share → Add to Home Screen** (iPhone, iPad), **File → Add to Dock** (Safari on Mac). Works offline after the first visit. Cache the OCR files by processing a screenshot online first. On Android you can share a screenshot straight into it. |
-| The browser extension | Download the zip for [Chrome](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-chrome.zip), [Edge](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-edge.zip) or [Firefox](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-firefox.zip) from Releases, then follow the 3 steps on the [Install page](https://wunianze666-netizen.github.io/parachute/#/install). |
-| Your coding agent (MCP) | `npx github:wunianze666-netizen/parachute setup`, then `npx github:wunianze666-netizen/parachute doctor` to check |
-| The command line | `npm i -g https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute.tgz`, then `parachute redact chat.txt` |
+| The browser extension | Download the zip for [Chrome](https://github.com/wnzai/parachute/releases/latest/download/parachute-extension-chrome.zip), [Edge](https://github.com/wnzai/parachute/releases/latest/download/parachute-extension-edge.zip) or [Firefox](https://github.com/wnzai/parachute/releases/latest/download/parachute-extension-firefox.zip) from Releases, then follow the 3 steps on the [Install page](https://wnzai.github.io/parachute/#/install). |
+| Your coding agent (MCP) | `npx github:wnzai/parachute setup`, then `npx github:wnzai/parachute doctor` to check |
+| The command line | `npm i -g https://github.com/wnzai/parachute/releases/latest/download/parachute.tgz`, then `parachute redact chat.txt` |
 
-CLI and MCP require Node.js 18+. Get the [release files](https://github.com/wunianze666-netizen/parachute/releases/latest) from GitHub. The npm package and browser store listings are unpublished.
+CLI and MCP require Node.js 18+. Get the [release files](https://github.com/wnzai/parachute/releases/latest) from GitHub. The npm package and browser store listings are unpublished.
 
 `parachute setup` finds Claude Code, Claude Desktop, Cursor, Codex, Windsurf, Gemini CLI and VS Code on your machine and adds the MCP server to each one. It backs up every config file it changes (`<file>.parachute-bak`) and never overwrites a file it can't parse. Use `--dry-run` to preview, `--only cursor,codex` to pick, and `--remove` to undo. `parachute doctor` checks Node, starts the MCP server and checks each app's config, then says plainly what is missing.
 
@@ -79,7 +79,7 @@ The detectors have zero dependencies and make zero network calls. The only time 
 
 ## Measured
 
-[Interactive benchmarks](https://wunianze666-netizen.github.io/parachute/?lang=en#/bench) · [Reproduction and scoring](bench/presidio/README.md)
+[Interactive benchmarks](https://wnzai.github.io/parachute/?lang=en#/bench) · [Reproduction and scoring](bench/presidio/README.md)
 
 `npm run bench` regenerates the synthetic test set (seeded, fake data only) and scores it. `npm run bench:ocr` drops rendered chat screenshots into the real Redact page in headless Chromium. Numbers are rounded down. Last run: 2026-12-16, Node 26.9.0.
 
@@ -173,7 +173,7 @@ With `npm run bench:ocr -- --heldout`, 54 of 57 additional phone and password sc
 - Short or unlabelled passwords and passphrases with spaces can be missed or partly exposed.
 - Handwriting, photos of paper, and small or blurry text in screenshots are often not read. Phone screenshots do worse than desktop ones (see above).
 - Hidden instructions without trigger words, or sent as images, can score below 50.
-- The test set is synthetic and written by this project. Real messages vary more, so treat these numbers as an upper bound and look before you send. Found a miss? Try the [Arena](https://wunianze666-netizen.github.io/parachute/#/arena) and report it.
+- The test set is synthetic and written by this project. Real messages vary more, so treat these numbers as an upper bound and look before you send. Found a miss? Try the [Arena](https://wnzai.github.io/parachute/#/arena) and report it.
 
 ## Why
 
@@ -296,7 +296,7 @@ $ parachute redact chat.txt --json
 GitHub Actions example:
 
 ```yaml
-- run: npx -y github:wunianze666-netizen/parachute dist/index.html --threshold 15
+- run: npx -y github:wnzai/parachute dist/index.html --threshold 15
 ```
 
 ## MCP server
@@ -312,7 +312,7 @@ Both scan tools return a summary for the model (framed as untrusted content, *no
 **Claude Code**
 
 ```sh
-claude mcp add parachute -- npx -y github:wunianze666-netizen/parachute mcp
+claude mcp add parachute -- npx -y github:wnzai/parachute mcp
 ```
 
 or in `.mcp.json` / `.claude/mcp.json`:
@@ -320,7 +320,7 @@ or in `.mcp.json` / `.claude/mcp.json`:
 ```json
 {
   "mcpServers": {
-    "parachute": { "command": "npx", "args": ["-y", "github:wunianze666-netizen/parachute", "mcp"] }
+    "parachute": { "command": "npx", "args": ["-y", "github:wnzai/parachute", "mcp"] }
   }
 }
 ```
@@ -333,7 +333,7 @@ Freefall's README documents `freefall mcp` as an MCP server you add to Claude Co
 {
   "mcpServers": {
     "freefall":  { "command": "freefall", "args": ["mcp"] },
-    "parachute": { "command": "npx", "args": ["-y", "github:wunianze666-netizen/parachute", "mcp"] }
+    "parachute": { "command": "npx", "args": ["-y", "github:wnzai/parachute", "mcp"] }
   }
 }
 ```
@@ -343,7 +343,7 @@ Codex (`~/.codex/config.toml`):
 ```toml
 [mcp_servers.parachute]
 command = "npx"
-args = ["-y", "github:wunianze666-netizen/parachute", "mcp"]
+args = ["-y", "github:wnzai/parachute", "mcp"]
 ```
 
 If your Freefall build loads external MCP servers directly, use the same `command` / `args`. A system-prompt line that works well:

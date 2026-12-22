@@ -3,17 +3,17 @@
 <p align="center"><img src="../../web/public/icons/192.png" width="88" alt="Parachute"></p>
 <h1 align="center">Parachute</h1>
 <p align="center">
-  <a href="https://github.com/wunianze666-netizen/parachute/actions/workflows/ci.yml"><img src="https://github.com/wunianze666-netizen/parachute/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/wunianze666-netizen/parachute/releases"><img src="https://img.shields.io/github/v/release/wunianze666-netizen/parachute?label=release" alt="Release"></a>
+  <a href="https://github.com/wnzai/parachute/actions/workflows/ci.yml"><img src="https://github.com/wnzai/parachute/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/wnzai/parachute/releases"><img src="https://img.shields.io/github/v/release/wnzai/parachute?label=release" alt="Release"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
-  <a href="https://github.com/wunianze666-netizen/parachute/actions/workflows/pages.yml"><img src="https://github.com/wunianze666-netizen/parachute/actions/workflows/pages.yml/badge.svg" alt="Pages"></a>
-  <a href="https://github.com/wunianze666-netizen/parachute/stargazers"><img src="https://img.shields.io/github/stars/wunianze666-netizen/parachute?style=flat" alt="Stars"></a>
+  <a href="https://github.com/wnzai/parachute/actions/workflows/pages.yml"><img src="https://github.com/wnzai/parachute/actions/workflows/pages.yml/badge.svg" alt="Pages"></a>
+  <a href="https://github.com/wnzai/parachute/stargazers"><img src="https://img.shields.io/github/stars/wnzai/parachute?style=flat" alt="Stars"></a>
 </p>
 
 <p align="center"><b>发给 AI 之前，先把隐私打上码。</b><br>
 用占位符替换文字中的隐私信息，收到 AI 回复后再一键还原。也可以遮住截图里的敏感内容，或扫描网页中的隐藏指令。所有检测都在本机完成。</p>
 
-<p align="center"><a href="https://wunianze666-netizen.github.io/parachute/?lang=zh#/redact/example"><b>立即体验</b></a> · <a href="#安装">安装</a> · <a href="#实测数据">实测数据</a> · <a href="https://wunianze666-netizen.github.io/parachute/?lang=zh#/arena">挑战场</a> · <a href="../../README.md">English README</a></p>
+<p align="center"><a href="https://wnzai.github.io/parachute/?lang=zh#/redact/example"><b>立即体验</b></a> · <a href="#安装">安装</a> · <a href="#实测数据">实测数据</a> · <a href="https://wnzai.github.io/parachute/?lang=zh#/arena">挑战场</a> · <a href="../../README.md">English README</a></p>
 
 <p align="center">
   <picture>
@@ -30,25 +30,25 @@
 2. **问 AI**。检查有无遗漏，再将处理后的文字或图片发给 AI。首次加载网页后可离线使用，截图识别需要先缓存语言文件。
 3. **还原文字**。在同一标签页粘贴 AI 的回复，点击「还原」即可换回原文。导出图片上的实色遮挡无法还原。
 
-也可以用[扫描器](https://wunianze666-netizen.github.io/parachute/?lang=zh#/scan)检查网页、邮件或截图中可能误导 AI 智能体的隐藏指令。
+也可以用[扫描器](https://wnzai.github.io/parachute/?lang=zh#/scan)检查网页、邮件或截图中可能误导 AI 智能体的隐藏指令。
 
 ## 安装
 
 | 你想要 | 这样做 |
 |---|---|
-| 马上用，任何设备 | 打开 [网站](https://wunianze666-netizen.github.io/parachute/?lang=zh)，什么都不用装。 |
+| 马上用，任何设备 | 打开 [网站](https://wnzai.github.io/parachute/?lang=zh)，什么都不用装。 |
 | 手机或电脑上的应用 | 在网站上点 **安装**（Chrome、Edge），或 **分享 → 添加到主屏幕**（iPhone、iPad），或 **文件 → 添加到程序坞**（Mac 上的 Safari）。离线可用。安卓上可以把截图直接分享给它。 |
-| 浏览器扩展 | 从 Releases 下载 [Chrome](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-chrome.zip)、[Edge](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-edge.zip) 或 [Firefox](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-firefox.zip) 版 zip，按 [安装页](https://wunianze666-netizen.github.io/parachute/?lang=zh#/install) 的三步装好。 |
-| 编程智能体（MCP） | `npx github:wunianze666-netizen/parachute setup`，再用 `npx github:wunianze666-netizen/parachute doctor` 检查 |
-| 命令行 | `npm i -g https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute.tgz`，然后 `parachute redact chat.txt` |
+| 浏览器扩展 | 从 Releases 下载 [Chrome](https://github.com/wnzai/parachute/releases/latest/download/parachute-extension-chrome.zip)、[Edge](https://github.com/wnzai/parachute/releases/latest/download/parachute-extension-edge.zip) 或 [Firefox](https://github.com/wnzai/parachute/releases/latest/download/parachute-extension-firefox.zip) 版 zip，按 [安装页](https://wnzai.github.io/parachute/?lang=zh#/install) 的三步装好。 |
+| 编程智能体（MCP） | `npx github:wnzai/parachute setup`，再用 `npx github:wnzai/parachute doctor` 检查 |
+| 命令行 | `npm i -g https://github.com/wnzai/parachute/releases/latest/download/parachute.tgz`，然后 `parachute redact chat.txt` |
 
-CLI 和 MCP 需要 Node.js 18 或更高版本。安装包由 [GitHub Releases](https://github.com/wunianze666-netizen/parachute/releases/latest) 提供，尚未发布到 npm 或浏览器商店。可用 `sha256sum -c SHA256SUMS --ignore-missing` 校验下载文件。
+CLI 和 MCP 需要 Node.js 18 或更高版本。安装包由 [GitHub Releases](https://github.com/wnzai/parachute/releases/latest) 提供，尚未发布到 npm 或浏览器商店。可用 `sha256sum -c SHA256SUMS --ignore-missing` 校验下载文件。
 
 `parachute setup` 会找到你电脑上的 Claude Code、Claude Desktop、Cursor、Codex、Windsurf、Gemini CLI 和 VS Code，并把 MCP 服务加进去。改之前先备份每个配置文件（`<文件>.parachute-bak`），解析不了的文件绝不覆盖。`parachute doctor` 用大白话告诉你缺了什么。
 
 ## 实测数据
 
-[查看交互式测评](https://wunianze666-netizen.github.io/parachute/?lang=zh#/bench) · [复现步骤与评分方法](../../bench/presidio/README.md)
+[查看交互式测评](https://wnzai.github.io/parachute/?lang=zh#/bench) · [复现步骤与评分方法](../../bench/presidio/README.md)
 
 原始集的 486 条消息用于开发。334 个模板隐私值的召回率为 100%，64 个仿真实消息中的值为 93.7%，50 个已知难例为 54%。128 条干扰项没有误报。运行 `npm run bench` 可复现原始集，运行 `node bench/heldout/score.mjs` 可复现留出集。百分比向下截取至小数点后一位。
 

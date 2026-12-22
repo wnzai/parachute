@@ -78,7 +78,7 @@ export function Bench() {
 
       <section class="panel">
         <h2>🔁 {b.reproduce}</h2>
-        <Code code={`git clone https://github.com/wunianze666-netizen/parachute\ncd parachute && npm ci\nnpm run build -w parachute-scan\nnpm run bench                       # text and pages, ~1 s\nnpm run build -w parachute-web && npm run bench:ocr   # screenshots, ~1 min\nnpm run bench:ocr -- --heldout\nnode bench/heldout/score.mjs\n# Python setup in bench/presidio/README.md\nnpm run bench:presidio`} />
+        <Code code={`git clone https://github.com/wnzai/parachute\ncd parachute && npm ci\nnpm run build -w parachute-scan\nnpm run bench                       # text and pages, ~1 s\nnpm run build -w parachute-web && npm run bench:ocr   # screenshots, ~1 min\nnpm run bench:ocr -- --heldout\nnode bench/heldout/score.mjs\n# Python setup in bench/presidio/README.md\nnpm run bench:presidio`} />
       </section>
     </div>
   );

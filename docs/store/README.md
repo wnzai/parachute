@@ -46,9 +46,9 @@ Parachute keeps your private data away from AI chats, right in your browser.
 
 **Find traps for AI agents.** Click the toolbar button on any page to scan it for instructions hidden from humans but aimed at AI agents: white-on-white text, 1px fonts, zero-width characters, HTML comments, hidden attributes and more. Each trap is outlined on the page.
 
-**Nothing leaves your browser.** No account, no server, no analytics. The extension makes no network requests. Open source (MIT): https://github.com/wunianze666-netizen/parachute
+**Nothing leaves your browser.** No account, no server, no analytics. The extension makes no network requests. Open source (MIT): https://github.com/wnzai/parachute
 
-**Limits.** Parachute catches common formats, not everything. It does not detect names on their own, handwriting or addresses without a house number. Always look before you send. Measured results: https://wunianze666-netizen.github.io/parachute/#/bench
+**Limits.** Parachute catches common formats, not everything. It does not detect names on their own, handwriting or addresses without a house number. Always look before you send. Measured results: https://wnzai.github.io/parachute/#/bench
 
 ## Category
 
@@ -73,7 +73,7 @@ Chrome: Privacy & Security (or "Tools"). Edge: Productivity. Firefox: Privacy & 
 
 **Firefox:** `data_collection_permissions: { required: ["none"] }` is set in the manifest.
 
-**Privacy policy URL:** https://github.com/wunianze666-netizen/parachute/blob/main/PRIVACY.md (or the site's Privacy page: https://wunianze666-netizen.github.io/parachute/#/privacy)
+**Privacy policy URL:** https://github.com/wnzai/parachute/blob/main/PRIVACY.md (or the site's Privacy page: https://wnzai.github.io/parachute/#/privacy)
 
 ## Firefox reviewer notes
 

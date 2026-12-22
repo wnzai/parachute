@@ -4,15 +4,15 @@
 <h1 align="center">Parachute</h1>
 <p align="center"><b>Oculta tus datos privados antes de que la IA los vea.</b><br>Pega un chat o suelta una captura. Teléfonos, números de identidad, tarjetas, claves y contraseñas se tapan en tu dispositivo antes de enviar nada a ChatGPT, Claude o quien sea. Luego restauras la respuesta.</p>
 
-<p align="center"><b>Pruébalo ya, sin instalar:</b> <a href="https://wunianze666-netizen.github.io/parachute/#/redact/example">wunianze666-netizen.github.io/parachute</a> · funciona en el móvil y sin conexión</p>
+<p align="center"><b>Pruébalo ya, sin instalar:</b> <a href="https://wnzai.github.io/parachute/#/redact/example">wnzai.github.io/parachute</a> · funciona en el móvil y sin conexión</p>
 
-<p align="center"><code>npx github:wunianze666-netizen/parachute setup</code> · añade el servidor MCP a Claude Code, Cursor, Codex y más · Node.js 18+</p>
+<p align="center"><code>npx github:wnzai/parachute setup</code> · añade el servidor MCP a Claude Code, Cursor, Codex y más · Node.js 18+</p>
 
 <p align="center">
-  <a href="https://github.com/wunianze666-netizen/parachute/actions/workflows/ci.yml"><img src="https://github.com/wunianze666-netizen/parachute/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/wunianze666-netizen/parachute/releases"><img src="https://img.shields.io/github/v/release/wunianze666-netizen/parachute?include_prereleases&label=release" alt="Release"></a>
+  <a href="https://github.com/wnzai/parachute/actions/workflows/ci.yml"><img src="https://github.com/wnzai/parachute/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/wnzai/parachute/releases"><img src="https://img.shields.io/github/v/release/wnzai/parachute?include_prereleases&label=release" alt="Release"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
-  <a href="https://github.com/wunianze666-netizen/parachute/stargazers"><img src="https://img.shields.io/github/stars/wunianze666-netizen/parachute?style=flat" alt="Stars"></a>
+  <a href="https://github.com/wnzai/parachute/stargazers"><img src="https://img.shields.io/github/stars/wnzai/parachute?style=flat" alt="Stars"></a>
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
   </picture>
 </p>
 
-<p align="center"><a href="https://wunianze666-netizen.github.io/parachute/">Web</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/redact/example">Pruébalo</a> · <a href="#instalar">Instalar</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/bench">Resultados</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/arena">Arena</a> · <a href="https://wunianze666-netizen.github.io/parachute/#/faq">Preguntas</a> · <a href="../../PRIVACY.md">Privacidad</a> · <a href="../../DISCLAIMER.md">Aviso legal</a></p>
+<p align="center"><a href="https://wnzai.github.io/parachute/">Web</a> · <a href="https://wnzai.github.io/parachute/#/redact/example">Pruébalo</a> · <a href="#instalar">Instalar</a> · <a href="https://wnzai.github.io/parachute/#/bench">Resultados</a> · <a href="https://wnzai.github.io/parachute/#/arena">Arena</a> · <a href="https://wnzai.github.io/parachute/#/faq">Preguntas</a> · <a href="../../PRIVACY.md">Privacidad</a> · <a href="../../DISCLAIMER.md">Aviso legal</a></p>
 
 Medido con 486 muestras sintéticas en chino e inglés: **100%** de los datos privados detectados en chats, correos y formularios de plantilla (intervalo 95% 98.8–100%), **93.7%** en 64 mensajes escritos como reales, precisión **100%** y 0 falsas alarmas en 128 textos parecidos pero inofensivos. Capturas: **79.1%** de los valores tapados en 48 capturas de chat. No detecta nombres sueltos, letra manuscrita ni direcciones sin número.
 
@@ -40,11 +40,11 @@ También en la otra dirección: el **Escáner** encuentra instrucciones ocultas 
 
 | Quieres | Haz esto |
 |---|---|
-| Usarlo ya, en cualquier dispositivo | Abre [la web](https://wunianze666-netizen.github.io/parachute/). Nada que instalar. |
+| Usarlo ya, en cualquier dispositivo | Abre [la web](https://wnzai.github.io/parachute/). Nada que instalar. |
 | Una app en el móvil o el ordenador | En la web: **Instalar** (Chrome, Edge), **Compartir → Añadir a pantalla de inicio** (iPhone, iPad), **Archivo → Añadir al Dock** (Safari en Mac). Funciona sin conexión. |
-| La extensión del navegador | Descarga el zip para [Chrome](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-chrome.zip), [Edge](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-edge.zip) o [Firefox](https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute-extension-firefox.zip) y sigue los 3 pasos de la [página de instalación](https://wunianze666-netizen.github.io/parachute/#/install). En las tiendas: pronto. |
-| Tu agente de código (MCP) | `npx github:wunianze666-netizen/parachute setup`, y `… doctor` para comprobar |
-| Línea de comandos | `npm i -g https://github.com/wunianze666-netizen/parachute/releases/latest/download/parachute.tgz` y luego `parachute redact chat.txt` |
+| La extensión del navegador | Descarga el zip para [Chrome](https://github.com/wnzai/parachute/releases/latest/download/parachute-extension-chrome.zip), [Edge](https://github.com/wnzai/parachute/releases/latest/download/parachute-extension-edge.zip) o [Firefox](https://github.com/wnzai/parachute/releases/latest/download/parachute-extension-firefox.zip) y sigue los 3 pasos de la [página de instalación](https://wnzai.github.io/parachute/#/install). En las tiendas: pronto. |
+| Tu agente de código (MCP) | `npx github:wnzai/parachute setup`, y `… doctor` para comprobar |
+| Línea de comandos | `npm i -g https://github.com/wnzai/parachute/releases/latest/download/parachute.tgz` y luego `parachute redact chat.txt` |
 | npm | `npx parachute-scan` (pronto) |
 
 `parachute setup` busca Claude Code, Claude Desktop, Cursor, Codex, Windsurf, Gemini CLI y VS Code y añade el servidor MCP a cada uno. Hace copia de cada archivo de configuración antes de cambiarlo y nunca sobrescribe uno que no pueda leer. `parachute doctor` dice claramente qué falta.

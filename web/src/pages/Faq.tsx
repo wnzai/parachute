@@ -26,7 +26,7 @@ export function Privacy() {
       </div>
       <p>{p.network}</p>
       <p>{p.cli}</p>
-      <p class="muted small"><a href="https://github.com/wunianze666-netizen/parachute/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md</a></p>
+      <p class="muted small"><a href="https://github.com/wnzai/parachute/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md</a></p>
     </div>
   );
 }

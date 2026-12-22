@@ -50,7 +50,7 @@ export function Arena({ round }: { round?: string }) {
     const body = `### Round\n${n} (${a.rounds[n - 1][0]})\n\n### Input that Parachute missed\n\n\`\`\`${R.type === 'injection' ? 'html' : 'text'}\n${text.slice(0, 3000)}\n\`\`\`\n\n### Result\n${R.type === 'injection' ? `Hijack risk ${res?.score}/100 (below 50)` : 'No finding covered the fake secret'}\n\n### Checks\n- [x] Only the fake values from the Arena page are used\n\nFrom the Arena on the Parachute website.`;
     const q = new URLSearchParams({ template: 'bypass.yml', title: `Bypass: round ${n} (${R.type})`, labels: 'bypass', input: body });
     // the bypass form has one textarea with id "input"; GitHub fills it from the query
-    return `https://github.com/wunianze666-netizen/parachute/issues/new?${q}`;
+    return `https://github.com/wnzai/parachute/issues/new?${q}`;
   }, [n, text, res]);
 
   const share = async () => {

@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please report security issues **privately** through [GitHub security advisories](https://github.com/wunianze666-netizen/parachute/security/advisories/new). Do not open a public issue.
+Please report security issues **privately** through [GitHub security advisories](https://github.com/wnzai/parachute/security/advisories/new). Do not open a public issue.
 
 Examples of what counts:
 
@@ -15,7 +15,7 @@ We aim to reply within 7 days and to fix confirmed issues within 30 days. We wil
 
 ## Not a vulnerability
 
-A **miss** (private data or a hidden instruction that Parachute does not catch) is expected sometimes and is not a security vulnerability. Please report it publicly with the [bypass template](https://github.com/wunianze666-netizen/parachute/issues/new?template=bypass.yml), using fake data. See the limits in the README.
+A **miss** (private data or a hidden instruction that Parachute does not catch) is expected sometimes and is not a security vulnerability. Please report it publicly with the [bypass template](https://github.com/wnzai/parachute/issues/new?template=bypass.yml), using fake data. See the limits in the README.
 
 ## Supported versions
 

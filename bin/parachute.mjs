@@ -2396,7 +2396,7 @@ async function doctor(o = {}) {
   }
   log("");
   log(problems ? `  ${problems} problem(s) found.` : "  Everything looks good.");
-  log("  Website (no install): https://wunianze666-netizen.github.io/parachute/");
+  log("  Website (no install): https://wnzai.github.io/parachute/");
   log("");
   return problems ? 1 : 0;
 }
@@ -2404,7 +2404,7 @@ var REPO, NAME, tomlStr, TOML_HEAD;
 var init_setup = __esm({
   "packages/core/src/setup.ts"() {
     "use strict";
-    REPO = "wunianze666-netizen/parachute";
+    REPO = "wnzai/parachute";
     NAME = "parachute";
     tomlStr = (s) => JSON.stringify(s);
     TOML_HEAD = `[mcp_servers.${NAME}]`;
